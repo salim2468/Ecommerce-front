@@ -7,12 +7,11 @@ function Header() {
       <div className="flex items-center justify-between py-6 px-5">
         <div className="flex shrink-0 items-center">
           <span className="font-extrabold text-xl flex items-center">
-            Sh
-            <span className="relative flex h-3 w-3">
+            <span className="relative flex h-10 w-10">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-4 w-4 bg-sky-500"></span>
+              <span className="relative inline-flex rounded-full h-10 w-10 bg-sky-500 items-center justify-center">A</span>
             </span>
-            pe
+            Shop
           </span>
         </div>
         <div className="flex space-x-4">
