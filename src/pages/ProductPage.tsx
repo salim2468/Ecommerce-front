@@ -4,12 +4,17 @@ import Loader from "../components/Loader/Loader";
 import { useProducts } from "../hooks/products";
 import FilterComponent from "../components/FilterComponent/FilterComponent";
 import { useState } from "react";
+import FilterProps from "../interfaces/filterProps";
 
 const ProductPage: React.FC<{}> = () => {
-  const [category, setCategory] = useState<string>("men");
-  const { data, isLoading, isError, error } = useProducts(category);
-  const onCategoryChange = (value: string) => {
-    setCategory(value);
+  const [props, setProps] = useState<FilterProps>({category: 'men', productCategory: []});
+  const { data, isLoading, isError, error } = useProducts(props);
+  const onFilterParamsChange = (value: FilterProps) => {
+    console.log('value', value);
+    setProps((prev) => ({
+      ...prev,
+      ...value,
+    }));
   };
 
   if (isError) return <p className="h-screen"> Error: {error.message}</p>;
@@ -17,7 +22,7 @@ const ProductPage: React.FC<{}> = () => {
   return (
     <section className="bg-gray-200 w-full p-6">
       <div className="flex">
-        <FilterComponent onCategoryChange={onCategoryChange} />
+        <FilterComponent onFilterParamsChange={onFilterParamsChange} />
         <div className="flex-1">
           {isLoading ? (
             <Loader />

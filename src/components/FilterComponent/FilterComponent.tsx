@@ -1,11 +1,18 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProductCategory from "../../interfaces/productCategory";
+
 interface FilterComponentProps {
-  onCategoryChange: (value: string) => void;
+  onFilterParamsChange: (value: {
+    category: string;
+    productCategory: string[];
+  }) => void;
 }
+
 const FilterComponent: React.FC<FilterComponentProps> = ({
-  onCategoryChange,
+  onFilterParamsChange,
 }) => {
+  console.log("filterComponent");
+
   const [category, setCategory] = useState<string>("men");
   const [categoryProduct] = useState<ProductCategory[]>([
     { key: "jeans", value: "Jeans" },
@@ -20,19 +27,61 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
     string[]
   >([]);
 
-  const onCategoryValueChange = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setCategory(event.target.value);
-    onCategoryChange(event.target.value);
-  };
+  const [params, setParams] = useState<{
+    category: string;
+    productCategory: string[];
+  }>({ category: "men", productCategory: [] });
 
-  const onCategoryProductValueChange = (value: string) => {
-    return setSelectedCategoryProduct((previousValue) =>
-      previousValue?.includes(value)
-        ? previousValue?.filter((item) => item !== value)
-        : [...previousValue, value]
-    );
+  // const onCategoryValueChange = (
+  //   event: React.ChangeEvent<HTMLInputElement>
+  // ) => {
+  //   setCategory(event.target.value);
+  //   // onCategoryChange(event.target.value);
+  // };
+
+  // const onCategoryProductValueChange = (value: string) => {
+  //   setSelectedCategoryProduct((previousValue) =>
+  //     previousValue?.includes(value)
+  //       ? previousValue?.filter((item) => item !== value)
+  //       : [...previousValue, value]
+  //   );
+  // };
+
+  // useEffect(() => {
+  //   console.log('useEffect 1');
+
+  //   setParams({category, productCategory: selectedCategoryProduct});
+  // }, [category, selectedCategoryProduct]);
+
+  // useEffect(() => {
+  //   console.log('useEffect 2');
+
+  //   () => onFilterParamsChange(params);
+  // },[category, selectedCategoryProduct]);
+
+  // const params = {
+  //   category: '',
+  //   productCategory: [],
+  // }
+
+  const onChange = (key: string, value: string) => {
+    console.log("-------params =", params);
+
+    if (key === "category") {
+      params.category = value;
+      setCategory(value);
+    } else {
+      setSelectedCategoryProduct((previousValue) =>
+        previousValue?.includes(value)
+          ? previousValue?.filter((item) => item !== value)
+          : [...previousValue, value]
+      );
+
+      params.productCategory = selectedCategoryProduct?.includes(value)
+      ? selectedCategoryProduct?.filter((item) => item !== value)
+      : [...selectedCategoryProduct, value];
+    }
+    onFilterParamsChange(params);
   };
 
   return (
@@ -45,7 +94,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
             name="category"
             checked={category === "men"}
             value="men"
-            onChange={onCategoryValueChange}
+            onChange={() => onChange("category", "men")}
             className="me-1 h-4 w-4 border-cyan-700 focus:ring-cyan-700"
           />
           <span>Men</span>
@@ -56,7 +105,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
             name="category"
             checked={category === "women"}
             value="women"
-            onChange={onCategoryValueChange}
+            onChange={() => onChange("category", "women")}
             className="me-1 h-4 w-4"
           />
           <span>Women</span>
@@ -73,7 +122,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
               type="checkbox"
               name="categoryProduct"
               value={item.key}
-              onChange={() => onCategoryProductValueChange(item.key)}
+              onChange={() => onChange("cp", item.key)}
               className="me-1 h-4 w-4 border-cyan-200 focus:ring-cyan-200"
             />
             <span>{item.value}</span>
