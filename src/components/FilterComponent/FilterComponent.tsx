@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, {useState } from "react";
 import ProductCategory from "../../interfaces/productCategory";
+import FilterProps from "../../interfaces/filterProps";
 
 interface FilterComponentProps {
   onFilterParamsChange: (value: {
@@ -11,7 +12,6 @@ interface FilterComponentProps {
 const FilterComponent: React.FC<FilterComponentProps> = ({
   onFilterParamsChange,
 }) => {
-  console.log("filterComponent");
 
   const [category, setCategory] = useState<string>("men");
   const [categoryProduct] = useState<ProductCategory[]>([
@@ -27,46 +27,9 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
     string[]
   >([]);
 
-  const [params, setParams] = useState<{
-    category: string;
-    productCategory: string[];
-  }>({ category: "men", productCategory: [] });
-
-  // const onCategoryValueChange = (
-  //   event: React.ChangeEvent<HTMLInputElement>
-  // ) => {
-  //   setCategory(event.target.value);
-  //   // onCategoryChange(event.target.value);
-  // };
-
-  // const onCategoryProductValueChange = (value: string) => {
-  //   setSelectedCategoryProduct((previousValue) =>
-  //     previousValue?.includes(value)
-  //       ? previousValue?.filter((item) => item !== value)
-  //       : [...previousValue, value]
-  //   );
-  // };
-
-  // useEffect(() => {
-  //   console.log('useEffect 1');
-
-  //   setParams({category, productCategory: selectedCategoryProduct});
-  // }, [category, selectedCategoryProduct]);
-
-  // useEffect(() => {
-  //   console.log('useEffect 2');
-
-  //   () => onFilterParamsChange(params);
-  // },[category, selectedCategoryProduct]);
-
-  // const params = {
-  //   category: '',
-  //   productCategory: [],
-  // }
+  const [params, setParams] = useState<FilterProps>({ category: "men", productCategory: [] });
 
   const onChange = (key: string, value: string) => {
-    console.log("-------params =", params);
-
     if (key === "category") {
       params.category = value;
       setCategory(value);

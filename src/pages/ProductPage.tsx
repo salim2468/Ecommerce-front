@@ -10,7 +10,6 @@ const ProductPage: React.FC<{}> = () => {
   const [props, setProps] = useState<FilterProps>({category: 'men', productCategory: []});
   const { data, isLoading, isError, error } = useProducts(props);
   const onFilterParamsChange = (value: FilterProps) => {
-    console.log('value', value);
     setProps((prev) => ({
       ...prev,
       ...value,
