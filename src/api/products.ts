@@ -1,12 +1,12 @@
+import FilterProps from "../interfaces/filterProps";
 
-export const fetchProducts = async (params:string) => {
-    const baseUrl = "http://127.0.0.1:8001/api";
-    // process.env.REACT_APP_API_BASE_URL;
-    
-    const response = await fetch(`${baseUrl}/product?category=${params}`);
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
-    
-    return response.json();
+export const fetchProducts = async (params:FilterProps) => {
+  const baseUrl = import.meta.env.VITE_BASE_URL;
+  
+  const response = await fetch(`${baseUrl}/product?category=${params.category}&product-category=${params.productCategory}`);
+  if (!response.ok) {
+    throw new Error("Network response was not ok");
+  }
+
+  return response.json();
   };
