@@ -1,4 +1,4 @@
 export default interface ProductCategory {
-  key: string,
-  value: string,
+  id: number,
+  name: string,
 }

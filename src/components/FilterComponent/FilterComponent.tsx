@@ -1,6 +1,8 @@
 import React, {useState } from "react";
 import ProductCategory from "../../interfaces/productCategory";
 import FilterProps from "../../interfaces/filterProps";
+import { useProductCategories } from "../../hooks/productCategories";
+import Loader from "../Loader/Loader";
 
 interface FilterComponentProps {
   onFilterParamsChange: (value: {
@@ -14,15 +16,8 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
 }) => {
 
   const [category, setCategory] = useState<string>("men");
-  const [categoryProduct] = useState<ProductCategory[]>([
-    { key: "jeans", value: "Jeans" },
-    { key: "t-shirt", value: "T-shirt" },
-    { key: "shirt", value: "Shirt" },
-    { key: "sweater", value: "Sweater" },
-    { key: "trousers", value: "Trousers" },
-    { key: "jacket", value: "Jacket" },
-    { key: "belt", value: "Belt" },
-  ]);
+
+  const {data, isLoading} = useProductCategories();
   const [selectedCategoryProduct, setSelectedCategoryProduct] = useState<
     string[]
   >([]);
@@ -46,6 +41,8 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
     }
     onFilterParamsChange(params);
   };
+
+  if (isLoading) return <Loader/>
 
   return (
     <section className="text-black w-40 min-h-screen">
@@ -76,19 +73,19 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
       </div>
       <span className="text-sm font-bold">Category</span>
       <div className="flex flex-col items-start text-sm font-bold space-y-2 p-2 border-t border-e">
-        {categoryProduct.map((item) => (
+        {data?.map((item:ProductCategory) => (
           <label
             className="inline-flex items-center cursor-pointer"
-            key={item.key}
+            key={item.id}
           >
             <input
               type="checkbox"
               name="categoryProduct"
-              value={item.key}
-              onChange={() => onChange("cp", item.key)}
+              value={item.id}
+              onChange={() => onChange("cp", item.name)}
               className="me-1 h-4 w-4 border-cyan-200 focus:ring-cyan-200"
             />
-            <span>{item.value}</span>
+            <span>{item.name}</span>
           </label>
         ))}
       </div>
