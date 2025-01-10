@@ -7,7 +7,7 @@ import Loader from "../Loader/Loader";
 interface FilterComponentProps {
   onFilterParamsChange: (value: {
     category: string;
-    productCategory: string[];
+    productCategory: number[];
   }) => void;
 }
 
@@ -19,25 +19,27 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
 
   const {data, isLoading} = useProductCategories();
   const [selectedCategoryProduct, setSelectedCategoryProduct] = useState<
-    string[]
+    number[]
   >([]);
 
   const [params, setParams] = useState<FilterProps>({ category: "men", productCategory: [] });
 
-  const onChange = (key: string, value: string) => {
+  const onChange = (key: string, value: string|number) => {
     if (key === "category") {
-      params.category = value;
-      setCategory(value);
+      const finalValue = value.toString();
+      params.category = finalValue;
+      setCategory(finalValue);
     } else {
+      const finalValue = Number(value);
       setSelectedCategoryProduct((previousValue) =>
-        previousValue?.includes(value)
-          ? previousValue?.filter((item) => item !== value)
-          : [...previousValue, value]
+        previousValue?.includes(finalValue)
+          ? previousValue?.filter((item) => item !== finalValue)
+          : [...previousValue, finalValue]
       );
 
-      params.productCategory = selectedCategoryProduct?.includes(value)
-      ? selectedCategoryProduct?.filter((item) => item !== value)
-      : [...selectedCategoryProduct, value];
+      params.productCategory = selectedCategoryProduct?.includes(finalValue)
+      ? selectedCategoryProduct?.filter((item) => item !== finalValue)
+      : [...selectedCategoryProduct, finalValue];
     }
     onFilterParamsChange(params);
   };
@@ -82,7 +84,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
               type="checkbox"
               name="categoryProduct"
               value={item.id}
-              onChange={() => onChange("cp", item.name)}
+              onChange={() => onChange("cp", item.id)}
               className="me-1 h-4 w-4 border-cyan-200 focus:ring-cyan-200"
             />
             <span>{item.name}</span>
