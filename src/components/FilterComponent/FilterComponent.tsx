@@ -1,4 +1,4 @@
-import React, {useState } from "react";
+import React, { useState } from "react";
 import ProductCategory from "../../interfaces/productCategory";
 import FilterProps from "../../interfaces/filterProps";
 import { useProductCategories } from "../../hooks/productCategories";
@@ -11,40 +11,51 @@ interface FilterComponentProps {
   }) => void;
 }
 
+interface SelectedProductCategory {
+  id: number;
+  name: string;
+}
+
 const FilterComponent: React.FC<FilterComponentProps> = ({
   onFilterParamsChange,
 }) => {
-
   const [category, setCategory] = useState<string>("men");
-
-  const {data, isLoading} = useProductCategories();
   const [selectedCategoryProduct, setSelectedCategoryProduct] = useState<
-    number[]
+  SelectedProductCategory[]
   >([]);
 
-  const [params, setParams] = useState<FilterProps>({ category: "men", productCategory: [] });
+  const [params, setParams] = useState<FilterProps>({
+    category: "men",
+    productCategory: [],
+  });
 
-  const onChange = (key: string, value: string|number) => {
+  const { data, isLoading } = useProductCategories();
+
+  const onChange = (
+    key: string,
+    value: string | { id: number; name: string }
+  ) => {
     if (key === "category") {
       const finalValue = value.toString();
       params.category = finalValue;
       setCategory(finalValue);
-    } else {
-      const finalValue = Number(value);
+    } else if (key === "cp" && typeof value !== "string") {
       setSelectedCategoryProduct((previousValue) =>
-        previousValue?.includes(finalValue)
-          ? previousValue?.filter((item) => item !== finalValue)
-          : [...previousValue, finalValue]
+        previousValue?.some((item) => item.id === value.id)
+          ? previousValue?.filter((item) => item.id !== value.id)
+          : [...previousValue, value]
       );
 
-      params.productCategory = selectedCategoryProduct?.includes(finalValue)
-      ? selectedCategoryProduct?.filter((item) => item !== finalValue)
-      : [...selectedCategoryProduct, finalValue];
+      params.productCategory = selectedCategoryProduct?.some(
+        (item) => item.id === value.id
+      )
+        ? params.productCategory?.filter((item) => item !== value.id)
+        : [...params.productCategory, value.id];
     }
     onFilterParamsChange(params);
   };
 
-  if (isLoading) return <Loader/>
+  if (isLoading) return <Loader />;
 
   return (
     <section className="text-black w-40 min-h-screen">
@@ -75,7 +86,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
       </div>
       <span className="text-sm font-bold">Category</span>
       <div className="flex flex-col items-start text-sm font-bold space-y-2 p-2 border-t border-e">
-        {data?.map((item:ProductCategory) => (
+        {data?.map((item: ProductCategory) => (
           <label
             className="inline-flex items-center cursor-pointer"
             key={item.id}
@@ -84,7 +95,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
               type="checkbox"
               name="categoryProduct"
               value={item.id}
-              onChange={() => onChange("cp", item.id)}
+              onChange={() => onChange("cp", { id: item.id, name: item.name })}
               className="me-1 h-4 w-4 border-cyan-200 focus:ring-cyan-200"
             />
             <span>{item.name}</span>
@@ -95,9 +106,9 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
         {selectedCategoryProduct.map((item) => (
           <label
             className=" cursor-pointer border border-black rounded p-1 text-xs h-fit"
-            key={item}
+            key={item.id}
           >
-            {item}
+            {item.name}
           </label>
         ))}
       </div>
