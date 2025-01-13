@@ -1,6 +1,6 @@
-import facebook from '../../assets/facebook.png';
-import tiktok from '../../assets/tik-tok.png';
-import instagram from '../../assets/instagram.png';
+
+import { Link } from 'react-router';
+import { SOCIAL_LINKS } from '../../constants/constants';
 function Footer() {
   return (
     <footer>
@@ -25,15 +25,13 @@ function Footer() {
           <div>
             <h3 className='font-medium'>Connect with us</h3>
             <ul className='text-sm text-gray-300 flex flex-row space-x-4 mt-3 cursor-pointer'>
-              <li>
-                <img src={facebook} alt="" className='h-9 p-1 bg-gray-200 rounded-full'/>
-              </li>
-              <li>
-                <img src={instagram} alt="" className='h-9 p-1 bg-gray-200 rounded-full'/>
-              </li>
-              <li>
-                <img src={tiktok} alt="" className='h-9 p-1 bg-gray-200 rounded-full'/>
-              </li>
+              {SOCIAL_LINKS.map(item =>
+                <li>
+                  <Link to={item.url} target='_blank'>
+                    <img src={item.icon} alt="" className='h-9 p-1 bg-gray-200 rounded-full'/>
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
         </div>
