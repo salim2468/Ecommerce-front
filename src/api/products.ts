@@ -1,9 +1,9 @@
-import FilterProps from "../interfaces/filterProps";
+import ProductQueryParams from "../interfaces/productQueryParams";
 
-export const fetchProducts = async (params:FilterProps) => {
+export const fetchProducts = async (params:ProductQueryParams) => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
   
-  const response = await fetch(`${baseUrl}/product?category=${params.category}&product-category=${params.productCategory}`);
+  const response = await fetch(`${baseUrl}/product?category=${params.category}&product-category=${params.productCategory}&count=${params.count}`);
   if (!response.ok) {
     throw new Error("Network response was not ok");
   }
