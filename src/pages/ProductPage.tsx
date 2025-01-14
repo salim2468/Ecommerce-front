@@ -3,11 +3,13 @@ import Product from "../interfaces/products";
 import Loader from "../components/Loader/Loader";
 import { useProducts } from "../hooks/products";
 import FilterComponent from "../components/FilterComponent/FilterComponent";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FilterProps from "../interfaces/filterProps";
+import { useParams } from "react-router";
 
 const ProductPage: React.FC<{}> = () => {
-  const [props, setProps] = useState<FilterProps>({category: 'men', productCategory: []});
+  let { categoryParams } = useParams<{categoryParams:string}>();
+  const [props, setProps] = useState<FilterProps>({category: categoryParams?? 'men', productCategory: []});
   const { data, isLoading, isError, error } = useProducts(props);
   const onFilterParamsChange = (value: FilterProps) => {
     setProps((prev) => ({
@@ -16,12 +18,19 @@ const ProductPage: React.FC<{}> = () => {
     }));
   };
 
+  useEffect(()=> {
+    setProps((prevProps) => ({
+      ...prevProps,
+      category: categoryParams ?? 'men',
+    }));
+  }, [categoryParams])
+
   if (isError) return <p className="h-screen"> Error: {error.message}</p>;
 
   return (
     <section className="bg-gray-200 w-full p-6">
       <div className="flex">
-        <FilterComponent onFilterParamsChange={onFilterParamsChange} />
+        <FilterComponent onFilterParamsChange={onFilterParamsChange} catParams = {categoryParams}/>
         <div className="flex-1">
           {isLoading ? (
             <Loader />

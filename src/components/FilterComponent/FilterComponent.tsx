@@ -1,35 +1,26 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProductCategory from "../../interfaces/productCategory";
 import FilterProps from "../../interfaces/filterProps";
 import { useProductCategories } from "../../hooks/productCategories";
 import Loader from "../Loader/Loader";
-
-interface FilterComponentProps {
-  onFilterParamsChange: (value: {
-    category: string;
-    productCategory: number[];
-  }) => void;
-}
-
-interface SelectedProductCategory {
-  id: number;
-  name: string;
-}
+import { useNavigate } from "react-router";
+import SelectedProductCategory from "../../interfaces/selectedProductCategory";
+import FilterComponentProps from "../../interfaces/filterComponentProps";
 
 const FilterComponent: React.FC<FilterComponentProps> = ({
   onFilterParamsChange,
+  catParams
 }) => {
-  const [category, setCategory] = useState<string>("men");
-  const [selectedCategoryProduct, setSelectedCategoryProduct] = useState<
-  SelectedProductCategory[]
-  >([]);
-
-  const [params, setParams] = useState<FilterProps>({
-    category: "men",
-    productCategory: [],
-  });
-
+  const navigate = useNavigate(); 
+  const [category, setCategory] = useState<string>(catParams);
   const { data, isLoading } = useProductCategories();
+  const [selectedCategoryProduct, setSelectedCategoryProduct] = useState<SelectedProductCategory[]>([]);
+  const [params, setParams] = useState<FilterProps>({category: "men",productCategory: []});
+
+  useEffect(()=>{
+    setCategory(catParams ?? "men")
+    params.category = catParams ?? "men";
+  },[catParams])
 
   const onChange = (
     key: string,
@@ -39,6 +30,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
       const finalValue = value.toString();
       params.category = finalValue;
       setCategory(finalValue);
+      navigate(`/product/${finalValue}`, { replace: true });
     } else if (key === "cp" && typeof value !== "string") {
       setSelectedCategoryProduct((previousValue) =>
         previousValue?.some((item) => item.id === value.id)
