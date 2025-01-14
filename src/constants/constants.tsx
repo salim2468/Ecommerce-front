@@ -1,6 +1,10 @@
 import facebook from '../assets/facebook.png';
 import tiktok from '../assets/tik-tok.png';
 import instagram from '../assets/instagram.png';
+import men from "../assets/man.png";
+import women from "../assets/human.png";
+import all from "../assets/couple.png";
+
 
 export const SOCIAL_LINKS = [
   {
@@ -19,3 +23,9 @@ export const SOCIAL_LINKS = [
     icon: tiktok,
   },
 ];
+
+export const CATEGORY_ICON = {
+  Men: men,
+  Women: women,
+  All: all
+}

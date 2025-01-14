@@ -18,13 +18,10 @@ function Header() {
           <Link to="/" className="text-sm font-medium">
             Home
           </Link>
-          <Link to="/product" className="text-sm font-medium">
-            All
-          </Link>
-          <Link to="#" className="text-sm font-medium">
+          <Link to="/product/men" className="text-sm font-medium">
             Men
           </Link>
-          <Link to="#" className="text-sm font-medium">
+          <Link to="/product/women" className="text-sm font-medium">
             Women
           </Link>
         </div>
@@ -33,11 +30,6 @@ function Header() {
             Contact
           </Link>
           <img className="h-5 w-auto text-white" src={cart} alt="User" />
-          {/* <img
-            class="h-5 w-auto"
-            src={user}
-            alt="User"
-          /> */}
         </div>
       </div>
     </nav>
