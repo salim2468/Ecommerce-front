@@ -1,3 +1,4 @@
+import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import Loader from "../Loader/Loader";
@@ -5,7 +6,7 @@ import { fetchCategories } from "../../api/categories";
 import Category from "../../interfaces/category";
 import { CATEGORY_ICON } from "../../constants/constants";
 
-function CategorySection() {
+const CategorySection:React.FC<{}> = () => {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["category"],
     queryFn: fetchCategories,
@@ -21,7 +22,7 @@ function CategorySection() {
       <div className="my-2 space-x-5 flex justify-center flex-wrap text-white">
         {data?.data?.map((item: Category) => (
           <Link
-          to={`/${item.name.toLowerCase()}`}
+          to={`/product/${item.name.toLowerCase()}`}
             key={item.name}
             className="py-5 px-3 my-2 min-w-32 flex flex-col items-center bg-gray-500 shadow-inner hover:opacity-65 rounded-sm cursor-pointer"
           >
