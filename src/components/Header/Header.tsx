@@ -1,17 +1,14 @@
+import React from "react";
 import { Link } from "react-router";
 import cart from "../../assets/online-shopping.png";
 
-function Header() {
+const Header:React.FC<{}> = () => {
   return (
     <nav className="bg-gray-700 text-white">
       <div className="flex items-center justify-between py-6 px-5">
         <div className="flex shrink-0 items-center">
           <span className="font-extrabold text-xl flex items-center">
-            <span className="relative flex h-10 w-10">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-10 w-10 bg-sky-500 items-center justify-center">A</span>
-            </span>
-            Shop
+            E-cloth
           </span>
         </div>
         <div className="flex space-x-4">
