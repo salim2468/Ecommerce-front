@@ -9,8 +9,12 @@ function Footer() {
           <div>
             <h3 className='font-medium'>Online Shopping</h3>
             <ul className='text-sm text-gray-300 space-y-2'>
-              <li>Men</li>
-              <li>Women</li>
+              <li>
+                <Link to={"/product/men"}>Men</Link>
+              </li>
+              <li>
+                <Link to={"/product/women"}>Women</Link>
+              </li>
             </ul>
           </div>
           <div>
