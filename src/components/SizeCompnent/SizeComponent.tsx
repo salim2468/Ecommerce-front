@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import SizeComponentProps from "../../interfaces/SizeComponentProps";
+import SizeComponentProps from "../../interfaces/sizeComponentProps";
 
 const SizeComponent:React.FC<SizeComponentProps> = ({ type = "text" }) => {
   const sizes =
