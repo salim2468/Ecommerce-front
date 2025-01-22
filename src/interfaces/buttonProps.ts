@@ -2,6 +2,6 @@ export default interface ButtonProps {
   title: string;
   icon?: string;
   onClick: () => void;
-  buttonType?: number;
+  buttonType?: string;
   style?: StyleSheet;
 }
