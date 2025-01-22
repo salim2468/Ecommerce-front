@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import cart from "../../assets/online-shopping.png";
+import { MdShoppingCart } from "react-icons/md";
 
 const Header:React.FC<{}> = () => {
   return (
@@ -26,7 +26,7 @@ const Header:React.FC<{}> = () => {
           <Link to="#" className="text-sm">
             Contact
           </Link>
-          <img className="h-5 w-auto text-white" src={cart} alt="User" />
+          <MdShoppingCart/>
         </div>
       </div>
     </nav>
