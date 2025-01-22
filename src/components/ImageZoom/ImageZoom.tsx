@@ -1,5 +1,8 @@
 
-const ImageZoom = () => {
+import "./imageZoom.css"
+const ImageZoom = ({imgUrls}: {imgUrls:string}) => {
+console.log('Image zoom' + imgUrls);
+  
   const zoom = (e: any) => {
     const zoomer = e.currentTarget;
     let offsetX: number, offsetY: number;
@@ -21,11 +24,11 @@ const ImageZoom = () => {
       style={{
         width: "100%",
         backgroundImage:
-          "url(//res.cloudinary.com/active-bridge/image/upload/slide1.jpg)",
+          `url(${imgUrls})`,
       }}
     >
       <img
-        src="//res.cloudinary.com/active-bridge/image/upload/slide1.jpg"
+        src={imgUrls}
         alt="Zoomable"
       />
     </figure>
