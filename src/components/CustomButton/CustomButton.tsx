@@ -28,7 +28,7 @@ const CustomButton: React.FC<ButtonProps> = ({
       }`}
       onClick={onClick}
     >
-      {icon && <img src={icon} alt="" className="w-4" />}
+      {icon && icon}
       {title}
     </button>
   );
