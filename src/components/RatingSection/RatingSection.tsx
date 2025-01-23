@@ -3,6 +3,7 @@ import { useToogle } from "../../hooks/useToogle";
 import CustomButton from "../CustomButton/CustomButton";
 import RatingModal from "../RatingModal/RatingModal";
 import { MdOutlineStar } from "react-icons/md";
+import RenderStarProps from "../../interfaces/renderStarProps";
 
 const RatingSection: React.FC = () => {
   const [isShown, setIsShown] = useToogle(false);
@@ -45,9 +46,7 @@ const RatingSection: React.FC = () => {
   );
 };
 
-interface RenderStarProps {
-  total: number;
-}
+
 const RenderStar: React.FC<RenderStarProps> = ({ total }) => {
   const stars = [];
   for (let i = 0; i < total; i++) {
