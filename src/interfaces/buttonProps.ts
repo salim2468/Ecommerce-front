@@ -1,4 +1,4 @@
-import { IconType } from "react-icons";
+import React from "react";
 
 export default interface ButtonProps {
   title: string;

@@ -4,6 +4,7 @@ export default interface Product {
   description: string,
   price: number,
   isNew: boolean,
-  discountPercent: number,
+  discount_percentage: number,
   img: string,
+  product_image: [],
 }

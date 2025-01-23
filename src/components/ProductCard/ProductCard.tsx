@@ -1,13 +1,14 @@
 import React from "react";
-import Product from "../../interfaces/products";
-
-interface ProductCardProps {
-  item: Product
-}
+import { useNavigate } from "react-router";
+import ProductCardProps from "../../interfaces/productCardProps";
 
 const ProductCard: React.FC<ProductCardProps> = ({item}) => {
+  const navigate = useNavigate();
+  const handleClick = () => {
+    navigate(`/product/detail/${item.id}`);
+  }
   return (
-    <div className="cursor-pointer group hover:shadow">
+    <div className="cursor-pointer group hover:shadow" onClick={handleClick}>
       <a href="" className="relative">
         {item.isNew && (
           <span className="bg-orange-300 px-4 py-1 text-xs text-gray-900 absolute right-0">
@@ -20,7 +21,7 @@ const ProductCard: React.FC<ProductCardProps> = ({item}) => {
           <p className="text-sm font-semibold text-black">
             Rs. {item.price}
             <span className="ms-2 text-orange-500 text-xs">
-              {item.discountPercent > 0 && `(${item.discountPercent}% OFF)`}
+              {item.discount_percentage > 0 && `(${item.discount_percentage}% OFF)`}
             </span>
           </p>
         </div>
