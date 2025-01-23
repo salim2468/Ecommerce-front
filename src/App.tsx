@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import Footer from "./components/Footer/Footer";
 import ProductPage from "./pages/ProductPage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import DetailPage from "./pages/DetailPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -15,7 +16,8 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
-            <Route path="/product/:categoryParams" element={<ProductPage />} />
+          <Route path="/product/:categoryParams" element={<ProductPage />} />
+          <Route path="/product/detail/:id" element={<DetailPage/>} />
         </Routes>
         <Footer />
       </div>
