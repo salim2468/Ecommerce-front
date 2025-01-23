@@ -1,46 +1,74 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import SizeComponentProps from "../../interfaces/sizeComponentProps";
+import ProductAttribute from "../../interfaces/productAttribute";
 
-const SizeComponent:React.FC<SizeComponentProps> = ({ type = "text" }) => {
-  const sizes =
-    type === "text"
-      ? [
-          { id: 1, name: "S" },
-          { id: 2, name: "M" },
-          { id: 3, name: "L" },
-          { id: 4, name: "XL" },
-        ]
-      : [
-          { id: 11, name: "28" },
-          { id: 12, name: "29" },
-          { id: 13, name: "30" },
-          { id: 14, name: "31" },
-          { id: 15, name: "32" },
-          { id: 16, name: "33" },
-        ];
+const SizeComponent: React.FC<SizeComponentProps> = ({
+  productAttributes = [],
+  onClick,
+}) => {
+  console.log("SizeComponent");
 
-  const [selectedSize, setSelectedSize] = useState(sizes[0]);
-  const handleClick = (value: { id: number; name: string }) => {
+  const finalResult = productAttributes.reduce((result: any, item) => {
+    const groupedKey: string = item["size"];
+    if (!result[groupedKey]) {
+      result[groupedKey] = [];
+    }
+    result[groupedKey].push(item);
+
+    return result;
+  }, {});
+
+  const [selectedSize, setSelectedSize] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>("");
+  const [selectedProductAttribute, setSelectedProductAttribute] = useState<ProductAttribute | null>(null);
+  
+  const handleSizeClick = (value: string) => {
     setSelectedSize(value);
+    setSelectedColor('');
+    setSelectedProductAttribute(null);
   };
+  const handleColorClick = (value: ProductAttribute) => {
+    console.log('dfajksdhfjkashdfj', value);
+    setSelectedProductAttribute(value)
+    setSelectedColor(value.color);
+  }
+  useEffect(() => {
+    onClick(selectedProductAttribute);
+  }, [selectedProductAttribute])
+
   return (
-    <div className="py-2">
-      <p className="text-xs font-bold pb-2">SELECT SIZE</p>
-      <div className="flex space-x-3">
-        {sizes.map((size) => (
-          <span
-            key={size.id}
-            className={`rounded-full w-8 h-8 p-5 flex items-center justify-center hover:cursor-pointer border-2 border-gray-500 ${
-              selectedSize.name === size.name
-                ? "border-gray-800 bg-gray-400 text-gray-900"
-                : ""
-            }`}
-            onClick={() => handleClick(size)}
-          >
-            {size.name}
-          </span>
-        ))}
+    <div>
+      <div className="py-3">
+        <p className="text-xs font-bold pb-2">SELECT SIZE</p>
+        <div className="flex space-x-3">
+          {Object.keys(finalResult).map((size) => (
+            <span
+              key={size}
+              className={`rounded-full w-8 h-8 p-5 flex items-center justify-center hover:cursor-pointer border-2 border-gray-500 ${
+                selectedSize === size
+                  ? "border-gray-800 bg-gray-400 text-gray-900"
+                  : ""
+              }`}
+              onClick={() => handleSizeClick(size)}
+            >
+              {size}
+            </span>
+          ))}
+        </div>
       </div>
+      <div className="flex space-x-2 py-2">
+      {finalResult[selectedSize]?.map((item: ProductAttribute) => (
+        <span
+          key={item.id}
+          className={`border border-gray-400 text-xs px-2 py-1 font-semibold ${
+            selectedColor === item.color
+           && "bg-gray-400"}`}
+          onClick={() => handleColorClick(item)}
+        >
+          {item.color}
+        </span>
+      ))}
+    </div>
     </div>
   );
 };

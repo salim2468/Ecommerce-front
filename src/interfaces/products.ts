@@ -7,4 +7,5 @@ export default interface Product {
   discount_percentage: number,
   img: string,
   product_image: [],
+  product_attributes: [],
 }

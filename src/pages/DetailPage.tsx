@@ -10,9 +10,12 @@ import { useProductDetail } from "../hooks/productDetail";
 import { useParams } from "react-router";
 import Loader from "../components/Loader/Loader";
 import Product from "../interfaces/products";
+import ProductAttribute from "../interfaces/productAttribute";
 
 
 const DetailPage:React.FC = () => {
+  console.log('DetailPage');
+  
   const {id} = useParams();
   
   const { data, isLoading, isError, error } = useProductDetail(Number(id));
@@ -27,6 +30,10 @@ const DetailPage:React.FC = () => {
   const handleAddToWishList = () => {
     console.log("handleAddToWishList");
   };
+
+  const onSizeSelect = (value:ProductAttribute|null) => {
+    console.log('selected size: ' + value?.size + ' color: ' + value?.color); 
+  }
 
   return (
     <section className="grid sm:grid-cols md:grid-cols-2 bg-gray-300 text-black">
@@ -48,7 +55,7 @@ const DetailPage:React.FC = () => {
             inclusive of all taxes
           </p>
           <p>Color</p>
-          <SizeComponent />
+          <SizeComponent productAttributes={product?.product_attributes} onClick={onSizeSelect}/>
           <div className="py-2 flex gap-2">
             <CustomButton
               title="ADD TO CART"
