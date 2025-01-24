@@ -1,45 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import ProductAttributeComponentProps from "../../interfaces/productAttributeComponentProps";
 import ProductAttribute from "../../interfaces/productAttribute";
+import useProductAttributeComponent from "../../hooks/useProductAttributeComponent";
 
-const useProductAttributeComponent = (productAttributes, onClick) => {
-  const finalResult = productAttributes.reduce((result: any, item) => {
-    const groupedKey: string = item["size"];
-    if (!result[groupedKey]) {
-      result[groupedKey] = [];
-    }
-    result[groupedKey].push(item);
 
-    return result;
-  }, {});
 
-  const [selectedSize, setSelectedSize] = useState<string>("");
-  const [selectedColor, setSelectedColor] = useState<string>("");
-  const [selectedProductAttribute, setSelectedProductAttribute] = useState<ProductAttribute | null>(null);
-  
-  const handleSizeClick = (value: string) => {
-    setSelectedSize(value);
-    setSelectedColor('');
-    setSelectedProductAttribute(null);
-  };
-  const handleColorClick = (value: ProductAttribute) => {
-    console.log('dfajksdhfjkashdfj', value);
-    setSelectedProductAttribute(value)
-    setSelectedColor(value.color);
-  }
-  useEffect(() => {
-    onClick(selectedProductAttribute);
-  }, [selectedProductAttribute])
-
-  return {
-    finalResult,
-    selectedSize,
-    selectedColor,
-    selectedProductAttribute,
-    handleSizeClick,
-    handleColorClick,
-  }
-}
 const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   productAttributes = [],
   onClick,
@@ -50,7 +15,6 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
     finalResult,
     selectedSize,
     selectedColor,
-    selectedProductAttribute,
     handleSizeClick,
     handleColorClick,
   } = useProductAttributeComponent(productAttributes, onClick);
