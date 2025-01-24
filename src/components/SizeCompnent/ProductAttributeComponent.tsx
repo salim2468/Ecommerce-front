@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from "react";
-import SizeComponentProps from "../../interfaces/sizeComponentProps";
+import ProductAttributeComponentProps from "../../interfaces/productAttributeComponentProps";
 import ProductAttribute from "../../interfaces/productAttribute";
 
-const SizeComponent: React.FC<SizeComponentProps> = ({
-  productAttributes = [],
-  onClick,
-}) => {
-  console.log("SizeComponent");
-
+const useProductAttributeComponent = (productAttributes, onClick) => {
   const finalResult = productAttributes.reduce((result: any, item) => {
     const groupedKey: string = item["size"];
     if (!result[groupedKey]) {
@@ -35,6 +30,30 @@ const SizeComponent: React.FC<SizeComponentProps> = ({
   useEffect(() => {
     onClick(selectedProductAttribute);
   }, [selectedProductAttribute])
+
+  return {
+    finalResult,
+    selectedSize,
+    selectedColor,
+    selectedProductAttribute,
+    handleSizeClick,
+    handleColorClick,
+  }
+}
+const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
+  productAttributes = [],
+  onClick,
+}) => {
+  console.log("ProductAttributeComponent");
+
+  const {
+    finalResult,
+    selectedSize,
+    selectedColor,
+    selectedProductAttribute,
+    handleSizeClick,
+    handleColorClick,
+  } = useProductAttributeComponent(productAttributes, onClick);
 
   return (
     <div>
@@ -73,4 +92,4 @@ const SizeComponent: React.FC<SizeComponentProps> = ({
   );
 };
 
-export default SizeComponent;
+export default ProductAttributeComponent;

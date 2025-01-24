@@ -1,5 +1,5 @@
 import React from "react";
-import SizeComponent from "../components/SizeCompnent/SizeComponent";
+import ProductAttributeComponent from "../components/SizeCompnent/ProductAttributeComponent";
 import CustomButton from "../components/CustomButton/CustomButton";
 import CommentSection from "../components/CommentSection/CommentSection";
 import RatingSection from "../components/RatingSection/RatingSection";
@@ -55,7 +55,7 @@ const DetailPage:React.FC = () => {
             inclusive of all taxes
           </p>
           <p>Color</p>
-          <SizeComponent productAttributes={product?.product_attributes} onClick={onSizeSelect}/>
+          <ProductAttributeComponent productAttributes={product?.product_attributes} onClick={onSizeSelect}/>
           <div className="py-2 flex gap-2">
             <CustomButton
               title="ADD TO CART"
