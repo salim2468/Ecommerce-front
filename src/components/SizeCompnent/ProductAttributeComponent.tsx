@@ -2,6 +2,10 @@ import React from "react";
 import ProductAttributeComponentProps from "../../interfaces/productAttributeComponentProps";
 import ProductAttribute from "../../interfaces/productAttribute";
 import useProductAttributeComponent from "../../hooks/useProductAttributeComponent";
+import CustomButton from "../CustomButton/CustomButton";
+import { MdOutlineShoppingCart } from "react-icons/md";
+import { FaRegHeart } from "react-icons/fa";
+
 
 
 
@@ -18,6 +22,14 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
     handleSizeClick,
     handleColorClick,
   } = useProductAttributeComponent(productAttributes, onClick);
+
+  const handleAddToCart = () => {
+    console.log("handleClick");
+  };
+  const handleAddToWishList = () => {
+    console.log("handleAddToWishList");
+  };
+
 
   return (
     <div>
@@ -52,6 +64,20 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
         </span>
       ))}
     </div>
+    <div className="py-2 flex gap-2">
+            <CustomButton
+              title="ADD TO CART"
+              icon={<MdOutlineShoppingCart/>}
+              onClick={handleAddToCart}
+              buttonType="primaryLarge"
+            />
+            <CustomButton
+              title="Wishlist"
+              icon={<FaRegHeart/>}
+              onClick={handleAddToWishList}
+              buttonType="secondaryLarge"
+            />
+          </div>
     </div>
   );
 };
