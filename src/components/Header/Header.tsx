@@ -26,7 +26,9 @@ const Header:React.FC<{}> = () => {
           <Link to="#" className="text-sm">
             Contact
           </Link>
-          <MdShoppingCart/>
+          <Link to="/product/cart">
+            <MdShoppingCart/>
+          </Link>
         </div>
       </div>
     </nav>

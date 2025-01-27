@@ -6,13 +6,15 @@ const CustomButton: React.FC<ButtonProps> = ({
   icon,
   onClick,
   buttonType = 'primary',
+  style,
 }) => {
 
   const buttonVariants = {
-    default: "text-sm font-medium py-4 rounded flex justify-center items-center gap-x-2 min-w-52",
-    primary: "bg-gray-800 text-white hover:bg-gray-700",
-    secondary: "bg-white !text-black border border-gray-50 bg-transparent hover:border-black",
-    primarySmall: "py-0 px-2 min-w-min text-xs h-6"
+    default: `font-medium rounded flex justify-center items-center gap-x-2 w-full bg-gray-800 text-white ${style && style}`,
+    primarySmall: "text-xs py-0 px-2 w-min text-xs h-6 hover:bg-gray-700",
+    primary: "text-sm py-2 text-white hover:bg-gray-700",
+    primaryLarge: 'text-sm py-4 hover:bg-gray-700',
+    secondaryLarge: "bg-white !text-black border border-gray-50 bg-transparent hover:border-black py-3",
 
   }
   return (
@@ -24,7 +26,9 @@ const CustomButton: React.FC<ButtonProps> = ({
           ? buttonVariants.primary
           : buttonType === 'primarySmall'
           ? `${buttonVariants.primarySmall} ${buttonVariants.primary}`
-          : buttonVariants.secondary
+          : buttonType === 'primaryLarge'
+          ? `${buttonVariants.primaryLarge}`
+          : buttonVariants.secondaryLarge
       }`}
       onClick={onClick}
     >

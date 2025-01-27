@@ -1,11 +1,8 @@
 import React from "react";
 import ProductAttributeComponent from "../components/SizeCompnent/ProductAttributeComponent";
-import CustomButton from "../components/CustomButton/CustomButton";
 import CommentSection from "../components/CommentSection/CommentSection";
 import RatingSection from "../components/RatingSection/RatingSection";
 import ImageSection from "../components/ImageSection/ImageSection";
-import { MdOutlineShoppingCart } from "react-icons/md";
-import { FaRegHeart } from "react-icons/fa";
 import { useProductDetail } from "../hooks/productDetail";
 import { useParams } from "react-router";
 import Loader from "../components/Loader/Loader";
@@ -24,13 +21,6 @@ const DetailPage:React.FC = () => {
 
   if (isError) return <p className="h-screen"> Error: {error.message}</p>;
   
-  const handleAddToCart = () => {
-    console.log("handleClick");
-  };
-  const handleAddToWishList = () => {
-    console.log("handleAddToWishList");
-  };
-
   const onSizeSelect = (value:ProductAttribute|null) => {
     console.log('selected size: ' + value?.size + ' color: ' + value?.color); 
   }
@@ -56,19 +46,6 @@ const DetailPage:React.FC = () => {
           </p>
           <p>Color</p>
           <ProductAttributeComponent productAttributes={product?.product_attributes} onClick={onSizeSelect}/>
-          <div className="py-2 flex gap-2">
-            <CustomButton
-              title="ADD TO CART"
-              icon={<MdOutlineShoppingCart/>}
-              onClick={handleAddToCart}
-            />
-            <CustomButton
-              title="Wishlist"
-              icon={<FaRegHeart/>}
-              onClick={handleAddToWishList}
-              buttonType="secondary"
-            />
-          </div>
         </div>
         <RatingSection />
         <CommentSection />
