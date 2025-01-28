@@ -9,8 +9,8 @@ const ProductCard: React.FC<ProductCardProps> = ({item}) => {
   }
   return (
     <div className="cursor-pointer group hover:shadow" onClick={handleClick}>
-      <a href="" className="relative">
-        {item.isNew && (
+      <div className="relative">
+        {item.is_new && (
           <span className="bg-orange-300 px-4 py-1 text-xs text-gray-900 absolute right-0">
             New
           </span>
@@ -25,7 +25,7 @@ const ProductCard: React.FC<ProductCardProps> = ({item}) => {
             </span>
           </p>
         </div>
-      </a>
+      </div>
     </div>
   );
 };

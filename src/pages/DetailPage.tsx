@@ -1,5 +1,5 @@
 import React from "react";
-import ProductAttributeComponent from "../components/SizeCompnent/ProductAttributeComponent";
+import ProductAttributeComponent from "../components/ProductAttributeComponent/ProductAttributeComponent";
 import CommentSection from "../components/CommentSection/CommentSection";
 import RatingSection from "../components/RatingSection/RatingSection";
 import ImageSection from "../components/ImageSection/ImageSection";
@@ -45,7 +45,7 @@ const DetailPage:React.FC = () => {
             inclusive of all taxes
           </p>
           <p>Color</p>
-          <ProductAttributeComponent productAttributes={product?.product_attributes} onClick={onSizeSelect}/>
+          <ProductAttributeComponent productAttributes={product?.product_attributes} product={product} onClick={onSizeSelect}/>
         </div>
         <RatingSection />
         <CommentSection />

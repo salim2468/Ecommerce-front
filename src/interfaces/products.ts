@@ -3,9 +3,10 @@ export default interface Product {
   name: string,
   description: string,
   price: number,
-  isNew: boolean,
+  is_new: boolean,
   discount_percentage: number,
   img: string,
   product_image: [],
   product_attributes: [],
+  category: string,
 }

@@ -30,7 +30,7 @@ const ProductPage: React.FC<{}> = () => {
   return (
     <section className="bg-gray-200 w-full p-6">
       <div className="flex">
-        <FilterComponent onFilterParamsChange={onFilterParamsChange} catParams = {categoryParams}/>
+        <FilterComponent onFilterParamsChange={onFilterParamsChange} catParams = {categoryParams ?? ''}/>
         <div className="flex-1">
           {isLoading ? (
             <Loader />

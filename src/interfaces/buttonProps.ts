@@ -5,5 +5,6 @@ export default interface ButtonProps {
   icon?: React.ReactNode;
   onClick: () => void;
   buttonType?: string;
+  isDisable?: boolean;
   style?: string;
 }
