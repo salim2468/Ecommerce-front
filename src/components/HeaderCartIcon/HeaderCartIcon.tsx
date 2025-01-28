@@ -7,11 +7,13 @@ const HeaderCart: React.FC = () => {
   const totalProduct = useAppSelector((state) => state.cart.totalQuantity);
   return (
     <>
-      <Link to="/product/cart" className="relative">
+      <Link to="/product/cart" className="relative pr-2">
         <MdShoppingCart />
-        <div className="bg-orange-600 rounded-full h-4 w-4 text-xs text-bold text-center absolute -top-3 -right-3">
+        {totalProduct > 0 && 
+        <div className="bg-orange-600 rounded-full h-4 w-4 text-xs text-bold text-center absolute -top-3 -right-1">
           {totalProduct}
         </div>
+        }
       </Link>
     </>
   );
