@@ -2,6 +2,7 @@ import React from "react";
 import { useAppDispatch, useAppSelector } from "../../hooks/redux";
 import CartListCard from "../CartListCard/CartListCard";
 import { clearCart } from "../../features/cart/cart";
+import MessageComponent from "../MessageComponent/MessageComponent";
 
 const CartList: React.FC = () => {
   const cartItems = useAppSelector((state) => state.cart.cartItem);
@@ -19,7 +20,7 @@ const CartList: React.FC = () => {
       >
         REMOVE All
       </div>
-      {cartItems.map((cartItem) => (
+      {cartItems.length === 0 ? <MessageComponent text="Item not Found" subText="Add Product to cart."/> :cartItems.map((cartItem) => (
         <CartListCard cartItem={cartItem} key={cartItem.id} />
       ))}
     </div>
