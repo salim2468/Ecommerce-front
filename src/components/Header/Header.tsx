@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router";
-import { MdShoppingCart } from "react-icons/md";
+import HeaderCart from "../HeaderCartIcon/HeaderCartIcon";
 
-const Header:React.FC<{}> = () => {
+const Header: React.FC = () => {
   return (
     <nav className="bg-gray-700 text-white">
       <div className="flex items-center justify-between py-6 px-5">
@@ -26,13 +26,11 @@ const Header:React.FC<{}> = () => {
           <Link to="#" className="text-sm">
             Contact
           </Link>
-          <Link to="/product/cart">
-            <MdShoppingCart/>
-          </Link>
+          <HeaderCart />
         </div>
       </div>
     </nav>
   );
-}
+};
 
 export default Header;
