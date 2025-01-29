@@ -1,7 +1,10 @@
 import { useState } from "react";
 import ProductAttribute from "../interfaces/productAttribute";
+import { useAppSelector } from "./redux";
+import Product from "../interfaces/products";
 
-const useProductAttributeComponent = (productAttributes: ProductAttribute[],onClick: (selectedAttribute: ProductAttribute | null) => void) => {
+const useProductAttributeComponent = (productAttributes: ProductAttribute[],product:Product, onClick: (selectedAttribute: ProductAttribute | null) => void) => {
+  
   const finalResult = productAttributes.reduce((result: any, item) => {
     const groupedKey: string = item["size"];
     if (!result[groupedKey]) {
@@ -39,6 +42,16 @@ const useProductAttributeComponent = (productAttributes: ProductAttribute[],onCl
       setCounter(counter - 1)
     }
   }
+
+  // to check if existing product attribute is present in cart
+  let isSelectedAttributePresentInCart = false;
+  const cartProducts = useAppSelector((state)=> state.cart.cartItem)
+  const isCurrentInCart = cartProducts.filter((item)=> item.id === product.id && item.selectedProductAttribute?.id === selectedProductAttribute?.id)
+
+  if(isCurrentInCart.length) {
+    isSelectedAttributePresentInCart = true;
+  }
+
   return {
     finalResult,
     selectedSize,
@@ -48,7 +61,9 @@ const useProductAttributeComponent = (productAttributes: ProductAttribute[],onCl
     handleSizeClick,
     handleColorClick,
     incrementCounter,
-    decrementCounter
+    decrementCounter,
+    setCounter,
+    isSelectedAttributePresentInCart,
   }
 }
 

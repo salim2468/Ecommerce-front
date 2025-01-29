@@ -7,6 +7,7 @@ import { MdOutlineShoppingCart } from "react-icons/md";
 import { FaRegHeart } from "react-icons/fa";
 import { useAppDispatch } from "../../hooks/redux";
 import { addToCart } from "../../features/cart/cart";
+import { useNavigate } from "react-router";
 
 const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   productAttributes = [],
@@ -23,8 +24,10 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
     handleColorClick,
     incrementCounter,
     decrementCounter,
-  } = useProductAttributeComponent(productAttributes, onClick);
-
+    isSelectedAttributePresentInCart,
+  } = useProductAttributeComponent(productAttributes, product, onClick);
+  const navigate = useNavigate();
+  
   const dispatch = useAppDispatch();
 
   const handleAddToCart = () => {
@@ -39,6 +42,10 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
       })
     );
   };
+
+  const handleGoToCart = () => {
+    navigate('/product/cart')
+  }
 
   const handleAddToWishList = () => {
     console.log("handleAddToWishList");
@@ -71,14 +78,19 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
             className={`border border-gray-400 text-xs px-2 py-1 font-semibold cursor-pointer ${
               selectedColor === item.color && "bg-gray-400"
             }`}
-            
+
             onClick={() => handleColorClick(item)}
           >
             {item.color}
           </span>
         ))}
       </div>
-      {selectedProductAttribute?.id && (
+      {isSelectedAttributePresentInCart &&
+      <div className="text-sm font-medium border-2 border-yellow-600 bg-amber-100 p-3 rounded">
+        This Item is already added to cart. Please check in cart.
+      </div>
+      }
+      {(selectedProductAttribute?.id && !isSelectedAttributePresentInCart) && (
         <div className="flex items-center space-x-2">
           <CustomButton
             title="-"
@@ -94,6 +106,16 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
         </div>
       )}
       <div className="py-2 flex gap-2">
+        {isSelectedAttributePresentInCart
+        ?
+        <CustomButton
+        title="GO TO CART"
+        icon={<MdOutlineShoppingCart />}
+        onClick={handleGoToCart}
+        buttonType="primaryLarge"
+        />
+        
+        :      
         <CustomButton
           title="ADD TO CART"
           icon={<MdOutlineShoppingCart />}
@@ -101,6 +123,7 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
           buttonType="primaryLarge"
           isDisable={selectedProductAttribute?.id ? false : true}
         />
+}
         <CustomButton
           title="Wishlist"
           icon={<FaRegHeart />}
