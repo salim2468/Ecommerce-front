@@ -21,7 +21,7 @@ const CartList: React.FC = () => {
         REMOVE All
       </div>
       {cartItems.length === 0 ? <MessageComponent text="Item not Found" subText="Add Product to cart."/> :cartItems.map((cartItem) => (
-        <CartListCard cartItem={cartItem} key={cartItem.id} />
+        <CartListCard cartItem={cartItem} key={cartItem.selectedProductAttribute?.id} />
       ))}
     </div>
   );

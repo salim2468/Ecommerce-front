@@ -2,12 +2,23 @@ import React from "react";
 import { MdOutlineClose } from "react-icons/md";
 import CartListCardProps from "../../interfaces/cartListCardProps";
 import { useAppDispatch } from "../../hooks/redux";
-import { removeFromCart } from "../../features/cart/cart";
+import { removeFromCart, updateQuantity } from "../../features/cart/cart";
+import CounterComponent from "../CounterComponent/CounterComponent";
 
 const CartListCard: React.FC<CartListCardProps> = ({ cartItem }) => {
+
   const dispatch = useAppDispatch();
   const handleRemoveFromCart = () => {
     dispatch(removeFromCart(cartItem));
+  };
+  const handleQuantityChange = (quantity: number) => {
+    dispatch(
+      updateQuantity({
+        quantity,
+        product_id: cartItem.id,
+        product_attribute_id: cartItem?.selectedProductAttribute?.id ?? 0,
+      })
+    );
   };
 
   return (
@@ -27,25 +38,33 @@ const CartListCard: React.FC<CartListCardProps> = ({ cartItem }) => {
         </div>
         <span className="">{cartItem.description}</span>
         <p>
-          <span className="font-bold">Size: </span>
-          {cartItem?.selectedProductAttribute?.size}
+          <span className="mr-1">Size: </span>
+          <span className="font-bold">
+            {cartItem?.selectedProductAttribute?.size}
+          </span>
         </p>
         <p>
-          <span className="font-bold">Color: </span>
-          {cartItem?.selectedProductAttribute?.color}
+          <span className="mr-1">Color: </span>
+          <span className="font-bold">
+            {cartItem?.selectedProductAttribute?.color}
+          </span>
         </p>
         <p>
-          <span className="font-bold">Qty: </span>
-          {cartItem.quantity}
+          <span className="mr-1">Price</span>
+          <span className="font-bold">{cartItem.price}</span>
         </p>
-        <div className="flex justify-between">
+        <div className="flex justify-between pt-1">
+          <div className="flex items-center">
+            <span className="font-bold mr-2">Qty: </span>
+            <CounterComponent
+              value={cartItem?.quantity}
+              maxValue={cartItem.selectedProductAttribute?.quantity}
+              hanldeChange={handleQuantityChange}
+            />
+          </div>
           <p>
-            <span className="font-bold">Price </span>
-            {cartItem.price}
-          </p>
-          <p>
-            <span className="font-bold">Total </span>
-            {cartItem.total}
+            <span>Total </span>
+            <span className="font-bold text-base">{cartItem.total}</span>
           </p>
         </div>
       </div>
