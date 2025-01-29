@@ -68,9 +68,10 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
         {finalResult[selectedSize]?.map((item: ProductAttribute) => (
           <span
             key={item.id}
-            className={`border border-gray-400 text-xs px-2 py-1 font-semibold ${
+            className={`border border-gray-400 text-xs px-2 py-1 font-semibold cursor-pointer ${
               selectedColor === item.color && "bg-gray-400"
             }`}
+            
             onClick={() => handleColorClick(item)}
           >
             {item.color}

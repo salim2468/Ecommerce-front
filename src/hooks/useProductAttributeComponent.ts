@@ -23,10 +23,11 @@ const useProductAttributeComponent = (productAttributes: ProductAttribute[],onCl
     setSelectedProductAttribute(null);
   };
   const handleColorClick = (value: ProductAttribute) => {
-    console.log('dfajksdhfjkashdfj', value);
-    setSelectedProductAttribute(value)
-    setSelectedColor(value.color);
-    setCounter(1);
+    if(selectedColor !== value.color){
+      setSelectedProductAttribute(value)
+      setSelectedColor(value.color);
+      setCounter(1);
+    }
   }
 
   const incrementCounter = () => {
