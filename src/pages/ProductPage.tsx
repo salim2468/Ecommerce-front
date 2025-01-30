@@ -6,6 +6,9 @@ import FilterComponent from "../components/FilterComponent/FilterComponent";
 import { useEffect, useState } from "react";
 import FilterProps from "../interfaces/filterProps";
 import { useParams } from "react-router";
+import useDebounce from "../hooks/useDebounce";
+import { MdSearch } from "react-icons/md";
+import MessageComponent from "../components/MessageComponent/MessageComponent";
 
 const ProductPage: React.FC<{}> = () => {
   let { categoryParams } = useParams<{ categoryParams: string }>();
@@ -30,25 +33,31 @@ const ProductPage: React.FC<{}> = () => {
     }));
   }, [categoryParams]);
 
+  const debouncedValue = useDebounce(keyword, 700);
+  console.log("debouncedValue", debouncedValue);
+
   useEffect(() => {
     setProps((prevProps) => ({
       ...prevProps,
-      keyword,
+      keyword: debouncedValue,
     }));
-  }, [keyword]);
+  }, [debouncedValue]);
 
   if (isError) return <p className="h-screen"> Error: {error.message}</p>;
 
   return (
     <section className="bg-gray-200 w-full p-6">
       <div className="flex justify-end mb-3">
-        <input
-          type="text"
-          className="bg-gray-400 min-w-64 text-black text-sm focus:outline focus:outline-0 resize-none p-2	mb-2 placeholder:text-gray-700"
-          placeholder="Search here"
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-        />
+        <div className="flex justify-center items-center bg-gray-400 mb-4">
+          <MdSearch size={22} className="m-2" />
+          <input
+            type="text"
+            className="bg-gray-400 min-w-62 min-h-100% text-black text-sm focus:outline focus:outline-0 resize-none p-2 placeholder:text-gray-700"
+            placeholder="Search here"
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+          />
+        </div>
       </div>
       <div className="flex">
         <FilterComponent
@@ -58,12 +67,14 @@ const ProductPage: React.FC<{}> = () => {
         <div className="flex-1">
           {isLoading ? (
             <Loader />
-          ) : (
+          ) : data?.data?.length ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
               {data?.data?.map((item: Product) => (
                 <ProductCard key={item.id} item={item} />
               ))}
             </div>
+          ) : (
+            <MessageComponent text="No Data"/>
           )}
         </div>
       </div>
