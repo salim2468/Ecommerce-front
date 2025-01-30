@@ -2,25 +2,30 @@ import React, { useEffect, useState } from "react";
 import ProductCategory from "../../interfaces/productCategory";
 import FilterProps from "../../interfaces/filterProps";
 import { useProductCategories } from "../../hooks/productCategories";
-import Loader from "../Loader/Loader";
 import { useNavigate } from "react-router";
 import SelectedProductCategory from "../../interfaces/selectedProductCategory";
 import FilterComponentProps from "../../interfaces/filterComponentProps";
+import ShimmerLoader from "../ShimmerLoader/ShimmerLoader";
 
 const FilterComponent: React.FC<FilterComponentProps> = ({
   onFilterParamsChange,
-  catParams
+  catParams,
 }) => {
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
   const [category, setCategory] = useState<string>(catParams);
   const { data, isLoading } = useProductCategories();
-  const [selectedCategoryProduct, setSelectedCategoryProduct] = useState<SelectedProductCategory[]>([]);
-  const [params, setParams] = useState<FilterProps>({category: "men",productCategory: []});
+  const [selectedCategoryProduct, setSelectedCategoryProduct] = useState<
+    SelectedProductCategory[]
+  >([]);
+  const [params, setParams] = useState<FilterProps>({
+    category: "men",
+    productCategory: [],
+  });
 
-  useEffect(()=>{
-    setCategory(catParams ?? "men")
+  useEffect(() => {
+    setCategory(catParams ?? "men");
     params.category = catParams ?? "men";
-  },[catParams])
+  }, [catParams]);
 
   const onChange = (
     key: string,
@@ -47,7 +52,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
     onFilterParamsChange(params);
   };
 
-  if (isLoading) return <Loader />;
+  if (isLoading) return <ShimmerLoader />;
 
   return (
     <section className="text-black w-40 min-h-screen">
