@@ -20,6 +20,7 @@ const FilterComponent: React.FC<FilterComponentProps> = ({
   const [params, setParams] = useState<FilterProps>({
     category: "men",
     productCategory: [],
+    keyword: "",
   });
 
   useEffect(() => {

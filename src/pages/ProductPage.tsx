@@ -8,9 +8,14 @@ import FilterProps from "../interfaces/filterProps";
 import { useParams } from "react-router";
 
 const ProductPage: React.FC<{}> = () => {
-  let { categoryParams } = useParams<{categoryParams:string}>();
-  const [props, setProps] = useState<FilterProps>({category: categoryParams?? 'men', productCategory: []});
+  let { categoryParams } = useParams<{ categoryParams: string }>();
+  const [props, setProps] = useState<FilterProps>({
+    category: categoryParams ?? "men",
+    productCategory: [],
+    keyword: "",
+  });
   const { data, isLoading, isError, error } = useProducts(props);
+  const [keyword, setKeyword] = useState<string>("");
   const onFilterParamsChange = (value: FilterProps) => {
     setProps((prev) => ({
       ...prev,
@@ -18,19 +23,38 @@ const ProductPage: React.FC<{}> = () => {
     }));
   };
 
-  useEffect(()=> {
+  useEffect(() => {
     setProps((prevProps) => ({
       ...prevProps,
-      category: categoryParams ?? 'men',
+      category: categoryParams ?? "men",
     }));
-  }, [categoryParams])
+  }, [categoryParams]);
+
+  useEffect(() => {
+    setProps((prevProps) => ({
+      ...prevProps,
+      keyword,
+    }));
+  }, [keyword]);
 
   if (isError) return <p className="h-screen"> Error: {error.message}</p>;
 
   return (
     <section className="bg-gray-200 w-full p-6">
+      <div className="flex justify-end mb-3">
+        <input
+          type="text"
+          className="bg-gray-400 min-w-64 text-black text-sm focus:outline focus:outline-0 resize-none p-2	mb-2 placeholder:text-gray-700"
+          placeholder="Search here"
+          value={keyword}
+          onChange={(e) => setKeyword(e.target.value)}
+        />
+      </div>
       <div className="flex">
-        <FilterComponent onFilterParamsChange={onFilterParamsChange} catParams = {categoryParams ?? ''}/>
+        <FilterComponent
+          onFilterParamsChange={onFilterParamsChange}
+          catParams={categoryParams ?? ""}
+        />
         <div className="flex-1">
           {isLoading ? (
             <Loader />
