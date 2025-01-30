@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-function MainBanner() {
+const MainBanner:React.FC = () => {
   return (
     <section
       className="relative bg-cover bg-center h-screen"
@@ -15,7 +15,7 @@ function MainBanner() {
         </p>
         <div className="flex">
           <Link
-            to="/product"
+            to="/product/men"
             className="px-6 py-2 bg-gray-700 border border-gray-900 hover:bg-transparent hover:text-gray-900 rounded-sm text-l font-medium transistion duration-500"
           >
             Shop Now
