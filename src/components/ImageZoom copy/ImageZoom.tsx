@@ -1,8 +1,5 @@
-
-import "./imageZoom.css"
-const ImageZoom = ({imgUrls}: {imgUrls:string}) => {
-console.log('Image zoom' + imgUrls);
-  
+import "./imageZoom.css";
+const ImageZoom = ({ imgUrls }: { imgUrls: string }) => {
   const zoom = (e: any) => {
     const zoomer = e.currentTarget;
     let offsetX: number, offsetY: number;
@@ -23,14 +20,10 @@ console.log('Image zoom' + imgUrls);
       onMouseMove={zoom}
       style={{
         width: "100%",
-        backgroundImage:
-          `url(${imgUrls})`,
+        backgroundImage: `url(${imgUrls})`,
       }}
     >
-      <img
-        src={imgUrls}
-        alt="Zoomable"
-      />
+      <img src={imgUrls} alt="Zoomable" />
     </figure>
   );
 };

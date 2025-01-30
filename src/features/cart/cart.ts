@@ -19,7 +19,6 @@ export const cartSlice = createSlice({
       state.totalQuantity += action.payload.quantity;
     },
     removeFromCart: (state, action: PayloadAction<CartItem>) => {
-      console.log("product removed to cart");
       state.cartItem = state.cartItem.filter(
         (item) => item.id !== action.payload.id
       );

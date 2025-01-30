@@ -9,21 +9,18 @@ import Loader from "../components/Loader/Loader";
 import Product from "../interfaces/products";
 import ProductAttribute from "../interfaces/productAttribute";
 
+const DetailPage: React.FC = () => {
+  const { id } = useParams();
 
-const DetailPage:React.FC = () => {
-  console.log('DetailPage');
-  
-  const {id} = useParams();
-  
   const { data, isLoading, isError, error } = useProductDetail(Number(id));
-  const product:Product = data?.data || {};
+  const product: Product = data?.data || {};
   if (isLoading) return <Loader />;
 
   if (isError) return <p className="h-screen"> Error: {error.message}</p>;
-  
-  const onSizeSelect = (value:ProductAttribute|null) => {
-    console.log('selected size: ' + value?.size + ' color: ' + value?.color); 
-  }
+
+  const onSizeSelect = (value: ProductAttribute | null) => {
+    console.log("selected size: " + value?.size + " color: " + value?.color);
+  };
 
   return (
     <section className="grid sm:grid-cols md:grid-cols-2 bg-gray-300 text-black">
@@ -39,13 +36,19 @@ const DetailPage:React.FC = () => {
         <div className="border-b border-black">
           <div className="space-x-4 flex items-center">
             <p className="font-bold pb-2">Rs {product.price}</p>
-            <p className="text-orange-500 font-bold text-sm pb-2">({product.discount_percentage}% OFF)</p>
+            <p className="text-orange-500 font-bold text-sm pb-2">
+              ({product.discount_percentage}% OFF)
+            </p>
           </div>
           <p className="text-xs font-bold text-green-700 pb-2">
             inclusive of all taxes
           </p>
           <p>Color</p>
-          <ProductAttributeComponent productAttributes={product?.product_attributes} product={product} onClick={onSizeSelect}/>
+          <ProductAttributeComponent
+            productAttributes={product?.product_attributes}
+            product={product}
+            onClick={onSizeSelect}
+          />
         </div>
         <RatingSection />
         <CommentSection />
