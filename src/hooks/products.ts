@@ -12,7 +12,7 @@ export const useProducts = (params: ProductQueryParams, enabled = true) => {
       params.productCategory,
       params.keyword,
     ],
-    queryFn: () => fetchProducts(params),
+    queryFn: () => fetchProducts({pageParams:1, params}),
     enabled: enabled,
     // (!!params.category ||
     // !!params.productCategory ||

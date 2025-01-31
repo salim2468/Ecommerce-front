@@ -3,12 +3,14 @@ import Product from "../interfaces/products";
 import Loader from "../components/Loader/Loader";
 import { useProducts } from "../hooks/products";
 import FilterComponent from "../components/FilterComponent/FilterComponent";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import FilterProps from "../interfaces/filterProps";
 import { useParams } from "react-router";
 import useDebounce from "../hooks/useDebounce";
 import { MdSearch } from "react-icons/md";
 import MessageComponent from "../components/MessageComponent/MessageComponent";
+import { useProductsInfinteQuery } from "../hooks/useProductsInfiniteQuery";
+import CustomButton from "../components/CustomButton/CustomButton";
 
 const ProductPage: React.FC<{}> = () => {
   let { categoryParams } = useParams<{ categoryParams: string }>();
@@ -17,7 +19,16 @@ const ProductPage: React.FC<{}> = () => {
     productCategory: [],
     keyword: "",
   });
-  const { data, isLoading, isError, error } = useProducts(props);
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage,
+    isFetching,
+  } = useProductsInfinteQuery(props);
   const [keyword, setKeyword] = useState<string>("");
   const onFilterParamsChange = (value: FilterProps) => {
     setProps((prev) => ({
@@ -42,8 +53,7 @@ const ProductPage: React.FC<{}> = () => {
     }));
   }, [debouncedValue]);
 
-  if (isError)
-    <MessageComponent text={error.message}/>;
+  if (isError) <MessageComponent text={error.message} />;
 
   return (
     <section className="bg-gray-200 w-full p-6">
@@ -67,14 +77,35 @@ const ProductPage: React.FC<{}> = () => {
         <div className="flex-1">
           {isLoading ? (
             <Loader />
-          ) : data?.data?.length ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-              {data?.data?.map((item: Product) => (
-                <ProductCard key={item.id} item={item} />
-              ))}
-            </div>
           ) : (
-            <MessageComponent text="No Data"/>
+            <>
+              {data?.pages.map((group, i) => (
+                <div
+                  className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8"
+                  key={i}
+                >
+                  {group.data.map((item: Product) => (
+                    <ProductCard key={item.id} item={item} />
+                  ))}
+                </div>
+              ))}
+              <div>
+                
+                <button
+                  onClick={() => fetchNextPage()}
+                  disabled={!hasNextPage || isFetchingNextPage}
+                >
+                  {isFetchingNextPage
+                    ? "Loading more..."
+                    : hasNextPage
+                    ? "Load More"
+                    : "Nothing more to load"}
+                </button>
+              </div>
+              <div>
+                {isFetching && !isFetchingNextPage ? "Fetching..." : null}
+              </div>
+            </>
           )}
         </div>
       </div>
