@@ -34,7 +34,6 @@ const ProductPage: React.FC<{}> = () => {
   }, [categoryParams]);
 
   const debouncedValue = useDebounce(keyword, 700);
-  console.log("debouncedValue", debouncedValue);
 
   useEffect(() => {
     setProps((prevProps) => ({
@@ -43,7 +42,8 @@ const ProductPage: React.FC<{}> = () => {
     }));
   }, [debouncedValue]);
 
-  if (isError) return <p className="h-screen"> Error: {error.message}</p>;
+  if (isError)
+    <MessageComponent text={error.message}/>;
 
   return (
     <section className="bg-gray-200 w-full p-6">
