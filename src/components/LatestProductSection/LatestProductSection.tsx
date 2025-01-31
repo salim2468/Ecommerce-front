@@ -1,16 +1,29 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import { useProducts } from "../../hooks/products";
 import Loader from "../Loader/Loader";
+import { useOnScreen } from "../../hooks/useOnScreen";
 
 const LatestProductSection: React.FC = () => {
-  const { data, isLoading, isError, error } = useProducts({ count: 4 });
+  const { data, isLoading, isError, error, refetch } = useProducts(
+    { count: 4 },
+    false
+  );
+  const [ref, isVisible] = useOnScreen();
+
+  useEffect(() => {
+    if (isVisible) {
+      refetch();
+    }
+  }, [isVisible]);
 
   if (isError) <p>{error.message}</p>;
 
   return (
     <section className="bg-gray-300 py-12 px-12 mx-auto text-black">
-      <h3 className="text-center font-medium">Latest Product</h3>
+      <h3 className="text-center font-medium" ref={ref}>
+        Latest Product
+      </h3>
       {isLoading ? (
         <Loader />
       ) : (
@@ -20,6 +33,7 @@ const LatestProductSection: React.FC = () => {
           ))}
         </div>
       )}
+      <div></div>
     </section>
   );
 };

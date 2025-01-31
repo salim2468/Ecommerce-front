@@ -8,6 +8,7 @@ import { FaRegHeart } from "react-icons/fa";
 import { useAppDispatch } from "../../hooks/redux";
 import { addToCart } from "../../features/cart/cart";
 import { useNavigate } from "react-router";
+import MessageComponent from "../MessageComponent/MessageComponent";
 
 const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   productAttributes = [],
@@ -84,9 +85,7 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
         ))}
       </div>
       {isSelectedAttributePresentInCart && (
-        <div className="text-sm font-medium border-2 border-yellow-600 bg-amber-100 p-3 rounded">
-          This Item is already added to cart. Please check in cart.
-        </div>
+        <MessageComponent text="This Item is already added to cart. Please check in cart."/>
       )}
       {selectedProductAttribute?.id && !isSelectedAttributePresentInCart && (
         <div className="flex items-center space-x-2">

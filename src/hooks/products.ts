@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchProducts } from "../api/products";
 import ProductQueryParams from "../interfaces/productQueryParams";
 
-export const useProducts = (params: ProductQueryParams) => {
+export const useProducts = (params: ProductQueryParams, enabled = true) => {
   console.log("params", params);
 
   return useQuery({
@@ -13,10 +13,10 @@ export const useProducts = (params: ProductQueryParams) => {
       params.keyword,
     ],
     queryFn: () => fetchProducts(params),
-    enabled:
-      !!params.category ||
-      !!params.productCategory ||
-      !!params.count ||
-      !!params.keyword,
+    enabled:enabled,
+      // (!!params.category ||
+      // !!params.productCategory ||
+      // !!params.count ||
+      // !!params.keyword) && enabled,
   });
 };
