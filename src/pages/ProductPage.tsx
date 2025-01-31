@@ -1,7 +1,6 @@
 import ProductCard from "../components/ProductCard/ProductCard";
 import Product from "../interfaces/products";
 import Loader from "../components/Loader/Loader";
-import { useProducts } from "../hooks/products";
 import FilterComponent from "../components/FilterComponent/FilterComponent";
 import React, { useEffect, useState } from "react";
 import FilterProps from "../interfaces/filterProps";
@@ -79,32 +78,35 @@ const ProductPage: React.FC<{}> = () => {
             <Loader />
           ) : (
             <>
-              {data?.pages.map((group, i) => (
-                <div
-                  className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8"
-                  key={i}
-                >
-                  {group.data.map((item: Product) => (
-                    <ProductCard key={item.id} item={item} />
-                  ))}
-                </div>
-              ))}
-              <div>
-                
-                <button
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                {data?.pages.map((group) =>
+                  group.data.length ? (
+                    group.data.map((item: Product) => (
+                      <ProductCard key={item.id} item={item} />
+                    ))
+                  ) : (
+                    <MessageComponent
+                      key={group.nextCursor ?? "no-products"}
+                      text="No Product Found"
+                    />
+                  )
+                )}
+              </div>
+              <div className=" flex justify-center">
+                <CustomButton
+                  title={
+                    isFetchingNextPage
+                      ? "Loading more..."
+                      : hasNextPage
+                      ? "Load More"
+                      : "Nothing more to load"
+                  }
                   onClick={() => fetchNextPage()}
-                  disabled={!hasNextPage || isFetchingNextPage}
-                >
-                  {isFetchingNextPage
-                    ? "Loading more..."
-                    : hasNextPage
-                    ? "Load More"
-                    : "Nothing more to load"}
-                </button>
+                  isDisable={!hasNextPage || isFetchingNextPage}
+                  style="w-48"
+                />
               </div>
-              <div>
-                {isFetching && !isFetchingNextPage ? "Fetching..." : null}
-              </div>
+              <div>{isFetching && !isFetchingNextPage ? <Loader /> : null}</div>
             </>
           )}
         </div>
