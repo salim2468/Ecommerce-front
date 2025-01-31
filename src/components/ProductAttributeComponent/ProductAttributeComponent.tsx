@@ -85,7 +85,7 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
         ))}
       </div>
       {isSelectedAttributePresentInCart && (
-        <MessageComponent text="This Item is already added to cart. Please check in cart."/>
+        <MessageComponent text="This Item is already added to cart. Please check in cart." />
       )}
       {selectedProductAttribute?.id && !isSelectedAttributePresentInCart && (
         <div className="flex items-center space-x-2">

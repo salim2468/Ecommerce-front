@@ -13,10 +13,10 @@ export const useProducts = (params: ProductQueryParams, enabled = true) => {
       params.keyword,
     ],
     queryFn: () => fetchProducts(params),
-    enabled:enabled,
-      // (!!params.category ||
-      // !!params.productCategory ||
-      // !!params.count ||
-      // !!params.keyword) && enabled,
+    enabled: enabled,
+    // (!!params.category ||
+    // !!params.productCategory ||
+    // !!params.count ||
+    // !!params.keyword) && enabled,
   });
 };
