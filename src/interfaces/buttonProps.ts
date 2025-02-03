@@ -6,5 +6,6 @@ export default interface ButtonProps {
   onClick: () => void;
   buttonType?: string;
   isDisable?: boolean;
+  isLoading?: boolean;
   style?: string;
 }

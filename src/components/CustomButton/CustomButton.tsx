@@ -1,5 +1,6 @@
 import React from "react";
 import ButtonProps from "../../interfaces/buttonProps";
+import Spinner from "../Spinner/Spinner";
 
 const CustomButton: React.FC<ButtonProps> = ({
   title,
@@ -7,10 +8,11 @@ const CustomButton: React.FC<ButtonProps> = ({
   onClick,
   buttonType = "primary",
   isDisable = false,
+  isLoading = false,
   style,
 }) => {
   const buttonVariants = {
-    default: `font-medium flex justify-center items-center gap-x-2 w-full bg-gray-800 text-white ${
+    default: `font-medium flex justify-center items-center gap-x-2 w-full bg-gray-800 text-white min-w-44 ${
       style && style
     }`,
     primarySmall: "text-xs py-0 px-2 w-min text-xs h-6 hover:bg-gray-700",
@@ -31,13 +33,18 @@ const CustomButton: React.FC<ButtonProps> = ({
             ? `${buttonVariants.primaryLarge}`
             : buttonVariants.secondaryLarge
         }
-        ${isDisable && 'cursor-not-allowed'} 
+        ${(isDisable||isLoading) && "cursor-not-allowed"} 
       `}
       onClick={onClick}
       disabled={isDisable}
     >
-      {icon && icon}
-      {title}
+      {isLoading ? (
+        <Spinner />
+      ) : (
+        <>
+          {icon && icon} {title}
+        </>
+      )}
     </button>
   );
 };
