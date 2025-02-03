@@ -23,7 +23,7 @@ const DetailPage: React.FC = () => {
   };
 
   return (
-    <section className="grid sm:grid-cols md:grid-cols-2 bg-gray-300 text-black">
+    <section className="grid sm:grid-cols md:grid-cols-2 bg-gray-300 text-black p-5">
       {/* image section */}
       <ImageSection productImages={product.product_image} />
       {/* description section */}
@@ -43,7 +43,6 @@ const DetailPage: React.FC = () => {
           <p className="text-xs font-bold text-green-700 pb-2">
             inclusive of all taxes
           </p>
-          <p>Color</p>
           <ProductAttributeComponent
             productAttributes={product?.product_attributes}
             product={product}
