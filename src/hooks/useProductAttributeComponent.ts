@@ -34,7 +34,7 @@ const useProductAttributeComponent = (productAttributes: ProductAttribute[],prod
   }
 
   const incrementCounter = () => {
-    if( counter < (selectedProductAttribute?.quantity ||  5))
+    if( counter < Math.min(selectedProductAttribute?.quantity || 5, 5))
     setCounter(counter + 1)
   }
   const decrementCounter = ()  => {
