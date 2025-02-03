@@ -2,9 +2,17 @@ import React from "react";
 import PriceDetailRowComponent from "../PriceDetailRowComponent/PriceDetailRowComponent";
 import CustomButton from "../CustomButton/CustomButton";
 import { useAppSelector } from "../../hooks/redux";
+import { useNavigate } from "react-router";
 
 const PriceDetailCompomponent:React.FC = () => {
   const totalPrice = useAppSelector((state)=> state.cart.totalPrice)
+  const navigate = useNavigate();
+  const user = null;
+  const handlePlaceOrder = () => {
+    if (!user) {
+      navigate(`/login?redirect=${encodeURIComponent(location.pathname)}`);
+    }
+  }
   return (
     <div className="bg-gray-400 text-black p-2 pt-10 w-full lg:w-1/3">
       <span className="text-xs font-bold">PRICE DETAIL (5 items)</span>
@@ -33,7 +41,7 @@ const PriceDetailCompomponent:React.FC = () => {
       />
       <CustomButton
         title="PlACE ORDER"
-        onClick={() => {}}
+        onClick={handlePlaceOrder}
         buttonType="primary"
         style="my-2"
       />
