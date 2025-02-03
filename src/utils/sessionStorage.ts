@@ -1,4 +1,4 @@
-export const SessionStorage = {
+const SessionStorage = {
   setItem: (key: string, value: any) => {
     try {
       sessionStorage.setItem(key, value);
@@ -29,3 +29,4 @@ export const SessionStorage = {
     }
   },
 };
+export default SessionStorage;
