@@ -16,8 +16,10 @@ const CustomButton: React.FC<ButtonProps> = ({
       style && style
     }`,
     primarySmall: "text-xs py-0 w-min text-xs h-6 hover:bg-gray-700",
-    primary: "text-sm py-3 text-white hover:bg-gray-700 w-full sm:max-w-max sm:min-w-44",
-    primaryLarge: "text-sm py-4 hover:bg-gray-700 w-full sm:max-w-max sm:min-w-44",
+    primary:
+      "text-sm py-3 text-white hover:bg-gray-700 w-full sm:max-w-max sm:min-w-44",
+    primaryLarge:
+      "text-sm py-4 hover:bg-gray-700 w-full sm:max-w-max sm:min-w-44",
     secondaryLarge:
       "bg-white !text-black border border-gray-50 bg-transparent hover:border-black py-4 w-full sm:max-w-max sm:min-w-44",
   };
@@ -33,7 +35,7 @@ const CustomButton: React.FC<ButtonProps> = ({
             ? `${buttonVariants.primaryLarge}`
             : buttonVariants.secondaryLarge
         }
-        ${(isDisable||isLoading) && "cursor-not-allowed"} 
+        ${(isDisable || isLoading) && "cursor-not-allowed"} 
       `}
       onClick={onClick}
       disabled={isDisable}
