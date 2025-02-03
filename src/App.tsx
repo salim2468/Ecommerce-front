@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import DetailPage from "./pages/DetailPage";
 import CartPage from "./pages/CartPage";
 import LoginPage from "./pages/LoginPage";
+import OtpPage from "./pages/OtpPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ function App() {
           <Route path="/product/detail/:id" element={<DetailPage/>} />
           <Route path="/product/cart" element={<CartPage />} />
           <Route path="/login" element={<LoginPage/> } />
+          <Route path="/opt" element={<OtpPage/>} />
         </Routes>
         <Footer />
       </div>

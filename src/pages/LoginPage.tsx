@@ -11,7 +11,7 @@ const LoginPage: React.FC = () => {
     
     const onClickHandle = () => {
       const searchParams = new URLSearchParams(location.search);
-      const redirectTo = searchParams.get("redirect") || "/";
+      const redirectTo = searchParams.get("redirect") || "/opt";
       navigate(redirectTo);
   };
 
