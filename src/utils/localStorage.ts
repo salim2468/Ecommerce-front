@@ -1,4 +1,4 @@
-export const LocalStorage = {
+const LocalStorage = {
   setItem: (key: string, value: any) => {
     try {
       localStorage.setItem(key, value);
@@ -29,3 +29,5 @@ export const LocalStorage = {
     }
   },
 };
+
+export default LocalStorage;
