@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ProductAttributeComponent from "../components/ProductAttributeComponent/ProductAttributeComponent";
 import CommentSection from "../components/CommentSection/CommentSection";
 import RatingSection from "../components/RatingSection/RatingSection";
@@ -11,6 +11,9 @@ import ProductAttribute from "../interfaces/productAttribute";
 
 const DetailPage: React.FC = () => {
   const { id } = useParams();
+  useEffect(() => {
+    window.scrollTo(0, 0); // Scroll to top
+  }, []);
 
   const { data, isLoading, isError, error } = useProductDetail(Number(id));
   const product: Product = data?.data || {};
