@@ -71,7 +71,8 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
           ))}
         </div>
       </div>
-      <div className="flex space-x-2 py-2">
+      <div className="flex space-x-2 py-2 items-center">
+        <p className="text-xs font-bold">COLOR</p>
         {finalResult[selectedSize]?.map((item: ProductAttribute) => (
           <span
             key={item.id}
