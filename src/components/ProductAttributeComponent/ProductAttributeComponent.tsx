@@ -103,7 +103,7 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
           />
         </div>
       )}
-      <div className="py-2 flex gap-2">
+      <div className="py-2 flex gap-2 flex-wrap">
         {isSelectedAttributePresentInCart ? (
           <CustomButton
             title="GO TO CART"
