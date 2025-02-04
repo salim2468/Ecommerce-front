@@ -1,9 +1,11 @@
 import React, { useRef, useState } from "react";
 import CustomButton from "../components/CustomButton/CustomButton";
+import { useNavigate } from "react-router";
 const OtpPage: React.FC = () => {
   const [otp, setOtp] = useState<string[]>(["", "", "", ""]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const inputs = useRef<any>([]);
+  const navigate = useNavigate();
   const otpDigitsLength = otp.length;
 
   const handleOnChange = (
@@ -34,7 +36,8 @@ const OtpPage: React.FC = () => {
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
-    }, 5000)
+      navigate('/user-detail');
+    }, 2000)
   }
 
   return (
@@ -59,7 +62,6 @@ const OtpPage: React.FC = () => {
       <CustomButton
         title="Verify OTP"
         onClick={onClickVerifyOtp}
-        style="w-fit"
         isLoading={isLoading}
       />
       <span className="text-xs my-3">Resend OTP code.</span>

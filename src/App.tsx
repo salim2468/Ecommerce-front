@@ -9,6 +9,7 @@ import DetailPage from "./pages/DetailPage";
 import CartPage from "./pages/CartPage";
 import LoginPage from "./pages/LoginPage";
 import OtpPage from "./pages/OtpPage";
+import SignupDetailPage from "./pages/SignupDetailPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ function App() {
           <Route path="/product/cart" element={<CartPage />} />
           <Route path="/login" element={<LoginPage/> } />
           <Route path="/opt" element={<OtpPage/>} />
+          <Route path="/user-detail" element={<SignupDetailPage/>} />
         </Routes>
         <Footer />
       </div>
