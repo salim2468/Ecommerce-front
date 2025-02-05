@@ -13,10 +13,8 @@ const LoginPage: React.FC = () => {
     
     const onClickHandle = () => {
       setIsLoading(true);
-      console.log('onclick');
-      
-      const searchParams = new URLSearchParams(location.search);
-      const redirectTo = searchParams.get("redirect") || "/opt";
+      const searchParams = location.search;
+      const redirectTo = searchParams ? `/opt${searchParams}` : '/otp';      
       setTimeout(()=> {
         setIsLoading(false);
         navigate(redirectTo);

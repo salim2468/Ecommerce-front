@@ -34,14 +34,16 @@ const OtpPage: React.FC = () => {
 
   const onClickVerifyOtp = () => {
     setIsLoading(true);
+    const searchParams = location.search;
+    const redirectTo = searchParams ? `/user-detail${searchParams}` : '/user-detail';      
     setTimeout(() => {
       setIsLoading(false);
-      navigate('/user-detail');
+      navigate(redirectTo);
     }, 2000)
   }
 
   return (
-    <section className="w-screen sm:w-80 h-screen bg-white text-black m-auto flex flex-col items-center">
+    <section className="w-screen sm:w-80 min-h-screen bg-white text-black m-auto flex flex-col items-center">
       <h3 className="font-bold my-5">Otp</h3>
       <p className="text-xs my-2">Enter the opt code you received</p>
       <div className="flex space-x-1 justify-center my-2">
