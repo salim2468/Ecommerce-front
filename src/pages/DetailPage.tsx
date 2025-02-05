@@ -53,7 +53,7 @@ const DetailPage: React.FC = () => {
           />
         </div>
         <RatingSection />
-        <CommentSection />
+        <CommentSection productId={Number(id)}/>
       </div>
     </section>
   );
