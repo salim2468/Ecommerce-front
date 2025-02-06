@@ -9,14 +9,14 @@ const RatingModal: React.FC<RatingModalProps> = ({ onClosed }) => {
   };
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-      <div className="bg-gray-400 rounded-lg shadow-lg w-96 p-3 relative">
+      <div className="bg-gray-200 rounded-sm shadow-lg w-96 p-3 relative">
         <div className="flex justify-between items-center mb-4">
-          <h3>Rating</h3>
-          <div onClick={onClosed}>
+          <h3 className="font-bold">Rating</h3>
+          <div className="cursor-pointer" onClick={onClosed}>
             <MdOutlineClose />
           </div>
         </div>
-        <p className="text-sm">Please Rate the product</p>
+        <p className="text-sm">Please, Rate the product.</p>
         <div className="flex gap-x-2 cursor-pointer">
           {rate.map((item) => (
             <MdOutlineStar

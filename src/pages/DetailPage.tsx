@@ -8,6 +8,7 @@ import { useParams } from "react-router";
 import Loader from "../components/Loader/Loader";
 import Product from "../interfaces/products";
 import ProductAttribute from "../interfaces/productAttribute";
+import { MdStar } from "react-icons/md";
 
 const DetailPage: React.FC = () => {
   const { id } = useParams();
@@ -34,8 +35,11 @@ const DetailPage: React.FC = () => {
         <div className="border-b border-black">
           <p className="text-lg font-bold">{product.name}</p>
           <p className="text-gray-600">{product.description}</p>
-          <span className="border-b ">Rating</span>
         </div>
+        <div className="border border-gray-500 flex w-fit my-4 p-2">
+           <span className="pr-2">Rating</span>
+           <span className="flex items-center border-l border-gray-500 pl-2"> <MdStar/>{Number(product?.rating?.average).toFixed(1)}</span>
+        </div> 
         <div className="border-b border-black">
           <div className="space-x-4 flex items-center">
             <p className="font-bold pb-2">Rs {product.price}</p>
@@ -52,7 +56,7 @@ const DetailPage: React.FC = () => {
             onClick={onSizeSelect}
           />
         </div>
-        <RatingSection />
+        <RatingSection rating={product?.rating}/>
         <CommentSection productId={Number(id)}/>
       </div>
     </section>
