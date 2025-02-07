@@ -26,6 +26,7 @@ function App() {
           <Route path="/login" element={<LoginPage/> } />
           <Route path="/opt" element={<OtpPage/>} />
           <Route path="/signup" element={<SignupDetailPage/>} />
+          <Route path="/login" element={<LoginPage/>} />
         </Routes>
         <Footer />
       </div>

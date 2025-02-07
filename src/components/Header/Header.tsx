@@ -23,8 +23,8 @@ const Header: React.FC = () => {
           </Link>
         </div>
         <div className="flex shrink-0 items-center space-x-4">
-          <Link to="#" className="text-sm">
-            Contact
+          <Link to="/signup" className="text-sm">
+            SignUp
           </Link>
           <HeaderCart />
         </div>
