@@ -104,6 +104,7 @@ const ProductPage: React.FC<{}> = () => {
                   onClick={() => fetchNextPage()}
                   isDisable={!hasNextPage || isFetchingNextPage}
                   style="w-48"
+                  isLoading={isFetchingNextPage}
                 />
               </div>
               <div>{isFetching && !isFetchingNextPage ? <Loader /> : null}</div>
