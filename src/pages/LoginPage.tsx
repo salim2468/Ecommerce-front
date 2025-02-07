@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import CustomButton from "../components/CustomButton/CustomButton";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { login } from "../api/login";
+import CustomInput from "../components/CustomInput/CustomInput";
 
 interface LoginFormData {
   email: string;
@@ -28,12 +29,12 @@ const LoginPage: React.FC = () => {
     setIsLoading(true);
     const searchParams = location.search;
     try {
-      const response = await login(data);
+      await login(data);
       const redirectTo = searchParams ? `/opt${searchParams}` : "/";
       navigate(redirectTo);
     } catch (e) {
       console.log("catch");
-      console.log(e);
+      console.log('Error while login ', e);
     }
   };
 
@@ -41,20 +42,18 @@ const LoginPage: React.FC = () => {
     <div className="w-screen sm:w-80 h-screen bg-white text-black m-auto flex flex-col">
       <img src={loginFormImgUrl} className="h-40" />
       <div className="px-8 sm:px-2 flex flex-col items-center">
-        <h3 className="my-8 font-bold text-lg">Login Or SignUp</h3>
-        <input
+        <h3 className="my-8 font-bold text-lg">Login</h3>
+        <CustomInput
           type="email"
-          className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 resize-none p-2 placeholder:text-gray-700 mb-5"
           placeholder="Email"
           value={data.email}
-          onChange={(e) => handleInputChange(e)}
+          handleOnChange={handleInputChange}
         />
-        <input
+        <CustomInput
           type="password"
-          className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 resize-none p-2 placeholder:text-gray-700 mb-5"
           placeholder="Password"
           value={data.password}
-          onChange={(e) => handleInputChange(e)}
+          handleOnChange={handleInputChange}
         />
         <p className="text-sm mb-5">
           By continuing, I agree to the
@@ -66,6 +65,12 @@ const LoginPage: React.FC = () => {
           onClick={onClickHandle}
           isLoading={isLoading}
         />
+        <p className="text-xs my-4">
+          No Account yet,{" "}
+          <span className="font-bold cursor-pointer">
+            <Link to="/signup">Create Account.</Link>
+          </span>
+        </p>
       </div>
     </div>
   );

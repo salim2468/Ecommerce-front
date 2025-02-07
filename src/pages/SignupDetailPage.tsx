@@ -115,7 +115,12 @@ const SignupDetailPage: React.FC = () => {
         onClick={onClickHandle}
         isLoading={isLoading}
       />
-      <Link to="/login">Login</Link>
+      <p className="text-xs my-4">
+          Already Created Account,{" "}
+          <span className="font-bold cursor-pointer">
+          <Link to="/login">Signin</Link>
+          </span>
+        </p>
     </div>
   );
 };
