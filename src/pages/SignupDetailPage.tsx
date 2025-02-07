@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import CustomButton from "../components/CustomButton/CustomButton";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { registerUser } from "../api/signup";
 import CustomInput from "../components/CustomInput/CustomInput";
 
@@ -115,6 +115,7 @@ const SignupDetailPage: React.FC = () => {
         onClick={onClickHandle}
         isLoading={isLoading}
       />
+      <Link to="/login">Login</Link>
     </div>
   );
 };

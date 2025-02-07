@@ -35,7 +35,7 @@ const OtpPage: React.FC = () => {
   const onClickVerifyOtp = () => {
     setIsLoading(true);
     const searchParams = location.search;
-    const redirectTo = searchParams ? `/user-detail${searchParams}` : '/user-detail';      
+    const redirectTo = searchParams ? `/signup${searchParams}` : '/signup';      
     setTimeout(() => {
       setIsLoading(false);
       navigate(redirectTo);
