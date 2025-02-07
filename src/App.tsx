@@ -25,7 +25,7 @@ function App() {
           <Route path="/product/cart" element={<CartPage />} />
           <Route path="/login" element={<LoginPage/> } />
           <Route path="/opt" element={<OtpPage/>} />
-          <Route path="/user-detail" element={<SignupDetailPage/>} />
+          <Route path="/signup" element={<SignupDetailPage/>} />
         </Routes>
         <Footer />
       </div>

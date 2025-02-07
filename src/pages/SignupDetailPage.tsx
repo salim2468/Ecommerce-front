@@ -1,25 +1,29 @@
 import React, { useState } from "react";
 import CustomButton from "../components/CustomButton/CustomButton";
 import { useNavigate } from "react-router";
+import { registerUser } from "../api/signup";
+import CustomInput from "../components/CustomInput/CustomInput";
 
 interface SingupUserDetail {
-  fullName: string;
+  name: string;
   address: string;
   city: string;
   province: string;
   district: string;
   mobile: number;
+  email: string;
   password: string;
   confirmPassword: string;
 }
 const SignupDetailPage: React.FC = () => {
   const initialUserData = {
-    fullName: "",
+    name: "",
     address: "",
     city: "",
     province: "",
     district: "",
     mobile: 977,
+    email: "",
     password: "",
     confirmPassword: "",
   };
@@ -30,22 +34,25 @@ const SignupDetailPage: React.FC = () => {
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setData({ ...data, [e.target.name]: e.target.value });
   };
-  const onClickHandle = () => {
+  const onClickHandle = async () => {
     setIsLoading(true);
     const searchParams = new URLSearchParams(location.search);
     const redirectTo = searchParams.get("redirect") || "/";
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await registerUser(data);
       navigate(redirectTo);
-    }, 2000);
+    } catch (e) {
+      setIsLoading(false);
+      console.log("catch");
+    }
   };
 
   return (
     <div className="w-screen sm:w-80 min-h-screen	 bg-white text-black m-auto flex flex-col items-center sm:px-2 px-8 py-4">
-      <h3 className="my-8 font-bold text-lg">Login Or SignUp</h3>
+      <h3 className="my-8 font-bold text-lg">SignUp</h3>
       <CustomInput
-        value={data?.fullName}
-        name="fullName"
+        value={data?.name}
+        name="name"
         placeholder="Full Name"
         handleOnChange={handleOnChange}
       />
@@ -80,6 +87,13 @@ const SignupDetailPage: React.FC = () => {
         handleOnChange={handleOnChange}
       />
       <CustomInput
+        value={data?.email}
+        name="email"
+        placeholder="Email"
+        type="email"
+        handleOnChange={handleOnChange}
+      />
+      <CustomInput
         value={data?.password}
         name="password"
         placeholder="Password"
@@ -102,32 +116,6 @@ const SignupDetailPage: React.FC = () => {
         isLoading={isLoading}
       />
     </div>
-  );
-};
-
-interface CustomInput {
-  value: string|number;
-  placeholder?: string;
-  name?: string;
-  type?: string;
-  handleOnChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-}
-const CustomInput: React.FC<CustomInput> = ({
-  value,
-  placeholder,
-  name,
-  type = "text",
-  handleOnChange,
-}) => {
-  return (
-    <input
-      type={type}
-      className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 focus:border-gray-900 resize-none p-2 placeholder:text-gray-700 mb-5"
-      placeholder={placeholder}
-      name={name}
-      value={value}
-      onChange={(e) => handleOnChange(e)}
-    />
   );
 };
 
