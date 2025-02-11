@@ -16,6 +16,8 @@ export const login = async (data: any) => {
   if(response.status === 200) {
     const data = await response.json();
     LocalStorage.setItem('token', data.token);
+    return data.user;
   }
+  
   return response.json();
 };

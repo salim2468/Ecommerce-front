@@ -3,6 +3,8 @@ import CustomButton from "../components/CustomButton/CustomButton";
 import { Link, useNavigate } from "react-router";
 import { login } from "../api/login";
 import CustomInput from "../components/CustomInput/CustomInput";
+import { useAppDispatch } from "../hooks/redux";
+import { addUser } from "../features/user/user";
 
 interface LoginFormData {
   email: string;
@@ -11,10 +13,11 @@ interface LoginFormData {
 const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [data, setData] = useState<LoginFormData>({
-    email: "user@gmail.com",
-    password: "user123",
+    email: "test@gmail.com",
+    password: "test1234",
   });
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const loginFormImgUrl =
     "https://plus.unsplash.com/premium_photo-1672883552013-506440b2f11c?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8ZGVhbHMlMjBzaG9waW5nfGVufDB8fDB8fHww";
 
@@ -29,7 +32,8 @@ const LoginPage: React.FC = () => {
     setIsLoading(true);
     const searchParams = location.search;
     try {
-      await login(data);
+      const response = await login(data);
+      dispatch(addUser({...response}))
       const redirectTo = searchParams ? `/opt${searchParams}` : "/";
       navigate(redirectTo);
     } catch (e) {
