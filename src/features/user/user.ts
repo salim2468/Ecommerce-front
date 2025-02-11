@@ -21,12 +21,12 @@ export const userSlice = createSlice({
       state.user = action.payload;
       state.isAuthenticated = true;
     },
-    logout: (state) => {
+    logoutUser: (state) => {
         state.user = null;
         state.isAuthenticated = false;
     }
   },
 });
 
-export const { addUser } = userSlice.actions;
+export const { addUser, logoutUser } = userSlice.actions;
 export default userSlice.reducer;

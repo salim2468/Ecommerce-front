@@ -3,9 +3,15 @@ import { Link } from "react-router";
 import HeaderCart from "../HeaderCartIcon/HeaderCartIcon";
 import { MdKeyboardArrowDown, MdPerson } from "react-icons/md";
 import { useAppSelector } from "../../hooks/redux";
+import { useDispatch } from "react-redux";
+import { logoutUser } from "../../features/user/user";
 
 const Header: React.FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
+  const dispatch = useDispatch();
+  const handleLogout = () => {
+    dispatch(logoutUser());
+  };
   return (
     <nav className="bg-gray-700 text-white">
       <div className="flex items-center justify-between py-6 px-5">
@@ -71,14 +77,13 @@ const Header: React.FC = () => {
                     </a>
                   </li>
                   <li>
-                    <form method="POST" action="#">
-                      <button
-                        type="submit"
-                        className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
-                      >
-                        Sign out
-                      </button>
-                    </form>
+                    <button
+                      type="submit"
+                      className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+                      onClick={handleLogout}
+                    >
+                      Sign out
+                    </button>
                   </li>
                 </ul>
               </div>
