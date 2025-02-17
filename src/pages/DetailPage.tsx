@@ -38,7 +38,7 @@ const DetailPage: React.FC = () => {
         </div>
         <div className="border border-gray-500 flex w-fit my-4 p-2">
            <span className="pr-2">Rating</span>
-           <span className="flex items-center border-l border-gray-500 pl-2"> <MdStar/>{Number(product?.rating?.average).toFixed(1)}</span>
+           <span className="flex items-center border-l border-gray-500 pl-2"> <MdStar/>{product?.rating ? Number(product?.rating?.average).toFixed(1) : '-'}</span>
         </div> 
         <div className="border-b border-black">
           <div className="space-x-4 flex items-center">
