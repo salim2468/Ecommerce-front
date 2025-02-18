@@ -1,6 +1,5 @@
 import React from "react";
 import PriceDetailRowComponent from "../PriceDetailRowComponent/PriceDetailRowComponent";
-import CustomButton from "../CustomButton/CustomButton";
 import { useAppSelector } from "../../hooks/redux";
 import { useNavigate } from "react-router";
 

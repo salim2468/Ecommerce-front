@@ -5,7 +5,7 @@ import { useProductCategories } from "../../hooks/productCategories";
 import { useNavigate } from "react-router";
 import SelectedProductCategory from "../../interfaces/selectedProductCategory";
 import FilterComponentProps from "../../interfaces/filterComponentProps";
-import ShimmerLoader from "../ShimmerLoader/ShimmerLoader";
+import ShimmerLoader from "../../common/ShimmerLoader/ShimmerLoader";
 
 const FilterComponent: React.FC<FilterComponentProps> = ({
   onFilterParamsChange,

@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import { useProducts } from "../../hooks/products";
-import Loader from "../Loader/Loader";
 import { useOnScreen } from "../../hooks/useOnScreen";
+import Loader from "../../common/Loader/Loader";
 
 const LatestProductSection: React.FC = () => {
   const { data, isLoading, isError, error, refetch } = useProducts(

@@ -1,10 +1,10 @@
 import React from "react";
 import { useToogle } from "../../hooks/useToogle";
-import CustomButton from "../CustomButton/CustomButton";
 import RatingModal from "../RatingModal/RatingModal";
 import { MdOutlineStar } from "react-icons/md";
 import RenderStarProps from "../../interfaces/renderStarProps";
 import RatingSectionProps from "../../interfaces/ratingSectionProps";
+import CustomButton from "../../common/CustomButton/CustomButton";
 
 const RatingSection: React.FC<RatingSectionProps> = ({ rating }) => {
   const [isShown, setIsShown] = useToogle(false);

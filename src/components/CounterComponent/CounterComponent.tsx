@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CustomButton from "../CustomButton/CustomButton";
+import CustomButton from "../../common/CustomButton/CustomButton";
 
 const CounterComponent = ({ value, maxValue, hanldeChange }: any) => {
   const [counter, setCounter] = useState<number>(value);

@@ -1,10 +1,10 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
-import Loader from "../Loader/Loader";
 import { fetchCategories } from "../../api/categories";
 import Category from "../../interfaces/category";
 import { CATEGORY_ICON } from "../../constants/constants";
+import Loader from "../../common/Loader/Loader";
 
 const CategorySection:React.FC<{}> = () => {
   const { data, isLoading, isError, error } = useQuery({
