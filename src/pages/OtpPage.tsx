@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
-import CustomButton from "../components/CustomButton/CustomButton";
 import { useNavigate } from "react-router";
+import CustomButton from "../common/CustomButton/CustomButton";
 const OtpPage: React.FC = () => {
   const [otp, setOtp] = useState<string[]>(["", "", "", ""]);
   const [isLoading, setIsLoading] = useState<boolean>(false);

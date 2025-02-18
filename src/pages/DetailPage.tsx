@@ -5,10 +5,10 @@ import RatingSection from "../components/RatingSection/RatingSection";
 import ImageSection from "../components/ImageSection/ImageSection";
 import { useProductDetail } from "../hooks/productDetail";
 import { useParams } from "react-router";
-import Loader from "../components/Loader/Loader";
 import Product from "../interfaces/products";
 import ProductAttribute from "../interfaces/productAttribute";
 import { MdStar } from "react-icons/md";
+import Loader from "../common/Loader/Loader";
 
 const DetailPage: React.FC = () => {
   const { id } = useParams();

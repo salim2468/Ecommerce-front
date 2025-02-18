@@ -1,6 +1,5 @@
 import ProductCard from "../components/ProductCard/ProductCard";
 import Product from "../interfaces/products";
-import Loader from "../components/Loader/Loader";
 import FilterComponent from "../components/FilterComponent/FilterComponent";
 import React, { useEffect, useState } from "react";
 import FilterProps from "../interfaces/filterProps";
@@ -9,7 +8,8 @@ import useDebounce from "../hooks/useDebounce";
 import { MdSearch } from "react-icons/md";
 import MessageComponent from "../components/MessageComponent/MessageComponent";
 import { useProductsInfinteQuery } from "../hooks/useProductsInfiniteQuery";
-import CustomButton from "../components/CustomButton/CustomButton";
+import Loader from "../common/Loader/Loader";
+import CustomButton from "../common/CustomButton/CustomButton";
 
 const ProductPage: React.FC<{}> = () => {
   let { categoryParams } = useParams<{ categoryParams: string }>();
