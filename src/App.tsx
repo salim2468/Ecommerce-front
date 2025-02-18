@@ -1,8 +1,6 @@
 import { Route, Routes } from "react-router";
 import "./App.css";
-import Header from "./components/Header/Header";
 import Home from "./pages/Home";
-import Footer from "./components/Footer/Footer";
 import ProductPage from "./pages/ProductPage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import DetailPage from "./pages/DetailPage";
@@ -10,6 +8,8 @@ import CartPage from "./pages/CartPage";
 import LoginPage from "./pages/LoginPage";
 import OtpPage from "./pages/OtpPage";
 import SignupDetailPage from "./pages/SignupDetailPage";
+import Header from "./common/Header/Header";
+import Footer from "./common/Footer/Footer";
 
 function App() {
   const queryClient = new QueryClient();
