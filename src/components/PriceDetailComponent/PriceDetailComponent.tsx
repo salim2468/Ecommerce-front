@@ -2,6 +2,7 @@ import React from "react";
 import PriceDetailRowComponent from "../PriceDetailRowComponent/PriceDetailRowComponent";
 import { useAppSelector } from "../../hooks/redux";
 import { useNavigate } from "react-router";
+import CustomButton from "../../common/CustomButton/CustomButton";
 
 const PriceDetailCompomponent:React.FC = () => {
   const totalPrice = useAppSelector((state)=> state.cart.totalPrice)
