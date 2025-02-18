@@ -1,27 +1,17 @@
 import LocalStorage from "../utils/localStorage";
+import { fetchWithAuth } from "./fetchWithAuth";
 
-export const logout = async () => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
-  const token = LocalStorage.getItem('token');
-
-  if (!token) {
-      console.error('No token found. User is not logged in.');
-      return;
-  }
-
-  const response = await fetch(`${baseUrl}/logout`, {
-    method: 'POST',
-    headers: { 
-      'Content-Type':'application/json',
-      'Accept':'application/json',
-      'Authorization': `Bearer ${token}`}
+export const logout = async (): Promise<any> => {
+  const response = await fetchWithAuth("logout", {
+    method: "POST",
   });
   if (!response.ok) {
+    console.log("!response ok, Status: ", response.status);
     throw new Error("Network response was not ok");
   }
-  if(response.status === 200) {
+  if (response.status === 200) {
     const data = await response.json();
-    LocalStorage.removeItem('token');
+    LocalStorage.removeItem("token");
     return data;
   }
   

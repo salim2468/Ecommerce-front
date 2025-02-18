@@ -1,15 +1,17 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, resolvePath } from "react-router";
 import { MdKeyboardArrowDown, MdPerson } from "react-icons/md";
 import { useAppSelector } from "../../hooks/redux";
 import { useDispatch } from "react-redux";
 import { logoutUser } from "../../features/user/user";
 import HeaderCart from "../../components/HeaderCartIcon/HeaderCartIcon";
+import { logout } from "../../api/logout";
 
 const Header: React.FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const dispatch = useDispatch();
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await logout();
     dispatch(logoutUser());
   };
   return (
