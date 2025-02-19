@@ -10,6 +10,10 @@ import OtpPage from "./pages/OtpPage";
 import SignupDetailPage from "./pages/SignupDetailPage";
 import Header from "./common/Header/Header";
 import Footer from "./common/Footer/Footer";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminProductPage from "./pages/admin/product/AdminProductPage";
+import AdminAddProductPage from "./pages/admin/product/AdminAddProductPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -27,6 +31,12 @@ function App() {
           <Route path="/opt" element={<OtpPage/>} />
           <Route path="/signup" element={<SignupDetailPage/>} />
           <Route path="/login" element={<LoginPage/>} />
+
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="product" element={<AdminProductPage />} />
+            <Route path="product/add" element={<AdminAddProductPage />} />
+          </Route>
         </Routes>
         <Footer />
       </div>
