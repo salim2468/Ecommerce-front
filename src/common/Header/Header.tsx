@@ -1,11 +1,12 @@
 import React from "react";
-import { Link, resolvePath } from "react-router";
+import { Link } from "react-router";
 import { MdKeyboardArrowDown, MdPerson } from "react-icons/md";
 import { useAppSelector } from "../../hooks/redux";
 import { useDispatch } from "react-redux";
 import { logoutUser } from "../../features/user/user";
 import HeaderCart from "../../components/HeaderCartIcon/HeaderCartIcon";
-import { logout } from "../../api/logout";
+import { logout } from "../../api/auth";
+
 
 const Header: React.FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);

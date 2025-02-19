@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { login } from "../api/login";
 import { useAppDispatch } from "../hooks/redux";
 import { addUser } from "../features/user/user";
 import CustomInput from "../common/CustomInput/CustomInput";
 import CustomButton from "../common/CustomButton/CustomButton";
+import { login } from "../api/auth";
 
 interface LoginFormData {
   email: string;

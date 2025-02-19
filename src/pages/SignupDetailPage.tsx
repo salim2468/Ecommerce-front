@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { registerUser } from "../api/signup";
 import CustomInput from "../common/CustomInput/CustomInput";
 import CustomButton from "../common/CustomButton/CustomButton";
+import { registerUser } from "../api/auth";
 
 interface SingupUserDetail {
   name: string;
