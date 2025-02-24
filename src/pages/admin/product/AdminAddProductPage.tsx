@@ -2,6 +2,10 @@ import { useProductCategories } from "../../../hooks/productCategories";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import Loader from "../../../common/Loader/Loader";
+import LabelInput from "../../../components/LabelInput/LabelInput";
+import CustomButton from "../../../common/CustomButton/CustomButton";
+import CustomLabel from "../../../common/CustomLabel/CustomLabel";
+import { addProduct } from "../../../api/products";
 
 const AdminAddProductPage = () => {
   const [formData, setFormData] = useState({
@@ -53,183 +57,96 @@ const AdminAddProductPage = () => {
   };
 
   if (isLoading) return <Loader />;
+
   return (
     <section>
-      <div className="max-w-lg mx-auto p-6 text-black">
-      <h2 className="text-2xl font-semibold mb-6 text-center">Add Product</h2>
-      <form onSubmit={handleSubmit}>
-        <div className="mb-4">
-          <label
-            htmlFor="name"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Name:
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-            placeholder="Enter product name"
-            required
-          />
-        </div>
+      <div className="text-black p-4">
+        <h2 className="text-xl font-semibold mb-6">Add Product</h2>
+        <form onSubmit={handleSubmit}>
+          <div className=" grid grid-cols-3 gap-4">
+            <LabelInput
+              label="Product Name"
+              type="text"
+              name="name"
+              value={formData.name}
+              handleOnChange={handleChange}
+            />
+            <LabelInput
+              label="Description"
+              type="text"
+              name="description"
+              value={formData.description}
+              handleOnChange={handleChange}
+            />
 
-        <div className="mb-4">
-          <label
-            htmlFor="description"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Description:
-          </label>
-          <input
-            type="text"
-            id="description"
-            name="description"
-            value={formData.description}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-            placeholder="Enter product description"
-            required
-          />
-        </div>
+            <LabelInput
+              label="Price"
+              type="number"
+              name="price"
+              value={formData.price}
+              handleOnChange={handleChange}
+            />
 
-        <div className="mb-4">
-          <label
-            htmlFor="price"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Price:
-          </label>
-          <input
-            type="number"
-            id="price"
-            name="price"
-            value={formData.price}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-            placeholder="Enter price"
-            required
-          />
-        </div>
+            <LabelInput
+              label="Discount Percent"
+              type="number"
+              name="discount_percent"
+              value={formData.discount_percentage}
+              handleOnChange={handleChange}
+            />
 
-        <div className="mb-4 flex items-center">
-          <label htmlFor="is_new" className="text-gray-700 font-medium mr-2">
-            Is New:
-          </label>
-          <input
-            type="checkbox"
-            id="is_new"
-            name="is_new"
-            checked={formData.is_new}
-            onChange={handleChange}
-            className="h-5 w-5 text-blue-600 focus:ring focus:ring-blue-200 bg-gray-400"
-          />
-        </div>
+            <LabelInput
+              label="Category"
+              type="text"
+              name="category"
+              value={formData.category}
+              handleOnChange={handleChange}
+              placeholder="men or women"
+            />
 
-        <div className="mb-4">
-          <label
-            htmlFor="discount_percent"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Discount Percent:
-          </label>
-          <input
-            type="number"
-            id="discount_percent"
-            name="discount_percent"
-            value={formData.discount_percentage}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-            placeholder="Enter discount percent"
-          />
-        </div>
+            <div className="flex flex-col">
+              <CustomLabel label="Category" htmlFor="product_category_id" />
+              <select
+                id="product_category_id"
+                name="product_category_id"
+                value={formData.product_category_id}
+                onChange={handleChange}
+                className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 focus:border-gray-900 resize-none p-2 placeholder:text-gray-700 mb-5"
+              >
+                <option value="">Select a category</option>
+                {data?.map((item: any) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-        <div className="mb-4">
-          <label
-            htmlFor="category"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Category:
-          </label>
-          <input
-            type="text"
-            id="category"
-            name="category"
-            value={formData.category}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-            placeholder="Enter category"
-          />
-        </div>
+            <LabelInput
+              label="Image URL"
+              type="text"
+              name="img"
+              value={formData.img}
+              handleOnChange={handleChange}
+            />
+            <div className="flex items-center peer-checked:bg-green-400">
+              <CustomLabel label="Is New" htmlFor="is_new"/>
+              <input
+                type="checkbox"
+                id="is_new"
+                name="is_new"
+                checked={formData.is_new}
+                onChange={handleChange}
+                className="h-5 w-5 ms-3 peer focus:ring  focus:ring-gray-500  "
+              />
+            </div>
+          </div>
 
-        <div className="mb-4">
-          <label
-            htmlFor="product_category_id"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Category:
-          </label>
-          <select
-            id="product_category_id"
-            name="product_category_id"
-            value={formData.product_category_id}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-          >
-            <option value="">Select a category</option>
-            {data?.map((item: any) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="mb-4">
-          <label htmlFor="img" className="block text-gray-700 font-medium mb-2">
-            Image URL:
-          </label>
-          <input
-            type="url"
-            id="img"
-            name="img"
-            value={formData.img}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-            placeholder="Enter image URL"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white font-medium py-2 px-4 rounded hover:bg-gray-700 focus:outline-none focus:ring focus:ring-blue-200 bg-gray-400"
-        >
-          Add Product
-        </button>
-      </form>
-    </div>
+          <CustomButton title="Add Product" onClick={() => {}} />
+        </form>
+      </div>
     </section>
   );
-}
-
-const addProduct = async (payload: any) => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
-
-  const response = await fetch(`${baseUrl}/product`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
-
-  return response.json();
 };
 
 export default AdminAddProductPage;

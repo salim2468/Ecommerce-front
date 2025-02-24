@@ -4,7 +4,14 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        tableColor: {
+          header: '#DCDCDC',
+          row: '#F9F9FB',
+        }
+      }
+    },
   },
   plugins: [],
 }
