@@ -9,6 +9,7 @@ const CustomButton: React.FC<ButtonProps> = ({
   buttonType = "primary",
   isDisable = false,
   isLoading = false,
+  type = "button",
   style,
 }) => {
   const buttonVariants = {
@@ -25,6 +26,7 @@ const CustomButton: React.FC<ButtonProps> = ({
   };
   return (
     <button
+      type={type}
       className={`${buttonVariants.default}
         ${
           buttonType === "primary"

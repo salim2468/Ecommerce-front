@@ -7,5 +7,6 @@ export default interface ButtonProps {
   buttonType?: string;
   isDisable?: boolean;
   isLoading?: boolean;
+  type?: 'button' | 'submit' | 'reset';
   style?: string;
 }
