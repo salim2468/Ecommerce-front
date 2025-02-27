@@ -3,4 +3,5 @@ export default interface ProductQueryParams {
   productCategory?: number[],
   count?: number,
   keyword?: string,
+  page?: number,
 }

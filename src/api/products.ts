@@ -1,4 +1,8 @@
-export const fetchProducts = async ({pageParam = 1, params}:any) => {
+import ProductQueryParams from "../interfaces/productQueryParams";
+
+export const fetchProducts = async (pageParam = 1, params: ProductQueryParams) => {
+  console.log('pageParam', pageParam);
+  
   const baseUrl = import.meta.env.VITE_BASE_URL;
 
   const response = await fetch(

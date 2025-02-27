@@ -8,7 +8,8 @@ import Pagination from "../../../common/Pagination/Pagination";
 import { useState } from "react";
 
 const AdminProductPage = () => {
-  const { isLoading, data } = useProducts({});
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const { isLoading, data } = useProducts({page: currentPage});
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
 
   const navigate = useNavigate();
@@ -49,17 +50,21 @@ const AdminProductPage = () => {
     );
   };
 
+  const onPageChange = (page: number) => {
+    setCurrentPage(page);
+  }
+
   if (isLoading) <Loader />;
   return (
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Products</h2>
       <div className="my-4 flex justify-between">
-        {checkedItems.length > 0 &&
+        {checkedItems.length > 0 ?
           <CustomButton
           title="Delete"
           icon={<MdAdd />}
           onClick={handleAddProductClick}
-          />
+          />: <span></span>
         }
         <CustomButton
           title="Add"
@@ -75,7 +80,7 @@ const AdminProductPage = () => {
         showCheckbox={true}
         handleCheckbox={handleCheckbox}
       />
-      <Pagination totalPage={data?.last_page} onPageChange={() => {}} />
+      <Pagination totalPage={data?.last_page} onPageChange={onPageChange} />
     </div>
   );
 };
