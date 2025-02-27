@@ -1,6 +1,6 @@
 import React from "react";
-import ButtonProps from "../../interfaces/buttonProps";
 import Spinner from "../Spinner/Spinner";
+import ButtonProps from "../../interfaces/common/buttonProps";
 
 const CustomButton: React.FC<ButtonProps> = ({
   title,

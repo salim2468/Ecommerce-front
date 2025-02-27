@@ -1,4 +1,4 @@
-import CustomLabelProps from "../../interfaces/labelProps";
+import CustomLabelProps from "../../interfaces/common/labelProps";
 
 const CustomLabel: React.FC<CustomLabelProps> = ({label, htmlFor}) => {
   return (

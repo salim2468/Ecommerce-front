@@ -1,4 +1,4 @@
-import InputProps from "../../interfaces/inputProps";
+import InputProps from "../../interfaces/common/inputProps";
 
 const CustomInput: React.FC<InputProps> = ({
   value,
