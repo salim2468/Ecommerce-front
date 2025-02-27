@@ -48,7 +48,7 @@ const CustomTable: React.FC<TableProps> = ({
                         key={action.key}
                         className={`m-2 bg-gray-400 p-2 px-4 ${action.color}`}
                         onClick={() =>
-                          handleActionClick && handleActionClick(action.title, item.id)
+                          handleActionClick && handleActionClick(action.key, item.id)
                         }
                       >
                         {action.title}
