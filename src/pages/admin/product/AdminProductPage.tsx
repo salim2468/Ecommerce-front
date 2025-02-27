@@ -37,6 +37,10 @@ const AdminProductPage = () => {
   const handleActionClick = (key: string, id: number) => {
     console.log(key);
     console.log(id);
+    switch(key) {
+      case "show":
+        navigate(`/admin/product/${id}`);
+    }
   };
 
   const handleAddProductClick = () => {
@@ -78,6 +82,7 @@ const AdminProductPage = () => {
         actions={actions}
         showSn={true}
         showCheckbox={true}
+        handleActionClick={handleActionClick}
         handleCheckbox={handleCheckbox}
       />
       <Pagination totalPage={data?.last_page} onPageChange={onPageChange} />

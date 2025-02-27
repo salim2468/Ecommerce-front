@@ -11,5 +11,6 @@ export default interface Product {
   product_image: [];
   product_attributes: [];
   category: string;
-  rating: Rating;
+  rating?: Rating;
+  product_category_id? : number;
 }

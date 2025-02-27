@@ -14,6 +14,7 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProductPage from "./pages/admin/product/AdminProductPage";
 import AdminAddProductPage from "./pages/admin/product/AdminAddProductPage";
+import AdminProductDetailPage from "./pages/admin/product/AdminProductDetailPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ function App() {
             <Route index element={<AdminDashboard />} />
             <Route path="product" element={<AdminProductPage />} />
             <Route path="product/add" element={<AdminAddProductPage />} />
+            <Route path="product/:id" element={<AdminProductDetailPage />} />
           </Route>
         </Routes>
         <Footer />
