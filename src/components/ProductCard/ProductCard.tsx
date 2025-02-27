@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router";
-import ProductCardProps from "../../interfaces/productCardProps";
+import ProductCardProps from "../../interfaces/components/productCardProps";
 
 const ProductCard: React.FC<ProductCardProps> = ({item}) => {
   const navigate = useNavigate();

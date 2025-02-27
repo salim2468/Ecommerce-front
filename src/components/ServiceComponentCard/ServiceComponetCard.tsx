@@ -1,5 +1,5 @@
 import React from "react";
-import ServiceComponentCardProps from "../../interfaces/serviceComponentCardProps";
+import ServiceComponentCardProps from "../../interfaces/components/serviceComponentCardProps";
 
 const ServiceComponentCard:React.FC<ServiceComponentCardProps> = ({title, desc, icon}) => {
   return (

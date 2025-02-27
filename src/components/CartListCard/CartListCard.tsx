@@ -1,9 +1,9 @@
 import React from "react";
 import { MdOutlineClose } from "react-icons/md";
-import CartListCardProps from "../../interfaces/cartListCardProps";
 import { useAppDispatch } from "../../hooks/redux";
 import { removeFromCart, updateQuantity } from "../../features/cart/cart";
 import CounterComponent from "../CounterComponent/CounterComponent";
+import CartListCardProps from "../../interfaces/components/cartListCardProps";
 
 const CartListCard: React.FC<CartListCardProps> = ({ cartItem }) => {
 

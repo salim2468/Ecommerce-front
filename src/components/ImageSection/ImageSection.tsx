@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import ImageZoom from '../ImageZoom/ImageZoom';
 import ProductImage from '../../interfaces/productImage';
-import ImageSectionProps from '../../interfaces/imageSectionProps';
+import ImageSectionProps from '../../interfaces/components/imageSectionProps';
 
 const ImageSection:React.FC<ImageSectionProps> = ({productImages}) => {
   const [selectedImgae, setSelectedImage] = useState(productImages[0]?.image_url);

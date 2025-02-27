@@ -1,5 +1,5 @@
 import React from "react";
-import MessageComponentProps from "../../interfaces/messageComponentProps";
+import MessageComponentProps from "../../interfaces/components/messageComponentProps";
 
 const MessageComponent: React.FC<MessageComponentProps> = ({
   text,

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import ProductCategory from "../../interfaces/productCategory";
-import FilterProps from "../../interfaces/filterProps";
 import { useProductCategories } from "../../hooks/productCategories";
 import { useNavigate } from "react-router";
 import SelectedProductCategory from "../../interfaces/selectedProductCategory";
-import FilterComponentProps from "../../interfaces/filterComponentProps";
 import ShimmerLoader from "../../common/ShimmerLoader/ShimmerLoader";
+import FilterComponentProps from "../../interfaces/components/filterComponentProps";
+import FilterProps from "../../interfaces/components/filterProps";
 
 const FilterComponent: React.FC<FilterComponentProps> = ({
   onFilterParamsChange,

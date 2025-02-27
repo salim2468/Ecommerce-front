@@ -1,6 +1,6 @@
 import { MdOutlineClose } from "react-icons/md";
 import { MdOutlineStar } from "react-icons/md";
-import RatingModalProps from "../../interfaces/ratingModalProps";
+import RatingModalProps from "../../interfaces/components/ratingModalProps";
 
 const RatingModal: React.FC<RatingModalProps> = ({ onClosed }) => {
   const rate = [1, 2, 3, 4, 5];

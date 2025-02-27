@@ -1,7 +1,7 @@
 import CustomButton from "../../common/CustomButton/CustomButton";
 import { useComments } from "../../hooks/comments";
 import Comment from "../../interfaces/comment";
-import CommentSectionProps from "../../interfaces/commentSectionProps";
+import CommentSectionProps from "../../interfaces/components/commentSectionProps";
 
 const CommentSection: React.FC<CommentSectionProps> = ({productId}) => {
   const { data, isLoading, isError, error } = useComments(productId);

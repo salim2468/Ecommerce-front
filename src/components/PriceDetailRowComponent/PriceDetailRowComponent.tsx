@@ -1,5 +1,5 @@
 import React from 'react'
-import PriceDetailRowComponentProps from '../../interfaces/priceDetailRowComponentProps';
+import PriceDetailRowComponentProps from '../../interfaces/components/priceDetailRowComponentProps';
 
 const PriceDetailRowComponent:React.FC<PriceDetailRowComponentProps> = ({
   label,

@@ -1,6 +1,6 @@
 import CustomInput from "../../common/CustomInput/CustomInput";
 import CustomLabel from "../../common/CustomLabel/CustomLabel";
-import LabelInputProps from "../../interfaces/labelInputProps";
+import LabelInputProps from "../../interfaces/components/labelInputProps";
 
 const LabelInput: React.FC<LabelInputProps> = ({
   label,
