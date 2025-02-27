@@ -5,6 +5,7 @@ interface TableProps {
   showSn?: boolean;
   actions?: Record<string, string>[];
   handleActionClick?: (type: string, id: number) => void;
+  handleCheckbox?: (index: number) =>void;
 }
 const CustomTable: React.FC<TableProps> = ({
   headers,
@@ -13,6 +14,7 @@ const CustomTable: React.FC<TableProps> = ({
   showSn = false,
   actions,
   handleActionClick,
+  handleCheckbox,
 }) => {
   return (
     <table className="shadow w-full table-auto">
@@ -33,7 +35,7 @@ const CustomTable: React.FC<TableProps> = ({
           >
             {showCheckbox && (
               <td className="py-4 border text-center">
-                <input type="checkbox" />
+                <input type="checkbox" onChange={() => handleCheckbox && handleCheckbox(index)}/>
               </td>
             )}
             {showSn && <td className="py-4 border text-center">{index + 1}</td>}

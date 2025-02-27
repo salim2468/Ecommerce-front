@@ -4,9 +4,13 @@ import CustomTable from "../../../common/CustomTable/CustomTable";
 import Loader from "../../../common/Loader/Loader";
 import { useProducts } from "../../../hooks/products";
 import { useNavigate } from "react-router";
+import Pagination from "../../../common/Pagination/Pagination";
+import { useState } from "react";
 
 const AdminProductPage = () => {
   const { isLoading, data } = useProducts({});
+  const [checkedItems, setCheckedItems] = useState<number[]>([]);
+
   const navigate = useNavigate();
 
   const headers = [
@@ -20,12 +24,12 @@ const AdminProductPage = () => {
     {
       key: "show",
       title: "Show",
-      color: "bg-green-200"
+      color: "bg-green-200",
     },
     {
       key: "delete",
       title: "Delete",
-      color: "bg-red-200"
+      color: "bg-red-200",
     },
   ];
 
@@ -35,17 +39,43 @@ const AdminProductPage = () => {
   };
 
   const handleAddProductClick = () => {
-    navigate('/admin/product/add');
-  }
+    navigate("/admin/product/add");
+  };
+
+  const handleCheckbox = (index: number) => {
+    console.log("index ", index);
+    setCheckedItems((prev) =>
+      prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]
+    );
+  };
 
   if (isLoading) <Loader />;
   return (
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Products</h2>
-      <div className="my-4 flex justify-end">
-      <CustomButton title="Add" icon={<MdAdd/>} onClick={handleAddProductClick}/>
+      <div className="my-4 flex justify-between">
+        {checkedItems.length > 0 &&
+          <CustomButton
+          title="Delete"
+          icon={<MdAdd />}
+          onClick={handleAddProductClick}
+          />
+        }
+        <CustomButton
+          title="Add"
+          icon={<MdAdd />}
+          onClick={handleAddProductClick}
+        />
       </div>
-      <CustomTable headers={headers} data={data?.data} actions={actions} showSn={true} showCheckbox={true}/>
+      <CustomTable
+        headers={headers}
+        data={data?.data}
+        actions={actions}
+        showSn={true}
+        showCheckbox={true}
+        handleCheckbox={handleCheckbox}
+      />
+      <Pagination totalPage={data?.last_page} onPageChange={() => {}} />
     </div>
   );
 };
