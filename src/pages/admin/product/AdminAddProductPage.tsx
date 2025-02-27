@@ -6,7 +6,13 @@ import LabelInput from "../../../components/LabelInput/LabelInput";
 import CustomButton from "../../../common/CustomButton/CustomButton";
 import CustomLabel from "../../../common/CustomLabel/CustomLabel";
 import { addProduct } from "../../../api/products";
+import { MdAdd, MdDelete } from "react-icons/md";
 
+interface ProductAttributeInput {
+  size: string;
+  color: string;
+  quantity: number;
+}
 const AdminAddProductPage = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -18,6 +24,16 @@ const AdminAddProductPage = () => {
     product_category_id: 0,
     img: "",
   });
+  
+  const defalutProductAttributeValue: ProductAttributeInput = {
+    size: "",
+    color: "",
+    quantity: 0,
+  };
+
+  const [productAttribute, setProductAttribute] = useState<
+    ProductAttributeInput[]
+  >([defalutProductAttributeValue]);
 
   const { data, isLoading } = useProductCategories();
   const queryClient = useQueryClient();
@@ -53,7 +69,38 @@ const AdminAddProductPage = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    let productData: any = formData;
+    productData["product_attributes"] = productAttribute;
     mutation.mutate(formData);
+  };
+
+  const handleAddProductAttribute = () => {
+    setProductAttribute((prev) => [...prev, defalutProductAttributeValue]);
+  };
+  const handleRemoveProductAttribute = (removedItemIndex: number) => {
+    setProductAttribute((prev) =>
+      prev.filter((_, index) => index !== removedItemIndex)
+    );
+  };
+
+  const handleProductAttributeChange = (
+    index: number,
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value, type, checked } = e.target as HTMLInputElement;
+
+    console.log("change", name);
+    let updatedAttributes: ProductAttributeInput[] = [...productAttribute];
+    updatedAttributes[index] = {
+      ...updatedAttributes[index],
+      [name]:
+        name === "quantity"
+          ? value !== ""
+            ? parseInt(value, 10)
+            : value
+          : value, // Convert quantity to number
+    };
+    setProductAttribute(updatedAttributes);
   };
 
   if (isLoading) return <Loader />;
@@ -130,7 +177,7 @@ const AdminAddProductPage = () => {
               handleOnChange={handleChange}
             />
             <div className="flex items-center peer-checked:bg-green-400">
-              <CustomLabel label="Is New" htmlFor="is_new"/>
+              <CustomLabel label="Is New" htmlFor="is_new" />
               <input
                 type="checkbox"
                 id="is_new"
@@ -141,8 +188,63 @@ const AdminAddProductPage = () => {
               />
             </div>
           </div>
+          <div className="bg-gray-200 py-8 px-2 my-4">
+            {productAttribute.map((formItem, index) => (
+              <div key={index}>
+                <div className=" grid grid-cols-3 gap-4" key={index}>
+                  <LabelInput
+                    label="Size"
+                    type="text"
+                    name="size"
+                    value={productAttribute[index].size}
+                    handleOnChange={(e) =>
+                      handleProductAttributeChange(index, e)
+                    }
+                    placeholder="S, M, XL... or 30.31,32,..."
+                  />
+                  <LabelInput
+                    label="Color"
+                    type="text"
+                    name="color"
+                    value={productAttribute[index].color}
+                    handleOnChange={(e) =>
+                      handleProductAttributeChange(index, e)
+                    }
+                    placeholder="Black, Green,..."
+                  />
+                  <LabelInput
+                    label="Quantity"
+                    type="number"
+                    name="quantity"
+                    value={productAttribute[index].quantity}
+                    handleOnChange={(e) =>
+                      handleProductAttributeChange(index, e)
+                    }
+                    placeholder="1,2,3,4,...."
+                  />
+                </div>
+                {index !== 0 && (
+                  <div className="flex justify-end mb-8">
+                    <CustomButton
+                      title="Remove"
+                      onClick={() => handleRemoveProductAttribute(index)}
+                      icon={<MdDelete />}
+                    />
+                  </div>
+                )}
+              </div>
+            ))}
 
-          <CustomButton title="Add Product" onClick={() => {}} />
+            <div className="flex justify-end items-end border-t border-gray-300 pt-4">
+              <CustomButton
+                title="Add"
+                icon={<MdAdd />}
+                onClick={handleAddProductAttribute}
+              />
+            </div>
+          </div>
+
+          <CustomButton title="Add Product" type="submit" onClick={() => {}} />
         </form>
       </div>
     </section>

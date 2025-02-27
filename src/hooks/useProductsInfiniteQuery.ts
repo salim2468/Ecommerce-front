@@ -13,7 +13,7 @@ export const useProductsInfinteQuery = (params: ProductQueryParams, enabled = tr
       params.productCategory,
       params.keyword,
     ],
-    queryFn: ({ pageParam = 1 }) => fetchProducts({ pageParam, params }),
+    queryFn: ({ pageParam = 1 }) => fetchProducts(pageParam, params),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       console.log("lastPage ", lastPage);

@@ -2,7 +2,6 @@ import ProductCard from "../components/ProductCard/ProductCard";
 import Product from "../interfaces/products";
 import FilterComponent from "../components/FilterComponent/FilterComponent";
 import React, { useEffect, useState } from "react";
-import FilterProps from "../interfaces/filterProps";
 import { useParams } from "react-router";
 import useDebounce from "../hooks/useDebounce";
 import { MdSearch } from "react-icons/md";
@@ -10,6 +9,7 @@ import MessageComponent from "../components/MessageComponent/MessageComponent";
 import { useProductsInfinteQuery } from "../hooks/useProductsInfiniteQuery";
 import Loader from "../common/Loader/Loader";
 import CustomButton from "../common/CustomButton/CustomButton";
+import FilterProps from "../interfaces/components/filterProps";
 
 const ProductPage: React.FC<{}> = () => {
   let { categoryParams } = useParams<{ categoryParams: string }>();
@@ -92,7 +92,7 @@ const ProductPage: React.FC<{}> = () => {
                   )
                 )}
               </div>
-              <div className=" flex justify-center">
+              <div className=" flex justify-center mt-8 mb-1">
                 <CustomButton
                   title={
                     isFetchingNextPage
