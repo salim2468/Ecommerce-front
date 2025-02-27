@@ -1,4 +1,4 @@
-import ProductImage from "./productImage";
+import ProductImage from "../productImage";
 
 export default interface ImageSectionProps {
   productImages: ProductImage[],

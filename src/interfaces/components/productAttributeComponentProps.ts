@@ -1,5 +1,5 @@
-import ProductAttribute from "./productAttribute";
-import Product from "./products";
+import ProductAttribute from "../productAttribute";
+import Product from "../products";
 
 export default interface ProductAttributeComponentProps {
     productAttributes: ProductAttribute[],
