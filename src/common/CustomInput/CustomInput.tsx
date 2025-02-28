@@ -5,6 +5,7 @@ const CustomInput: React.FC<InputProps> = ({
   placeholder,
   name,
   type = "text",
+  isDisabled = false,
   handleOnChange,
 }) => {
   return (
@@ -14,6 +15,7 @@ const CustomInput: React.FC<InputProps> = ({
       placeholder={placeholder}
       name={name}
       value={value}
+      disabled= {isDisabled}
       onChange={(e) => handleOnChange(e)}
     />
   );
