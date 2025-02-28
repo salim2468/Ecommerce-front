@@ -8,6 +8,7 @@ const LabelInput: React.FC<LabelInputProps> = ({
   placeholder,
   name,
   type = "text",
+  isDisabled = false,
   handleOnChange,
 }) => {
   return (
@@ -18,6 +19,7 @@ const LabelInput: React.FC<LabelInputProps> = ({
          placeholder={placeholder}
          name={name}
          value={value}
+         isDisabled={isDisabled}
          handleOnChange={(e) => handleOnChange(e)}
       />
     </div>

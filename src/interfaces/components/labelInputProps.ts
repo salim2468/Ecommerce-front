@@ -4,5 +4,6 @@ export default interface LabelInputProps {
   placeholder?: string;
   name?: string;
   type?: string;
+  isDisabled?: boolean;
   handleOnChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }

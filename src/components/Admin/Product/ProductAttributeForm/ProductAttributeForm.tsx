@@ -9,6 +9,7 @@ const ProductAttributeForm: React.FC<ProductAttributeFormProps> = ({
   handleProductAttributeChange,
   handleRemoveProductAttribute,
   handleAddProductAttribute,
+  isDisabled = false,
 }) => {
   return (
     <div className="bg-gray-200 py-8 px-2 my-4">
@@ -22,6 +23,7 @@ const ProductAttributeForm: React.FC<ProductAttributeFormProps> = ({
               value={productAttribute[index].size}
               handleOnChange={(e) => handleProductAttributeChange(index, e)}
               placeholder="S, M, XL... or 30.31,32,..."
+              isDisabled={isDisabled}
             />
             <LabelInput
               label="Color"
@@ -30,6 +32,7 @@ const ProductAttributeForm: React.FC<ProductAttributeFormProps> = ({
               value={productAttribute[index].color}
               handleOnChange={(e) => handleProductAttributeChange(index, e)}
               placeholder="Black, Green,..."
+              isDisabled={isDisabled}
             />
             <LabelInput
               label="Quantity"
@@ -38,6 +41,7 @@ const ProductAttributeForm: React.FC<ProductAttributeFormProps> = ({
               value={productAttribute[index].quantity}
               handleOnChange={(e) => handleProductAttributeChange(index, e)}
               placeholder="1,2,3,4,...."
+              isDisabled={isDisabled}
             />
           </div>
           {index !== 0 && (

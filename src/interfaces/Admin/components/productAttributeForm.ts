@@ -8,4 +8,5 @@ export default interface ProductAttributeFormProps {
   ) => void;
   handleRemoveProductAttribute: (index: number) => void;
   handleAddProductAttribute: () => void;
+  isDisabled?: boolean;
 }
