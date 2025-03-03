@@ -10,6 +10,8 @@ import Product from "../../../interfaces/products";
 import Spinner from "../../../common/Spinner/Spinner";
 import CommentSection from "../../../components/CommentSection/CommentSection";
 import RatingSection from "../../../components/RatingSection/RatingSection";
+import ProductAttributeForm from "../../../components/Admin/Product/ProductAttributeForm/ProductAttributeForm";
+import Tab from "../../../common/Tab/Tab";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -30,7 +32,12 @@ const AdminProductDetailPage: React.FC = () => {
     product_category_id: 0,
     rating: { average: "", rating: { "": "" } },
   });
-
+  const [isEditing, setIsEditing] = useState<boolean>(true);
+  const tabItems = ["Product", "ProductAttribute", "Comments & Ratings"];
+  const [activeTab, setActiveTab] = useState<number>(0);
+  const onTabClick = (index: number) => {
+    setActiveTab(index);
+  };
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
@@ -53,6 +60,13 @@ const AdminProductDetailPage: React.FC = () => {
 
   const handleSubmit = () => {};
 
+  const handleAddProductAttribute = () => {};
+  const handleRemoveProductAttribute = () => {};
+  const handleProductAttributeChange = () => {};
+  const handleOnEditToogle = () => {
+    setIsEditing(!isEditing);
+  };
+
   useEffect(() => {
     if (data?.data) {
       setProduct((prevProduct) => ({
@@ -70,103 +84,132 @@ const AdminProductDetailPage: React.FC = () => {
         <Loader />
       ) : (
         <div className="text-black p-4">
-          <h2 className="text-xl font-semibold mb-6">Product Detail</h2>
-          <form onSubmit={handleSubmit}>
-            <div className=" grid grid-cols-3 gap-4">
-              <LabelInput
-                label="Product Name"
-                type="text"
-                name="name"
-                value={product.name}
-                handleOnChange={handleChange}
-              />
-              <LabelInput
-                label="Description"
-                type="text"
-                name="description"
-                value={product.description}
-                handleOnChange={handleChange}
-              />
-
-              <LabelInput
-                label="Price"
-                type="number"
-                name="price"
-                value={product.price}
-                handleOnChange={handleChange}
-              />
-
-              <LabelInput
-                label="Discount Percent"
-                type="number"
-                name="discount_percentage"
-                value={product.discount_percentage}
-                handleOnChange={handleChange}
-              />
-
-              <LabelInput
-                label="Category"
-                type="text"
-                name="category"
-                value={product.category}
-                handleOnChange={handleChange}
-                placeholder="men or women"
-              />
-
-              {isCategoryLoading ? (
-                <div className="flex flex-col justify-center">
-                  <Spinner />
-                </div>
-              ) : (
-                <div className="flex flex-col">
-                  <CustomLabel label="Category" htmlFor="product_category_id" />
-                  <select
-                    id="product_category_id"
-                    name="product_category_id"
-                    value={product.product_category_id}
-                    onChange={handleChange}
-                    className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 focus:border-gray-900 resize-none p-2 placeholder:text-gray-700 mb-5"
-                  >
-                    <option value="">Select a category</option>
-                    {categoryData?.map((item: any) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-              <LabelInput
-                label="Image URL"
-                type="text"
-                name="img"
-                value={product.img}
-                handleOnChange={handleChange}
-              />
-              <div className="flex items-center peer-checked:bg-green-400">
-                <CustomLabel label="Is New" htmlFor="is_new" />
-                <input
-                  type="checkbox"
-                  id="is_new"
-                  name="is_new"
-                  checked={product.is_new}
-                  onChange={handleChange}
-                  className="h-5 w-5 ms-3 peer focus:ring focus:ring-gray-500"
+          <h2 className="text-xl font-semibold mb-4">Product Detail</h2>
+          <Tab
+            tabItems={tabItems}
+            activeTab={activeTab}
+            onTabClick={onTabClick}
+          />
+          {activeTab === 0 ? (
+            <form onSubmit={handleSubmit}>
+              <div className=" grid grid-cols-3 gap-4">
+                <LabelInput
+                  label="Product Name"
+                  type="text"
+                  name="name"
+                  value={product.name}
+                  handleOnChange={handleChange}
                 />
+                <LabelInput
+                  label="Description"
+                  type="text"
+                  name="description"
+                  value={product.description}
+                  handleOnChange={handleChange}
+                />
+
+                <LabelInput
+                  label="Price"
+                  type="number"
+                  name="price"
+                  value={product.price}
+                  handleOnChange={handleChange}
+                />
+
+                <LabelInput
+                  label="Discount Percent"
+                  type="number"
+                  name="discount_percentage"
+                  value={product.discount_percentage}
+                  handleOnChange={handleChange}
+                />
+
+                <LabelInput
+                  label="Category"
+                  type="text"
+                  name="category"
+                  value={product.category}
+                  handleOnChange={handleChange}
+                  placeholder="men or women"
+                />
+
+                {isCategoryLoading ? (
+                  <div className="flex flex-col justify-center">
+                    <Spinner />
+                  </div>
+                ) : (
+                  <div className="flex flex-col">
+                    <CustomLabel
+                      label="Category"
+                      htmlFor="product_category_id"
+                    />
+                    <select
+                      id="product_category_id"
+                      name="product_category_id"
+                      value={product.product_category_id}
+                      onChange={handleChange}
+                      className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 focus:border-gray-900 resize-none p-2 placeholder:text-gray-700 mb-5"
+                    >
+                      <option value="">Select a category</option>
+                      {categoryData?.map((item: any) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                <LabelInput
+                  label="Image URL"
+                  type="text"
+                  name="img"
+                  value={product.img}
+                  handleOnChange={handleChange}
+                />
+                <div className="flex items-center peer-checked:bg-green-400">
+                  <CustomLabel label="Is New" htmlFor="is_new" />
+                  <input
+                    type="checkbox"
+                    id="is_new"
+                    name="is_new"
+                    checked={product.is_new}
+                    onChange={handleChange}
+                    className="h-5 w-5 ms-3 peer focus:ring focus:ring-gray-500"
+                  />
+                </div>
               </div>
-            </div>
-            <CustomButton
-              title="Save"
-              onClick={handleSubmit}
-            />
-          </form>
-          <RatingSection rating={product?.rating}/>
-          <CommentSection productId={Number(id)}/>
+              <CustomButton title="Save" onClick={handleSubmit} />
+            </form>
+          ) : activeTab === 1 ? (
+            <>
+              <div className="flex justify-end gap-2">
+                {isEditing ? (
+                  <CustomButton title="Edit" onClick={handleOnEditToogle} />
+                ) : (
+                  <>
+                    <CustomButton title="Update" onClick={handleOnEditToogle} />
+                    <CustomButton title="Cancel" onClick={handleOnEditToogle} />
+                  </>
+                )}
+              </div>
+              <ProductAttributeForm
+                productAttribute={product?.product_attributes}
+                handleAddProductAttribute={handleAddProductAttribute}
+                handleRemoveProductAttribute={handleRemoveProductAttribute}
+                handleProductAttributeChange={handleProductAttributeChange}
+                isDisabled={isEditing}
+              />
+            </>
+          ) : (
+            <>
+              <RatingSection rating={product?.rating} />
+              <CommentSection productId={Number(id)} />
+            </>
+          )}
         </div>
       )}
     </>
   );
 };
-
 
 export default AdminProductDetailPage;
