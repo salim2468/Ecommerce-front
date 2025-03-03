@@ -6,13 +6,9 @@ import LabelInput from "../../../components/LabelInput/LabelInput";
 import CustomButton from "../../../common/CustomButton/CustomButton";
 import CustomLabel from "../../../common/CustomLabel/CustomLabel";
 import { addProduct } from "../../../api/products";
-import { MdAdd, MdDelete } from "react-icons/md";
+import ProductAttributeForm from "../../../components/Admin/Product/ProductAttributeForm/ProductAttributeForm";
+import ProductAttribute from "../../../interfaces/productAttribute";
 
-interface ProductAttributeInput {
-  size: string;
-  color: string;
-  quantity: number;
-}
 const AdminAddProductPage = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -24,15 +20,17 @@ const AdminAddProductPage = () => {
     product_category_id: 0,
     img: "",
   });
-  
-  const defalutProductAttributeValue: ProductAttributeInput = {
+
+  const defalutProductAttributeValue: ProductAttribute = {
     size: "",
     color: "",
     quantity: 0,
+    product_id: 0,
+    id: 0,
   };
 
   const [productAttribute, setProductAttribute] = useState<
-    ProductAttributeInput[]
+    ProductAttribute[]
   >([defalutProductAttributeValue]);
 
   const { data, isLoading } = useProductCategories();
@@ -89,8 +87,7 @@ const AdminAddProductPage = () => {
   ) => {
     const { name, value, type, checked } = e.target as HTMLInputElement;
 
-    console.log("change", name);
-    let updatedAttributes: ProductAttributeInput[] = [...productAttribute];
+    let updatedAttributes: ProductAttribute[] = [...productAttribute];
     updatedAttributes[index] = {
       ...updatedAttributes[index],
       [name]:
@@ -98,7 +95,7 @@ const AdminAddProductPage = () => {
           ? value !== ""
             ? parseInt(value, 10)
             : value
-          : value, // Convert quantity to number
+          : value,
     };
     setProductAttribute(updatedAttributes);
   };
@@ -188,61 +185,12 @@ const AdminAddProductPage = () => {
               />
             </div>
           </div>
-          <div className="bg-gray-200 py-8 px-2 my-4">
-            {productAttribute.map((formItem, index) => (
-              <div key={index}>
-                <div className=" grid grid-cols-3 gap-4" key={index}>
-                  <LabelInput
-                    label="Size"
-                    type="text"
-                    name="size"
-                    value={productAttribute[index].size}
-                    handleOnChange={(e) =>
-                      handleProductAttributeChange(index, e)
-                    }
-                    placeholder="S, M, XL... or 30.31,32,..."
-                  />
-                  <LabelInput
-                    label="Color"
-                    type="text"
-                    name="color"
-                    value={productAttribute[index].color}
-                    handleOnChange={(e) =>
-                      handleProductAttributeChange(index, e)
-                    }
-                    placeholder="Black, Green,..."
-                  />
-                  <LabelInput
-                    label="Quantity"
-                    type="number"
-                    name="quantity"
-                    value={productAttribute[index].quantity}
-                    handleOnChange={(e) =>
-                      handleProductAttributeChange(index, e)
-                    }
-                    placeholder="1,2,3,4,...."
-                  />
-                </div>
-                {index !== 0 && (
-                  <div className="flex justify-end mb-8">
-                    <CustomButton
-                      title="Remove"
-                      onClick={() => handleRemoveProductAttribute(index)}
-                      icon={<MdDelete />}
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
-
-            <div className="flex justify-end items-end border-t border-gray-300 pt-4">
-              <CustomButton
-                title="Add"
-                icon={<MdAdd />}
-                onClick={handleAddProductAttribute}
-              />
-            </div>
-          </div>
+          <ProductAttributeForm
+            productAttribute={productAttribute}
+            handleProductAttributeChange={handleProductAttributeChange}
+            handleRemoveProductAttribute={handleRemoveProductAttribute}
+            handleAddProductAttribute={handleAddProductAttribute}
+          />
 
           <CustomButton title="Add Product" type="submit" onClick={() => {}} />
         </form>
