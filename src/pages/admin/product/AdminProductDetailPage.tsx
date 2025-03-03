@@ -13,6 +13,7 @@ import RatingSection from "../../../components/RatingSection/RatingSection";
 import ProductAttributeForm from "../../../components/Admin/Product/ProductAttributeForm/ProductAttributeForm";
 import Tab from "../../../common/Tab/Tab";
 import useProductAttributeForm from "../../../hooks/components/useProductAttributeForm";
+import { TAB_ITEMS_PRODUCT_DETAIL } from "../../../constants/constants";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -34,11 +35,8 @@ const AdminProductDetailPage: React.FC = () => {
     rating: { average: "", rating: { "": "" } },
   });
   const [isEditing, setIsEditing] = useState<boolean>(true);
-  const tabItems = ["Product", "ProductAttribute", "Comments & Ratings"];
   const [activeTab, setActiveTab] = useState<number>(0);
-  const onTabClick = (index: number) => {
-    setActiveTab(index);
-  };
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
@@ -93,11 +91,11 @@ const AdminProductDetailPage: React.FC = () => {
         <div className="text-black p-4">
           <h2 className="text-xl font-semibold mb-4">Product Detail</h2>
           <Tab
-            tabItems={tabItems}
+            tabItems={TAB_ITEMS_PRODUCT_DETAIL}
             activeTab={activeTab}
-            onTabClick={onTabClick}
+            onTabClick={(index) => setActiveTab(index)}
           />
-          {activeTab === 0 ? (
+          {activeTab === 0 && (
             <form onSubmit={handleSubmit}>
               <div className=" grid grid-cols-3 gap-4">
                 <LabelInput
@@ -185,9 +183,10 @@ const AdminProductDetailPage: React.FC = () => {
                   />
                 </div>
               </div>
-              <CustomButton title="Save" onClick={handleSubmit} />
+              <CustomButton title="Update" onClick={handleSubmit} />
             </form>
-          ) : activeTab === 1 ? (
+          )}
+          {activeTab === 1 && (
             <>
               <div className="flex justify-end gap-2">
                 {isEditing ? (
@@ -207,7 +206,8 @@ const AdminProductDetailPage: React.FC = () => {
                 isDisabled={isEditing}
               />
             </>
-          ) : (
+          )}
+          {activeTab === 2 && (
             <>
               <RatingSection rating={product?.rating} />
               <CommentSection productId={Number(id)} />
