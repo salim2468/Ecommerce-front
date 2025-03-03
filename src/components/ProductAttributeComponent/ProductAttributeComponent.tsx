@@ -1,6 +1,5 @@
 import React from "react";
 import ProductAttribute from "../../interfaces/productAttribute";
-import useProductAttributeComponent from "../../hooks/useProductAttributeComponent";
 import { MdOutlineShoppingCart } from "react-icons/md";
 import { FaRegHeart } from "react-icons/fa";
 import { useAppDispatch } from "../../hooks/redux";
@@ -9,6 +8,7 @@ import { useNavigate } from "react-router";
 import MessageComponent from "../MessageComponent/MessageComponent";
 import CustomButton from "../../common/CustomButton/CustomButton";
 import ProductAttributeComponentProps from "../../interfaces/components/productAttributeComponentProps";
+import useProductAttributeComponent from "../../hooks/components/useProductAttributeComponent";
 
 const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   productAttributes = [],
