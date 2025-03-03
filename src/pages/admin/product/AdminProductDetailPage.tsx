@@ -12,6 +12,7 @@ import CommentSection from "../../../components/CommentSection/CommentSection";
 import RatingSection from "../../../components/RatingSection/RatingSection";
 import ProductAttributeForm from "../../../components/Admin/Product/ProductAttributeForm/ProductAttributeForm";
 import Tab from "../../../common/Tab/Tab";
+import useProductAttributeForm from "../../../hooks/components/useProductAttributeForm";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -60,9 +61,14 @@ const AdminProductDetailPage: React.FC = () => {
 
   const handleSubmit = () => {};
 
-  const handleAddProductAttribute = () => {};
-  const handleRemoveProductAttribute = () => {};
-  const handleProductAttributeChange = () => {};
+  const {
+    productAttribute,
+    setProductAttribute,
+    handleAddProductAttribute,
+    handleProductAttributeChange,
+    handleRemoveProductAttribute,
+  } = useProductAttributeForm();
+
   const handleOnEditToogle = () => {
     setIsEditing(!isEditing);
   };
@@ -71,11 +77,12 @@ const AdminProductDetailPage: React.FC = () => {
     if (data?.data) {
       setProduct((prevProduct) => ({
         ...prevProduct,
-        ...data.data, // Spread fetched data
-        product_image: data.data.product_image || [], // Ensure it's an array
+        ...data.data,
+        product_image: data.data.product_image || [],
         product_attributes: data.data.product_attributes || [],
         rating: data.data.rating || { average: "", rating: { "": "" } },
       }));
+      setProductAttribute(data.data.product_attributes);
     }
   }, [data]);
   return (
@@ -193,7 +200,7 @@ const AdminProductDetailPage: React.FC = () => {
                 )}
               </div>
               <ProductAttributeForm
-                productAttribute={product?.product_attributes}
+                productAttribute={productAttribute}
                 handleAddProductAttribute={handleAddProductAttribute}
                 handleRemoveProductAttribute={handleRemoveProductAttribute}
                 handleProductAttributeChange={handleProductAttributeChange}

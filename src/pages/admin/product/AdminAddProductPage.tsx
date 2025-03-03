@@ -7,7 +7,7 @@ import CustomButton from "../../../common/CustomButton/CustomButton";
 import CustomLabel from "../../../common/CustomLabel/CustomLabel";
 import { addProduct } from "../../../api/products";
 import ProductAttributeForm from "../../../components/Admin/Product/ProductAttributeForm/ProductAttributeForm";
-import ProductAttribute from "../../../interfaces/productAttribute";
+import useProductAttributeForm from "../../../hooks/components/useProductAttributeForm";
 
 const AdminAddProductPage = () => {
   const [formData, setFormData] = useState({
@@ -21,17 +21,12 @@ const AdminAddProductPage = () => {
     img: "",
   });
 
-  const defalutProductAttributeValue: ProductAttribute = {
-    size: "",
-    color: "",
-    quantity: 0,
-    product_id: 0,
-    id: 0,
-  };
-
-  const [productAttribute, setProductAttribute] = useState<
-    ProductAttribute[]
-  >([defalutProductAttributeValue]);
+  const {
+    productAttribute,
+    handleAddProductAttribute,
+    handleProductAttributeChange,
+    handleRemoveProductAttribute,
+  } = useProductAttributeForm();
 
   const { data, isLoading } = useProductCategories();
   const queryClient = useQueryClient();
@@ -70,34 +65,6 @@ const AdminAddProductPage = () => {
     let productData: any = formData;
     productData["product_attributes"] = productAttribute;
     mutation.mutate(formData);
-  };
-
-  const handleAddProductAttribute = () => {
-    setProductAttribute((prev) => [...prev, defalutProductAttributeValue]);
-  };
-  const handleRemoveProductAttribute = (removedItemIndex: number) => {
-    setProductAttribute((prev) =>
-      prev.filter((_, index) => index !== removedItemIndex)
-    );
-  };
-
-  const handleProductAttributeChange = (
-    index: number,
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value, type, checked } = e.target as HTMLInputElement;
-
-    let updatedAttributes: ProductAttribute[] = [...productAttribute];
-    updatedAttributes[index] = {
-      ...updatedAttributes[index],
-      [name]:
-        name === "quantity"
-          ? value !== ""
-            ? parseInt(value, 10)
-            : value
-          : value,
-    };
-    setProductAttribute(updatedAttributes);
   };
 
   if (isLoading) return <Loader />;
