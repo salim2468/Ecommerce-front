@@ -43,3 +43,21 @@ export const fetchProductDetail = async (id:number) => {
   
     return response.json();
   };
+
+  export const updateProduct = async (payload: any) => {
+    const baseUrl = import.meta.env.VITE_BASE_URL;
+    
+    const response = await fetch(`${baseUrl}/product/${payload.id}`, {
+      method: "PUT",
+      headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+  
+    return response.json();
+  }

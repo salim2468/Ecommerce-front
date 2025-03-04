@@ -14,9 +14,13 @@ import ProductAttributeForm from "../../../components/Admin/Product/ProductAttri
 import Tab from "../../../common/Tab/Tab";
 import useProductAttributeForm from "../../../hooks/components/useProductAttributeForm";
 import { TAB_ITEMS_PRODUCT_DETAIL } from "../../../constants/constants";
+import { useMutation } from "@tanstack/react-query";
+import { updateProduct } from "../../../api/products";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
+  const [isEditing, setIsEditing] = useState<boolean>(true);
+  const [activeTab, setActiveTab] = useState<number>(0);
   const { data, isLoading } = useProductDetail(Number(id));
   const { data: categoryData, isLoading: isCategoryLoading } =
     useProductCategories();
@@ -34,8 +38,13 @@ const AdminProductDetailPage: React.FC = () => {
     product_category_id: 0,
     rating: { average: "", rating: { "": "" } },
   });
-  const [isEditing, setIsEditing] = useState<boolean>(true);
-  const [activeTab, setActiveTab] = useState<number>(0);
+  const {
+    productAttribute,
+    setProductAttribute,
+    handleAddProductAttribute,
+    handleProductAttributeChange,
+    handleRemoveProductAttribute,
+  } = useProductAttributeForm();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -57,19 +66,20 @@ const AdminProductDetailPage: React.FC = () => {
     });
   };
 
-  const handleSubmit = () => {};
-
-  const {
-    productAttribute,
-    setProductAttribute,
-    handleAddProductAttribute,
-    handleProductAttributeChange,
-    handleRemoveProductAttribute,
-  } = useProductAttributeForm();
-
-  const handleOnEditToogle = () => {
-    setIsEditing(!isEditing);
+  const handleSubmit = () => {
+    mutation.mutate(product)
   };
+
+  const mutation = useMutation({
+    mutationFn: updateProduct,
+    onSuccess: () => {
+      // queryClient.invalidateQueries(['products']);
+      console.log("Product added successfully");
+    },
+    onError: (error) => {
+      console.error("Error adding product:", error);
+    },
+  });
 
   useEffect(() => {
     if (data?.data) {
@@ -83,6 +93,7 @@ const AdminProductDetailPage: React.FC = () => {
       setProductAttribute(data.data.product_attributes);
     }
   }, [data]);
+
   return (
     <>
       {isLoading ? (
@@ -190,11 +201,11 @@ const AdminProductDetailPage: React.FC = () => {
             <>
               <div className="flex justify-end gap-2">
                 {isEditing ? (
-                  <CustomButton title="Edit" onClick={handleOnEditToogle} />
+                  <CustomButton title="Edit" onClick={()=>setIsEditing(!isEditing)} />
                 ) : (
                   <>
-                    <CustomButton title="Update" onClick={handleOnEditToogle} />
-                    <CustomButton title="Cancel" onClick={handleOnEditToogle} />
+                    <CustomButton title="Update" onClick={()=>setIsEditing(!isEditing)} />
+                    <CustomButton title="Cancel" onClick={()=>setIsEditing(!isEditing)} />
                   </>
                 )}
               </div>
