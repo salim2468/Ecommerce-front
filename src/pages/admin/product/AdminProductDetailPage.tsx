@@ -19,7 +19,6 @@ import { updateProduct } from "../../../api/products";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
-  const [isEditing, setIsEditing] = useState<boolean>(true);
   const [activeTab, setActiveTab] = useState<number>(0);
   const { data, isLoading } = useProductDetail(Number(id));
   const { data: categoryData, isLoading: isCategoryLoading } =
@@ -67,7 +66,7 @@ const AdminProductDetailPage: React.FC = () => {
   };
 
   const handleSubmit = () => {
-    mutation.mutate(product)
+    mutation.mutate(product);
   };
 
   const mutation = useMutation({
@@ -198,25 +197,13 @@ const AdminProductDetailPage: React.FC = () => {
             </form>
           )}
           {activeTab === 1 && (
-            <>
-              <div className="flex justify-end gap-2">
-                {isEditing ? (
-                  <CustomButton title="Edit" onClick={()=>setIsEditing(!isEditing)} />
-                ) : (
-                  <>
-                    <CustomButton title="Update" onClick={()=>setIsEditing(!isEditing)} />
-                    <CustomButton title="Cancel" onClick={()=>setIsEditing(!isEditing)} />
-                  </>
-                )}
-              </div>
-              <ProductAttributeForm
-                productAttribute={productAttribute}
-                handleAddProductAttribute={handleAddProductAttribute}
-                handleRemoveProductAttribute={handleRemoveProductAttribute}
-                handleProductAttributeChange={handleProductAttributeChange}
-                isDisabled={isEditing}
-              />
-            </>
+            <ProductAttributeForm
+              productAttribute={productAttribute}
+              handleAddProductAttribute={handleAddProductAttribute}
+              handleRemoveProductAttribute={handleRemoveProductAttribute}
+              handleProductAttributeChange={handleProductAttributeChange}
+              isEditMode={true}
+            />
           )}
           {activeTab === 2 && (
             <>
