@@ -9,6 +9,7 @@ const ProductAttributeForm: React.FC<ProductAttributeFormProps> = ({
   handleProductAttributeChange,
   handleRemoveProductAttribute,
   handleAddProductAttribute,
+  handleProductAttributeUpdate,
   isEditMode = false,
 }) => {
   const [isDisable, setIsDisable] = useState<boolean>(isEditMode ? true : false);
@@ -26,7 +27,7 @@ const ProductAttributeForm: React.FC<ProductAttributeFormProps> = ({
               <>
                 <CustomButton
                   title="Update"
-                  onClick={() => setIsDisable(!isDisable)}
+                  onClick={handleProductAttributeUpdate ?? (() => {})}
                 />
                 <CustomButton
                   title="Cancel"

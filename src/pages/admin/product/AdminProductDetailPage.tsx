@@ -16,6 +16,7 @@ import useProductAttributeForm from "../../../hooks/components/useProductAttribu
 import { TAB_ITEMS_PRODUCT_DETAIL } from "../../../constants/constants";
 import { useMutation } from "@tanstack/react-query";
 import { updateProduct } from "../../../api/products";
+import { useUpdateProductAttribute } from "../../../hooks/productAttribute";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -23,6 +24,7 @@ const AdminProductDetailPage: React.FC = () => {
   const { data, isLoading } = useProductDetail(Number(id));
   const { data: categoryData, isLoading: isCategoryLoading } =
     useProductCategories();
+  const { mutate: updateProductAttributeMutate } = useUpdateProductAttribute();
   const [product, setProduct] = useState<Product>({
     id: 0,
     name: "",
@@ -43,7 +45,8 @@ const AdminProductDetailPage: React.FC = () => {
     handleAddProductAttribute,
     handleProductAttributeChange,
     handleRemoveProductAttribute,
-  } = useProductAttributeForm();
+  } = useProductAttributeForm(data?.data.id);
+console.log('id', data?.data.id);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -68,6 +71,10 @@ const AdminProductDetailPage: React.FC = () => {
   const handleSubmit = () => {
     mutation.mutate(product);
   };
+
+  const handleProductAttributeUpdate = () => {
+    updateProductAttributeMutate(productAttribute);
+  }
 
   const mutation = useMutation({
     mutationFn: updateProduct,
@@ -202,6 +209,7 @@ const AdminProductDetailPage: React.FC = () => {
               handleAddProductAttribute={handleAddProductAttribute}
               handleRemoveProductAttribute={handleRemoveProductAttribute}
               handleProductAttributeChange={handleProductAttributeChange}
+              handleProductAttributeUpdate={handleProductAttributeUpdate}
               isEditMode={true}
             />
           )}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ProductAttribute from "../../interfaces/productAttribute";
 
-const useProductAttributeForm = () => {
+const useProductAttributeForm = (productId = 0) => {  
   const defalutProductAttributeValue: ProductAttribute = {
     size: "",
     color: "",
@@ -13,7 +13,7 @@ const useProductAttributeForm = () => {
     defalutProductAttributeValue,
   ]);
   const handleAddProductAttribute = () => {
-    setProductAttribute((prev) => [...prev, defalutProductAttributeValue]);
+    setProductAttribute((prev) => [...prev, {...defalutProductAttributeValue, product_id: productId}]);
   };
   const handleRemoveProductAttribute = (removedItemIndex: number) => {
     setProductAttribute((prev) =>
