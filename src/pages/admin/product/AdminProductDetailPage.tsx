@@ -215,7 +215,7 @@ console.log('id', data?.data.id);
           )}
           {activeTab === 2 && (
             <>
-              <RatingSection rating={product?.rating} />
+              <RatingSection rating={product?.rating} productId={product?.id}/>
               <CommentSection productId={Number(id)} />
             </>
           )}

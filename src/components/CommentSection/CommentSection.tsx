@@ -1,9 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import CustomButton from "../../common/CustomButton/CustomButton";
-import { useComments } from "../../hooks/comments";
+import { useComments, useCreateComment } from "../../hooks/comments";
 import Comment from "../../interfaces/comment";
 import CommentSectionProps from "../../interfaces/components/commentSectionProps";
-import { addProductComment } from "../../api/comments";
 import { useState } from "react";
 
 const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
@@ -14,17 +13,15 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
     comment: "",
     user_id: 1,
   });
-  const { mutate } = useMutation({
-    mutationFn: addProductComment,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["comments"] });
-      console.log("Product added successfully");
-      setNewComment({ ...newComment, comment: "" });
-    },
-    onError: (error) => {
-      console.error("Error adding product:", error);
-    },
-  });
+  const onSuccess = () => {
+    queryClient.invalidateQueries({ queryKey: ["comments"] });
+    console.log("Product added successfully");
+    setNewComment({ ...newComment, comment: "" });
+  };
+  const onError = (error: unknown) => {
+    console.error("Error adding product:", error);
+  };
+  const { mutate } = useCreateComment(onSuccess, onError);
 
   const handleFiledChange = (e: any) => {
     const comment = e.target.value;

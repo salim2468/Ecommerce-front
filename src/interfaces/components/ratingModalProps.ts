@@ -1,3 +1,4 @@
 export default interface RatingModalProps {
-  onClosed : () => void
+  onClosed : () => void;
+  handleRateClicked: (rate: number) => void;
 }
