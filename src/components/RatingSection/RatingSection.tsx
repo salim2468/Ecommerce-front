@@ -1,40 +1,13 @@
-import React, { useState } from "react";
-import { useToogle } from "../../hooks/useToogle";
-import RatingModal from "../RatingModal/RatingModal";
+import React from "react";
 import { MdOutlineStar } from "react-icons/md";
-import CustomButton from "../../common/CustomButton/CustomButton";
 import RatingSectionProps from "../../interfaces/components/ratingSectionProps";
 import RenderStarProps from "../../interfaces/components/renderStarProps";
-import { useCreateRating } from "../../hooks/ratings";
 
-const RatingSection: React.FC<RatingSectionProps> = ({ rating, productId }) => {
-  const [isShown, setIsShown] = useToogle(false);
-  const [rateForm, setRateForm] = useState({
-    user_id: 1,
-    product_id: productId,
-    comment: "",
-    rating: 0,
-  });
-  const { mutate } = useCreateRating();
-
-  const onClose = () => {
-    setIsShown();
-  };
-
-  const handleRateClicked = (rate: number) => {
-    setRateForm({ ...rateForm, rating: rate });
-    mutate(rateForm);
-    setIsShown();
-  };
+const RatingSection: React.FC<RatingSectionProps> = ({ rating }) => {
   return (
     <div className="bg-gray-400 p-2 my-2">
       <div className="flex justify-between">
         <h3 className="font-bold text-m">Rating</h3>
-        <CustomButton
-          title="Rate"
-          onClick={setIsShown}
-          buttonType="primarySmall"
-        />
       </div>
       <div className="flex justify-start">
         <div className="flex items-center my-3 pr-8 border-r">
@@ -76,9 +49,6 @@ const RatingSection: React.FC<RatingSectionProps> = ({ rating, productId }) => {
           </div>
         </div>
       </div>
-      {isShown && (
-        <RatingModal onClosed={onClose} handleRateClicked={handleRateClicked} />
-      )}
     </div>
   );
 };

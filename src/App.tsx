@@ -15,6 +15,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProductPage from "./pages/admin/product/AdminProductPage";
 import AdminAddProductPage from "./pages/admin/product/AdminAddProductPage";
 import AdminProductDetailPage from "./pages/admin/product/AdminProductDetailPage";
+import OrdersPage from "./pages/OrdersPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -28,10 +29,15 @@ function App() {
           <Route path="/product/:categoryParams" element={<ProductPage />} />
           <Route path="/product/detail/:id" element={<DetailPage/>} />
           <Route path="/product/cart" element={<CartPage />} />
+          
           <Route path="/login" element={<LoginPage/> } />
           <Route path="/opt" element={<OtpPage/>} />
           <Route path="/signup" element={<SignupDetailPage/>} />
           <Route path="/login" element={<LoginPage/>} />
+
+          {/* <Route path="/profile" element={<ProfilePage/>} /> */}
+          <Route path="/my-orders" element={<OrdersPage/>}/>
+
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />

@@ -7,7 +7,6 @@ import { logoutUser } from "../../features/user/user";
 import HeaderCart from "../../components/HeaderCartIcon/HeaderCartIcon";
 import { logout } from "../../api/auth";
 
-
 const Header: React.FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const dispatch = useDispatch();
@@ -56,12 +55,9 @@ const Header: React.FC = () => {
               <div className="absolute right-0 mt-0 w-48 bg-white border border-gray-200 shadow-lg rounded-md opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200 text-sm z-20">
                 <ul className="py-2">
                   <li>
-                    <a
-                      href="#"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                    >
+                    <Link to='/profile' className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
                       Account settings
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a
@@ -72,12 +68,9 @@ const Header: React.FC = () => {
                     </a>
                   </li>
                   <li>
-                    <a
-                      href="#"
-                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                    >
-                      License
-                    </a>
+                  <Link to='/my-orders' className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                      My Orders
+                    </Link>
                   </li>
                   <li>
                     <button
