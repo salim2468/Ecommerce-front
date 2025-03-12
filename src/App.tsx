@@ -38,7 +38,6 @@ function App() {
           {/* <Route path="/profile" element={<ProfilePage/>} /> */}
           <Route path="/my-orders" element={<OrdersPage/>}/>
 
-
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="product" element={<AdminProductPage />} />

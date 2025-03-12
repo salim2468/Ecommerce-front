@@ -1,7 +1,7 @@
-import { useMutation } from "@tanstack/react-query";
-import { orderProduct } from "../api/orders";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { getOrderedProduct, orderProduct } from "../api/orders";
 
-export const useOrderProduct = (
+export const usePlaceOrder = (
   onSuccess?: () => void,
   onError?: (error: unknown) => void
 ) => {
@@ -9,5 +9,14 @@ export const useOrderProduct = (
     mutationFn: orderProduct,
     onSuccess,
     onError,
+  });
+};
+
+export const useOrderedProduct = () => {
+
+  return useQuery({
+    queryKey: ["order"],
+    queryFn: () => getOrderedProduct(),
+    // retry: false,
   });
 };

@@ -3,7 +3,7 @@ import PriceDetailRowComponent from "../PriceDetailRowComponent/PriceDetailRowCo
 import { useAppDispatch, useAppSelector } from "../../hooks/redux";
 import { useNavigate } from "react-router";
 import CustomButton from "../../common/CustomButton/CustomButton";
-import { useOrderProduct } from "../../hooks/orders";
+import { usePlaceOrder } from "../../hooks/orders";
 import { clearCart } from "../../features/cart/cart";
 
 const PriceDetailCompomponent: React.FC = () => {
@@ -20,7 +20,7 @@ const PriceDetailCompomponent: React.FC = () => {
     console.log(error);
     
   }
-  const { mutate } = useOrderProduct(onSuccess, onError);
+  const { mutate } = usePlaceOrder(onSuccess, onError);
 
   const handlePlaceOrder = () => {
     if (!user) {

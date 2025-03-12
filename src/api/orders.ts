@@ -1,3 +1,5 @@
+import { fetchWithAuth } from "./fetchWithAuth";
+
 export const orderProduct = async (paylod:unknown) => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
 
@@ -15,3 +17,20 @@ export const orderProduct = async (paylod:unknown) => {
 
   return response.json();
 };
+
+export const getOrderedProduct = async (): Promise<any> => {
+  const response = await fetchWithAuth("order/1", {
+    method: "GET",
+  });
+  if (!response.ok) {
+    console.log("!response ok, Status: ", response.status);
+    throw new Error("Network response was not ok");
+  }
+  if (response.status === 200) {
+    const data = await response.json();
+    return data;
+  }
+  
+  return response.json();
+};
+

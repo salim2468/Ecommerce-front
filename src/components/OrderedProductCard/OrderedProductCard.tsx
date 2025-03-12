@@ -2,40 +2,37 @@ import CustomButton from "../../common/CustomButton/CustomButton";
 
 const OrderedProductCard = ({ cartItem, handleReview }: any) => {
   return (
-    <div className="flex my-2 border text-black text-sm">
+    <div className="flex my-2 text-black text-sm">
       <img
         src="https://plus.unsplash.com/premium_photo-1681426472026-60d4bf7b69a1?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y2FydG9vbnxlbnwwfHwwfHx8MA%3D%3D"
         alt=""
-        className="w-30 h-40"
+        className="w-20 h-20"
       />
-      <div className="flex flex-col p-2 w-full">
+      <div className="flex flex-col ps-2 w-full">
         <div className="flex justify-between items-center">
-          <span className="font-bold">{cartItem.name}</span>
-          <span>Delivered</span>
+          <span className="font-bold">{cartItem.product.name}</span>
         </div>
         <p>
           <span className="mr-1">Size: </span>
           <span className="font-bold">
-            {cartItem?.selectedProductAttribute?.size}
+            {cartItem?.product_attribute?.size}
           </span>
-        </p>
-        <p>
-          <span className="mr-1">Color: </span>
+          <span className="mr-1 ms-1 border-s-2 border-gray-400"> Color: </span>
           <span className="font-bold">
-            {cartItem?.selectedProductAttribute?.color}
+            {cartItem?.product_attribute?.color}
           </span>
         </p>
         <p>
           <span className="mr-1">Price</span>
           <span className="font-bold">{cartItem.price}</span>
         </p>
-        <div className="flex justify-between pt-1">
+        <div className="flex justify-between">
           <div className="flex items-center">
-            <span className="font-bold mr-2">Qty: 2</span>
+            <span className="font-bold mr-2">Qty: {cartItem.quantity}</span>
           </div>
           <p>
             <span>Total </span>
-            <span className="font-bold text-base">{cartItem.total}</span>
+            <span className="font-bold text-base">{cartItem.quantity * cartItem.price}</span>
           </p>
         </div>
         <CustomButton
