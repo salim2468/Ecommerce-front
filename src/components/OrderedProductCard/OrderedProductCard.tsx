@@ -1,8 +1,8 @@
 import CustomButton from "../../common/CustomButton/CustomButton";
 
-const OrderedProductCard = ({ cartItem, handleReview }: any) => {
+const OrderedProductCard = ({ cartItem, handleReview, onClick }: any) => {
   return (
-    <div className="flex my-2 text-black text-sm">
+    <div className="flex my-2 text-black text-sm" onClick={onClick}>
       <img
         src="https://plus.unsplash.com/premium_photo-1681426472026-60d4bf7b69a1?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y2FydG9vbnxlbnwwfHwwfHx8MA%3D%3D"
         alt=""

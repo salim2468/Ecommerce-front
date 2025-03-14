@@ -1,4 +1,4 @@
-const STATUS = {
+export const STATUS = {
   PENDING: "pending",
   SHIPPED: "shipped",
   DELIVERED: "delivered",

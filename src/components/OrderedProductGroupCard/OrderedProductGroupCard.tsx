@@ -5,9 +5,10 @@ import OrderedProductCard from "../OrderedProductCard/OrderedProductCard";
 const OrderedProductGroupCard: React.FC<OrderedProductGroupCardProps> = ({
   order,
   handleReview,
+  onClick,
 }) => {
   return (
-    <div className="bg-gray-300 my-4 my-8 p-4">
+    <div className="bg-gray-300 my-4 p-4">
       <div className="border-b">
         <div className="flex justify-between text-sm mb-1">
           <p>
@@ -31,6 +32,7 @@ const OrderedProductGroupCard: React.FC<OrderedProductGroupCardProps> = ({
         <OrderedProductCard
           cartItem={item}
           handleReview={handleReview}
+          onClick={onClick}
           key={item.selectedProductAttribute?.id}
         />
       ))}
