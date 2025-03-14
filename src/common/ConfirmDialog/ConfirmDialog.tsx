@@ -2,22 +2,14 @@ import React, { useState } from "react";
 import Modal from "../Modal/Modal";
 import { MdClose } from "react-icons/md";
 import CustomButton from "../CustomButton/CustomButton";
+import ConfirmDialogProps from "../../interfaces/common/confirmDialogProps";
 
-interface ConfirmDialogProps {
-  headerTitle?: string;
-  children?: React.ReactNode;
-  actionBtnTitle?: string;
-  cancelBtnTitle?: string;
-  onActionClicked?: () => void;
-  onCancelClicked?: () => void;
-}
 const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   headerTitle = "",
   children,
   actionBtnTitle,
   cancelBtnTitle,
   onActionClicked,
-  onCancelClicked,
 }) => {
   const [show, setShow] = useState<boolean>(true);
   if (!show) return null;
@@ -42,7 +34,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           {cancelBtnTitle && (
             <CustomButton
               title={cancelBtnTitle}
-              onClick={onCancelClicked || (() => {})}
+              onClick={() => setShow(!show)}
             />
           )}
         </div>
