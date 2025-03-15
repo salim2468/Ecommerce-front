@@ -4,7 +4,8 @@ export default interface ButtonProps {
   title: string;
   icon?: React.ReactNode;
   onClick: () => void;
-  buttonType?: string;
+  buttonType?: 'primary' | 'secondary';
+  buttonSize?: 'small' | 'default' | 'large';
   isDisable?: boolean;
   isLoading?: boolean;
   type?: 'button' | 'submit' | 'reset';
