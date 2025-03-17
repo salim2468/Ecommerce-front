@@ -33,12 +33,17 @@ const LoginPage: React.FC = () => {
     const searchParams = location.search;
     try {
       const response = await login(data);
-      dispatch(addUser({...response}))
-      const redirectTo = searchParams ? `/opt${searchParams}` : "/";
+      dispatch(addUser({ ...response }));
+      let redirectTo = null;
+      if (Boolean(response.is_email_verified)) {
+        redirectTo = searchParams ? `/${searchParams}` : "/";
+      } else {
+        redirectTo = searchParams ? `/opt${searchParams}` : "/";
+      }
       navigate(redirectTo);
     } catch (e) {
       console.log("catch");
-      console.log('Error while login ', e);
+      console.log("Error while login ", e);
     }
   };
 
