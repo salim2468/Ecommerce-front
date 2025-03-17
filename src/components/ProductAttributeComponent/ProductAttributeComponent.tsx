@@ -93,13 +93,13 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
           <CustomButton
             title="-"
             onClick={decrementCounter}
-            buttonType="primarySmall"
+            buttonSize="small"
           />
           <span className="font-bold text-sm">{counter}</span>
           <CustomButton
             title="+"
             onClick={incrementCounter}
-            buttonType="primarySmall"
+            buttonSize="small"
           />
         </div>
       )}
@@ -109,14 +109,12 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
             title="GO TO CART"
             icon={<MdOutlineShoppingCart />}
             onClick={handleGoToCart}
-            buttonType="primaryLarge"
           />
         ) : (
           <CustomButton
             title="ADD TO CART"
             icon={<MdOutlineShoppingCart />}
             onClick={handleAddToCart}
-            buttonType="primaryLarge"
             isDisable={selectedProductAttribute?.id ? false : true}
           />
         )}
@@ -124,7 +122,7 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
           title="Wishlist"
           icon={<FaRegHeart />}
           onClick={handleAddToWishList}
-          buttonType="secondaryLarge"
+          buttonType="secondary"
         />
       </div>
     </div>

@@ -4,13 +4,21 @@ import React, { useState } from "react";
 import { useOrderedProduct } from "../hooks/orders";
 import Loader from "../common/Loader/Loader";
 import OrderedProductGroupCard from "../components/OrderedProductGroupCard/OrderedProductGroupCard";
-import ConfirmDialog from "../common/ConfirmDialog/ConfirmDialog";
+import { STATUS } from "../utils/helper";
 import ChipButtonList from "../common/ChipButtonList/ChipButtonList";
 
 const OrdersPage: React.FC = () => {
   const [isShown, setIsShown] = useToogle(false);
   const [selectedProductIdForReview, setSelectedProductIdForReview] =
     useState<number>(0);
+
+  const items = [
+    STATUS.PENDING,
+    STATUS.SHIPPED,
+    STATUS.DELIVERED,
+    STATUS.CANCELED,
+  ];
+
   const handleReview = (productId: number) => {
     console.log("product id: ", productId);
     setSelectedProductIdForReview(productId);
@@ -27,7 +35,6 @@ const OrdersPage: React.FC = () => {
 
   return (
     <section className="bg-gray-200 w-full p-6 text-black">
-      <ConfirmDialog actionBtnTitle="Ok" cancelBtnTitle="Cancel" />
       <h3 className="my-8 font-bold text-lg">My Orders</h3>
       <div className="flex gap-x-1">
         <div className="w-1/2">

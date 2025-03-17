@@ -9,7 +9,7 @@ const OrderedProductGroupCard: React.FC<OrderedProductGroupCardProps> = ({
 }) => {
   return (
     <div className="bg-gray-300 my-4 p-4">
-      <div className="border-b">
+      <div className="border-b border-gray-500">
         <div className="flex justify-between text-sm mb-1">
           <p>
             Order Id: <span className="font-bold">{order.id}</span>

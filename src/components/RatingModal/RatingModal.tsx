@@ -77,7 +77,8 @@ const RatingModal: React.FC<RatingModalProps> = ({ productId, onClosed }) => {
             <CustomButton
               title="Submit"
               onClick={handleAddComment}
-              buttonType="primarySmall"
+              buttonType="primary"
+              buttonSize="small"
             />
           </div>
         </div>

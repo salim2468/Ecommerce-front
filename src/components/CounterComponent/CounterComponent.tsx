@@ -22,13 +22,13 @@ const CounterComponent = ({ value, maxValue, hanldeChange }: any) => {
       <CustomButton
         title="-"
         onClick={decrementCounter}
-        buttonType="primarySmall"
+        buttonSize="small"
       />
       <span className="font-bold text-sm">{counter}</span>
       <CustomButton
         title="+"
         onClick={incrementCounter}
-        buttonType="primarySmall"
+        buttonSize="small"
       />
     </div>
   );
