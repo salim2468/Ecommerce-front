@@ -1,23 +1,22 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import User from "../../interfaces/store/user/user";
 import UserState from "../../interfaces/store/user/userState";
+import SessionStorage from "../../utils/sessionStorage";
 
 const initialState: UserState = {
   user: null,
   isAuthenticated: false,
 };
-// set previous cart item state from session storage if exist
-// const cartItem: UserState =
-//   JSON.parse(SessionStorage.getItem("cart") ?? "null") ?? initialState;
+// set previous user state from session storage if exist
+const user: UserState =
+  JSON.parse(SessionStorage.getItem("user") ?? "null") ?? initialState;
 
 export const userSlice = createSlice({
   name: "cart",
-  initialState: initialState,
+  initialState: user ? {user, isAuthenticated: true} : initialState,
   reducers: {
-    addUser: (state, action: PayloadAction<User>) => {
-      // SessionStorage.setItem('cart', JSON.stringify(state));
-      console.log('user = ', action.payload);
-      
+    addUser: (state, action: PayloadAction<User>) => {      
+      SessionStorage.setItem('user', JSON.stringify(action.payload));
       state.user = action.payload;
       state.isAuthenticated = true;
     },
