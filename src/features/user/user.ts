@@ -13,7 +13,7 @@ const user: UserState =
 
 export const userSlice = createSlice({
   name: "cart",
-  initialState: user ? {user, isAuthenticated: true} : initialState,
+  initialState: user.user ? {user, isAuthenticated: true} : initialState,
   reducers: {
     addUser: (state, action: PayloadAction<User>) => {      
       SessionStorage.setItem('user', JSON.stringify(action.payload));
