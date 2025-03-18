@@ -8,12 +8,11 @@ const initialState: UserState = {
   isAuthenticated: false,
 };
 // set previous user state from session storage if exist
-const user: UserState =
-  JSON.parse(SessionStorage.getItem("user") ?? "null") ?? initialState;
+const user: UserState = JSON.parse(SessionStorage.getItem("user") ?? "null");
   
 export const userSlice = createSlice({
   name: "cart",
-  initialState: user.user ? {user, isAuthenticated: true} : initialState,
+  initialState: user ? {user, isAuthenticated: true} : initialState,
   reducers: {
     addUser: (state, action: PayloadAction<User>) => {      
       SessionStorage.setItem('user', JSON.stringify(action.payload));
