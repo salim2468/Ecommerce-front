@@ -1,9 +1,7 @@
 import { fetchWithAuth } from "./fetchWithAuth";
 
 export const orderProduct = async (paylod: unknown) => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
-
-  const response = await fetch(`${baseUrl}/checkout`, {
+  const response = await fetchWithAuth("checkout", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
