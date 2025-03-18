@@ -13,7 +13,7 @@ export const fetchWithAuth = async (
 
   const headers = {
     "Content-Type": "application/json",
-    "Accept": "application/json",
+    Accept: "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
@@ -21,6 +21,12 @@ export const fetchWithAuth = async (
     ...options,
     headers: { ...headers, ...(options.headers || {}) },
   });
+
+  if (response.status == 401) {
+    setTimeout(() => {
+      window.location.href = "/login";
+    }, 100);
+  }
 
   if (!response.ok) {
     throw new Error("Network response was not ok");
