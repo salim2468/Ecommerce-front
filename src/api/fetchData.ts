@@ -4,7 +4,7 @@ interface FetchOptions extends RequestInit {
   headers?: Record<string, string>;
 }
 
-export const fetchWithAuth = async (
+export const fetchData = async (
   url: string,
   options: FetchOptions = {}
 ): Promise<Response> => {
@@ -23,14 +23,14 @@ export const fetchWithAuth = async (
   });
 
   if (response.status == 401) {
-    setTimeout(() => {
       window.location.href = "/login";
-    }, 100);
   }
 
+  const data = await response.json();
+  
   if (!response.ok) {
-    throw new Error("Network response was not ok");
+    throw new Error(data.message);
   }
 
-  return response;
+  return data;
 };
