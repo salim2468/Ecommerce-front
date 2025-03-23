@@ -79,19 +79,15 @@ const ProductPage: React.FC<{}> = () => {
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-                {data?.pages.map((group) =>
-                  group.data.length ? (
+                {data?.pages.map(
+                  (group) =>
+                    group.data.length &&
                     group.data.map((item: Product) => (
                       <ProductCard key={item.id} item={item} />
                     ))
-                  ) : (
-                    <MessageComponent
-                      key={group.nextCursor ?? "no-products"}
-                      text="No Product Found"
-                    />
-                  )
                 )}
               </div>
+              {data?.pages && <MessageComponent text="No Product Found" />}
               <div className=" flex justify-center mt-8 mb-1">
                 <CustomButton
                   title={
