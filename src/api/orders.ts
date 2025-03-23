@@ -1,33 +1,18 @@
-import { fetchWithAuth } from "./fetchWithAuth";
+import { fetchData } from "./fetchData";
 
 export const orderProduct = async (paylod: unknown) => {
-  const response = await fetchWithAuth("checkout", {
+  const response = await fetchData("checkout", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
     body: JSON.stringify(paylod),
   });
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
 
-  return response.json();
+  return response;
 };
 
 export const getOrderedProduct = async (): Promise<any> => {
-  const response = await fetchWithAuth("order/1", {
+  const response = await fetchData("order/1", {
     method: "GET",
   });
-  if (!response.ok) {
-    console.log("!response ok, Status: ", response.status);
-    throw new Error("Network response was not ok");
-  }
-  if (response.status === 200) {
-    const data = await response.json();
-    return data;
-  }
-
-  return response.json();
+  
+  return response;
 };

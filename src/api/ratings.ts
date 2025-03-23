@@ -1,17 +1,13 @@
-export const fetchProductRating = async (id: number) => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
-  
-  const response = await fetch(`${baseUrl}/rating/${id}`);
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
+import { fetchData } from "./fetchData";
 
-  return response.json();
+export const fetchProductRating = async (id: number) => {
+  const response = await fetchData(`rating/${id}`);
+
+  return response;
 };
 
 export const addProductRating = async (payload: any) => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
-  const response = await fetch(`${baseUrl}/rate/product`, {
+  const response = await fetchData(`rate/product`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -19,9 +15,6 @@ export const addProductRating = async (payload: any) => {
     },
     body: JSON.stringify(payload),
   });
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
 
-  return response.json();
+  return response;
 };

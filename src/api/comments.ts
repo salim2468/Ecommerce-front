@@ -1,27 +1,16 @@
+import { fetchData } from "./fetchData";
+
 export const fetchProductComments = async (id: number) => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
+  const response = await fetchData(`product/${id}/comment`)
 
-  const response = await fetch(`${baseUrl}/product/${id}/comment`);
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
-
-  return response.json();
+  return response;
 };
 
 export const addProductComment = async (payload: any) => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
-  const response = await fetch(`${baseUrl}/comment`, {
+  const response = await fetchData(`comment`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
     body: JSON.stringify(payload),
   });
-  if (!response.ok) {
-    throw new Error("Network response was not ok");
-  }
 
-  return response.json();
+  return response;
 };

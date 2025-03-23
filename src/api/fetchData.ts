@@ -7,7 +7,7 @@ interface FetchOptions extends RequestInit {
 export const fetchData = async (
   url: string,
   options: FetchOptions = {}
-): Promise<Response> => {
+): Promise<any> => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
   const token = LocalStorage.getItem("token");
 
