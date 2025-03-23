@@ -5,6 +5,8 @@ import { addUser } from "../features/user/user";
 import CustomInput from "../common/CustomInput/CustomInput";
 import CustomButton from "../common/CustomButton/CustomButton";
 import { login } from "../api/auth";
+import { toast } from "react-toastify";
+import TostSection from "../common/ToastSection/ToastSection";
 
 interface LoginFormData {
   email: string;
@@ -40,6 +42,9 @@ const LoginPage: React.FC = () => {
       } else {
         redirectTo = searchParams ? `/opt${searchParams}` : "/";
       }
+      toast(<TostSection value="Sucessfull Login" />, {
+        type: "success",
+      });
       navigate(redirectTo);
     } catch (e) {
       console.log("catch");
