@@ -35,8 +35,6 @@ const AdminProductPage = () => {
   ];
 
   const handleActionClick = (key: string, id: number) => {
-    console.log(key);
-    console.log(id);
     switch(key) {
       case "show":
         navigate(`/admin/product/${id}`);
@@ -48,7 +46,6 @@ const AdminProductPage = () => {
   };
 
   const handleCheckbox = (index: number) => {
-    console.log("index ", index);
     setCheckedItems((prev) =>
       prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]
     );

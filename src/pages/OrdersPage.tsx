@@ -20,7 +20,6 @@ const OrdersPage: React.FC = () => {
   ];
 
   const handleReview = (productId: number) => {
-    console.log("product id: ", productId);
     setSelectedProductIdForReview(productId);
     setIsShown();
   };

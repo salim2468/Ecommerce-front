@@ -3,7 +3,6 @@ import { fetchProducts } from "../api/products";
 import ProductQueryParams from "../interfaces/productQueryParams";
 
 export const useProducts = (params: ProductQueryParams, enabled = true) => {
-  console.log("params", params);
 
   return useQuery({
     queryKey: [

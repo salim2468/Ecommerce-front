@@ -47,7 +47,6 @@ const LoginPage: React.FC = () => {
       });
       navigate(redirectTo);
     } catch (e) {
-      console.log("catch");
       console.log("Error while login ", e);
     }
   };

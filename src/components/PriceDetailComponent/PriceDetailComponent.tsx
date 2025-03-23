@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 import CustomButton from "../../common/CustomButton/CustomButton";
 import { usePlaceOrder } from "../../hooks/orders";
 import { clearCart } from "../../features/cart/cart";
+import { toast } from "react-toastify";
 
 const PriceDetailCompomponent: React.FC = () => {
   const totalPrice = useAppSelector((state) => state.cart.totalPrice);
@@ -18,7 +19,7 @@ const PriceDetailCompomponent: React.FC = () => {
   }
   const onError = (error: any) => {
     console.log(error);
-    
+    toast.error(`${error}`);
   }
   const { mutate } = usePlaceOrder(onSuccess, onError);
 
@@ -30,6 +31,9 @@ const PriceDetailCompomponent: React.FC = () => {
     const finalData = { products, totalPrice, totalQuantity };
     mutate(finalData);
   };
+
+
+
   return (
     <div className="bg-gray-400 text-black p-2 pt-10 w-full lg:w-1/3">
       <span className="text-xs font-bold">PRICE DETAIL (5 items)</span>

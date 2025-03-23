@@ -36,7 +36,6 @@ const RatingModal: React.FC<RatingModalProps> = ({ productId, onClosed }) => {
     if (review.rating != 0 && review.comment !== "") {
       mutate(review);
     }
-    alert("Select star and write comment");
   };
 
   return (

@@ -52,7 +52,6 @@ console.log('id', data?.data.id);
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value, type, checked } = e.target as HTMLInputElement;
-    console.log(`name: ${name} value: ${value}`);
 
     const updatedValue =
       type === "checkbox"
