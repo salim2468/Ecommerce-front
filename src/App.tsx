@@ -18,6 +18,7 @@ import AdminProductDetailPage from "./pages/admin/product/AdminProductDetailPage
 import OrdersPage from "./pages/OrdersPage";
 import ProfilePage from "./pages/ProfilePage";
 import PrivateRoute from "./common/PrivateRoute/PrivateRoute";
+import { ToastContainer } from "react-toastify";
 
 function App() {
   const queryClient = new QueryClient();
@@ -25,6 +26,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <div>
+        <ToastContainer position="bottom-right" />
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
