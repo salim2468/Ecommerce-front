@@ -4,5 +4,6 @@ export default interface InputProps {
   name?: string;
   type?: string;
   isDisabled?: boolean;
+  error?: string;
   handleOnChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
