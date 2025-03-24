@@ -10,16 +10,17 @@ export const login = async (data: any) => {
     },
     body: JSON.stringify(data),
   });
+  const responseData = await response.json();
+
   if (!response.ok) {
-    throw new Error("Network response was not ok");
+    throw new Error(responseData.message);
   }
   if(response.status === 200) {
-    const data = await response.json();
-    LocalStorage.setItem('token', data.token);
-    return data.user;
+    LocalStorage.setItem('token', responseData.token);
+    return responseData.user;
   }
   
-  return response.json();
+  return responseData;
 };
 
 export const registerUser = async (data: any) => {
