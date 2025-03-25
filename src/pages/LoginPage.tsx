@@ -9,23 +9,23 @@ import TostSection from "../common/ToastSection/ToastSection";
 import { useLogin } from "../hooks/auth";
 import { LOGIN_IMG } from "../constants/constants";
 import LocalStorage from "../utils/localStorage";
-import ErrorText from "../common/ErrorText/ErrorText";
-
-interface LoginFormData {
+import { Formik } from "formik";
+import loginValidationSchema from "../validation/loginValidationSchema";
+interface InitialLoginValueInterface {
   email: string;
   password: string;
 }
+const initialLoginValue: InitialLoginValueInterface = {
+  email: "",
+  password: "",
+};
 const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [data, setData] = useState<LoginFormData>({
-    email: "test@gmail.com",
-    password: "qtest1234",
-  });
-  const [error, setError] = useState<string>('');
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+
   const onSuccess = (response: any) => {
-    LocalStorage.setItem('token', response.token);
+    LocalStorage.setItem("token", response.token);
     const searchParams = location.search;
     dispatch(addUser({ ...response }));
     let redirectTo = null;
@@ -38,58 +38,79 @@ const LoginPage: React.FC = () => {
       type: "success",
     });
     navigate(redirectTo);
+    setIsLoading(false);
   };
   const onError = (error: any) => {
-    setError(error.message)
     setIsLoading(false);
   };
   const { mutate } = useLogin(onSuccess, onError);
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-  const onClickHandle = async () => {
+  const onClickHandle = async (values: any) => {
     setIsLoading(true);
-    mutate(data);
+    mutate(values);
   };
 
   return (
-    <div className="w-screen sm:w-80 h-screen bg-white text-black m-auto flex flex-col">
+    <div className="w-screen sm:w-80 h-screen min-h-min bg-white text-black m-auto flex flex-col">
       <img src={LOGIN_IMG} className="h-40" />
       <div className="px-8 sm:px-2 flex flex-col items-center">
         <h3 className="my-8 font-bold text-lg">Login</h3>
-        <CustomInput
-          type="email"
-          placeholder="Email"
-          value={data.email}
-          handleOnChange={handleInputChange}
-        />
-        <CustomInput
-          type="password"
-          placeholder="Password"
-          value={data.password}
-          handleOnChange={handleInputChange}
-        />
-        <ErrorText text={error} />
-        <p className="text-sm mb-5">
-          By continuing, I agree to the
-          <span className="font-bold">Terms of Use</span> &{" "}
-          <span className="font-bold">Privacy Policy</span>
-        </p>
-        <CustomButton
-          title="CONTINUE"
-          onClick={onClickHandle}
-          isLoading={isLoading}
-        />
-        <p className="text-xs my-4">
-          No Account yet,{" "}
-          <span className="font-bold cursor-pointer">
-            <Link to="/signup">Create Account.</Link>
-          </span>
-        </p>
+        <Formik
+          initialValues={initialLoginValue}
+          onSubmit={(values) => onClickHandle(values)}
+          validationSchema={loginValidationSchema}
+        >
+          {({
+            values,
+            errors,
+            touched,
+            handleChange,
+            handleBlur,
+            handleSubmit,
+          }) => (
+            <form
+              className="w-full flex flex-col items-center"
+              onSubmit={handleSubmit}
+            >
+              <CustomInput
+                type="email"
+                placeholder="Email"
+                name="email"
+                value={values.email}
+                handleOnChange={handleChange}
+                handleBlur={handleBlur}
+                error={touched.email && errors.email ? errors.email : null}
+              />
+              <CustomInput
+                type="password"
+                placeholder="Password"
+                name="password"
+                value={values.password}
+                handleOnChange={handleChange}
+                handleBlur={handleBlur}
+                error={
+                  touched.password && errors.password ? errors.password : null
+                }
+              />
+              <p className="text-sm mb-5">
+                By continuing, I agree to the
+                <span className="font-bold">Terms of Use</span> &{" "}
+                <span className="font-bold">Privacy Policy</span>
+              </p>
+              <CustomButton
+                title="CONTINUE"
+                onClick={() => {}}
+                isLoading={isLoading}
+                type="submit"
+              />
+              <p className="text-xs my-4">
+                No Account yet,{" "}
+                <span className="font-bold cursor-pointer">
+                  <Link to="/signup">Create Account.</Link>
+                </span>
+              </p>
+            </form>
+          )}
+        </Formik>
       </div>
     </div>
   );
