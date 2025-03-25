@@ -8,10 +8,11 @@ const CustomInput: React.FC<InputProps> = ({
   isDisabled = false,
   error,
   handleOnChange,
+  handleBlur,
 }) => {
   return (
     <div
-    className="min-w-full min-h-100% resize-none mb-5 flex flex-col bg-green-300"
+    className="min-w-full min-h-100% resize-none mb-5 flex flex-col"
     >
       <input
         type={type}
@@ -20,9 +21,10 @@ const CustomInput: React.FC<InputProps> = ({
         name={name}
         value={value}
         disabled={isDisabled}
+        onBlur={handleBlur}
         onChange={(e) => handleOnChange(e)}
       />
-      <span className="text-xs text-red-400">{error && error}</span>
+      <span className="text-xs text-red-500">{error && error}</span>
     </div>
   );
 };
