@@ -55,8 +55,13 @@ const Header: React.FC = () => {
               <div className="absolute right-0 mt-0 w-48 bg-white border border-gray-200 shadow-lg rounded-md opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-opacity duration-200 text-sm z-20">
                 <ul className="py-2">
                   <li>
-                    <Link to='/profile' className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
-                      Account settings
+                    <Link to='/setting/account' className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                      Account
+                    </Link>
+                  </li>
+                  <li>
+                  <Link to='/my-orders' className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                      My Orders
                     </Link>
                   </li>
                   <li>
@@ -64,13 +69,8 @@ const Header: React.FC = () => {
                       href="#"
                       className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
                     >
-                      Support
+                      WishLists
                     </a>
-                  </li>
-                  <li>
-                  <Link to='/my-orders' className="block px-4 py-2 text-gray-700 hover:bg-gray-100">
-                      My Orders
-                    </Link>
                   </li>
                   <li>
                     <button

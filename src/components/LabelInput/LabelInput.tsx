@@ -13,14 +13,14 @@ const LabelInput: React.FC<LabelInputProps> = ({
 }) => {
   return (
     <div className="flex flex-col">
-      <CustomLabel label={label} htmlFor={name}/>
+      <CustomLabel label={label} htmlFor={name} />
       <CustomInput
-         type={type}
-         placeholder={placeholder}
-         name={name}
-         value={value}
-         isDisabled={isDisabled}
-         handleOnChange={(e) => handleOnChange(e)}
+        type={type}
+        placeholder={placeholder}
+        name={name}
+        value={value}
+        isDisabled={isDisabled}
+        handleOnChange={(e) => handleOnChange(e)}
       />
     </div>
   );

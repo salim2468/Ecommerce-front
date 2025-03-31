@@ -19,6 +19,9 @@ import OrdersPage from "./pages/OrdersPage";
 import ProfilePage from "./pages/ProfilePage";
 import PrivateRoute from "./common/PrivateRoute/PrivateRoute";
 import { ToastContainer } from "react-toastify";
+import SettingPage from "./pages/SettingPage";
+import AccountPage from "./components/AccountPage/AccountPage";
+import AddressPage from "./components/AddressSection/AddressSection";
 
 function App() {
   const queryClient = new QueryClient();
@@ -42,6 +45,11 @@ function App() {
           <Route element={<PrivateRoute />}>
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/my-orders" element={<OrdersPage />} />
+          </Route>
+
+          <Route path="/setting" element={<SettingPage/>}>
+            <Route path="account" element={<AccountPage />} />
+            <Route path="address" element={<AddressPage />} />
           </Route>
 
           <Route path="/admin" element={<AdminLayout />}>
