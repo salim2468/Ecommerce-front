@@ -6,7 +6,7 @@ import { registerUser } from "../api/auth";
 import { Formik } from "formik";
 import registerValidationSchema from "../validation/registerValidationSchema";
 
-interface SingupUserDetail {
+interface RegisterUserInterface {
   name: string;
   address: string;
   city: string;
@@ -17,7 +17,7 @@ interface SingupUserDetail {
   password: string;
   confirmPassword: string;
 }
-const initialUserData: SingupUserDetail = {
+const initialUserData: RegisterUserInterface = {
   name: "",
   address: "",
   city: "",
@@ -28,7 +28,7 @@ const initialUserData: SingupUserDetail = {
   password: "",
   confirmPassword: "",
 };
-const SignupDetailPage: React.FC = () => {
+const RegisterPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const navigate = useNavigate();
 
@@ -169,4 +169,4 @@ const SignupDetailPage: React.FC = () => {
   );
 };
 
-export default SignupDetailPage;
+export default RegisterPage;

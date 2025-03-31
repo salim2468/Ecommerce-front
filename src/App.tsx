@@ -7,7 +7,6 @@ import DetailPage from "./pages/DetailPage";
 import CartPage from "./pages/CartPage";
 import LoginPage from "./pages/LoginPage";
 import OtpPage from "./pages/OtpPage";
-import SignupDetailPage from "./pages/SignupDetailPage";
 import Header from "./common/Header/Header";
 import Footer from "./common/Footer/Footer";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -22,6 +21,7 @@ import { ToastContainer } from "react-toastify";
 import SettingPage from "./pages/SettingPage";
 import AccountPage from "./components/AccountPage/AccountPage";
 import AddressPage from "./components/AddressSection/AddressSection";
+import RegisterPage from "./pages/RegisterPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -39,7 +39,7 @@ function App() {
 
           <Route path="/login" element={<LoginPage />} />
           <Route path="/opt" element={<OtpPage />} />
-          <Route path="/signup" element={<SignupDetailPage />} />
+          <Route path="/signup" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
 
           <Route element={<PrivateRoute />}>
