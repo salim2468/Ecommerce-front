@@ -1,9 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
-import { updateProductAttribute } from "../api/products";
+import { usefetchData } from "../api/fetchData";
 
 export const useUpdateProductAttribute = () => {
+  const { fetchApi } = usefetchData();
+
   return useMutation({
-    mutationFn: updateProductAttribute,
+    mutationFn: (payload) =>
+      fetchApi("product/product-attribute/update", {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
     onSuccess: () => {
       console.log("Product added successfully");
     },

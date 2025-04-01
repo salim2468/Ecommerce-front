@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchCategories } from "../api/categories";
+import { usefetchData } from "../api/fetchData";
 
 export const useCategories = () => {
-  
-    return useQuery({
-      queryKey: ["products"],
-      queryFn: () => fetchCategories(),
-    });
+  const { fetchApi } = usefetchData();
+
+  return useQuery({
+    queryKey: ["products"],
+    queryFn: () => fetchApi("category"),
+  });
 };

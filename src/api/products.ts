@@ -40,16 +40,3 @@ export const fetchProductDetail = async (id:number) => {
   
     return response.json();
   }
-
-  export const updateProductAttribute = async (payload: any) => {
-    const response = await fetch(`product/product-attribute/update`, {
-      method: "PUT",
-      headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-  
-    return response;
-  }

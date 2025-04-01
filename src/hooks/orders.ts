@@ -15,12 +15,11 @@ export const usePlaceOrder = (
   const { fetchApi } = usefetchData();
 
   return useMutation({
-    mutationFn: (payload:PlaceOrderPayload) => {
-      
-      return fetchApi("checkout", {
+    mutationFn: (payload: PlaceOrderPayload) =>
+      fetchApi("checkout", {
         method: "POST",
         body: JSON.stringify(payload),
-      })},
+      }),
     onSuccess,
     onError,
   });
