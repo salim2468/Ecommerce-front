@@ -28,7 +28,7 @@ const OrdersPage: React.FC = () => {
     console.log("product item clicked");
   };
 
-  const { data, isLoading } = useOrderedProduct();
+  const { data, isLoading } = useOrderedProduct(1);
 
   if (isLoading) <Loader />;
 
@@ -37,7 +37,7 @@ const OrdersPage: React.FC = () => {
       <h3 className="my-8 font-bold text-lg">My Orders</h3>
       <div className="flex gap-x-1">
         <div className="w-1/2">
-          {data?.data.map((order: any, index: number) => (
+          {data?.data?.map((order: any, index: number) => (
             <OrderedProductGroupCard
               key={index}
               order={order}

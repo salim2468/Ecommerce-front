@@ -52,7 +52,7 @@ export const usefetchData = () => {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
-  const fetchData = async (url: string, options: FetchOptions = {}) => {
+  const fetchApi = async (url: string, options: FetchOptions = {}) => {
     const response = await fetch(`${baseUrl}/${url}`, {
       ...options,
       headers: { ...headers, ...(options.headers || {}) },
@@ -72,5 +72,5 @@ export const usefetchData = () => {
     return data;
   };
 
-  return { fetchData };
+  return { fetchApi };
 };

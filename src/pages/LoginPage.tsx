@@ -8,7 +8,6 @@ import { toast } from "react-toastify";
 import TostSection from "../common/ToastSection/ToastSection";
 import { useLogin } from "../hooks/auth";
 import { LOGIN_IMG } from "../constants/constants";
-import LocalStorage from "../utils/localStorage";
 import { Formik } from "formik";
 import loginValidationSchema from "../validation/loginValidationSchema";
 interface InitialLoginValueInterface {
@@ -16,8 +15,8 @@ interface InitialLoginValueInterface {
   password: string;
 }
 const initialLoginValue: InitialLoginValueInterface = {
-  email: "",
-  password: "",
+  email: "test@gmail.com",
+  password: "test1234",
 };
 const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -25,7 +24,6 @@ const LoginPage: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const onSuccess = (response: any) => {
-    LocalStorage.setItem("token", response.token);
     const searchParams = location.search;
     dispatch(addUser({ ...response }));
     let redirectTo = null;
