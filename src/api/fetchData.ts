@@ -3,7 +3,6 @@ import LocalStorage from "../utils/localStorage";
 import { useAppDispatch } from "../hooks/redux";
 import { logoutUser } from "../features/user/user";
 
-
 interface FetchOptions extends RequestInit {
   headers?: Record<string, string>;
 }
@@ -42,7 +41,7 @@ export const fetchData = async (
 export const usefetchData = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  
+
   const baseUrl = import.meta.env.VITE_BASE_URL;
   const token = LocalStorage.getItem("token");
 
@@ -60,7 +59,7 @@ export const usefetchData = () => {
 
     if (response.status == 401) {
       dispatch(logoutUser());
-      navigate('/login', { replace: true })
+      navigate("/login", { replace: true });
     }
 
     const data = await response.json();
