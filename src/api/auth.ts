@@ -2,7 +2,7 @@ import LocalStorage from "../utils/localStorage";
 
 export const login = async (data: any) => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
-  const response = await fetch(`${baseUrl}/login`,{
+  const response = await fetch(`${baseUrl}/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -63,7 +63,6 @@ export const logout = async (): Promise<any> => {
   
   if (response.status === 200) {
     const data = await response.json();
-    LocalStorage.removeItem("token");
     return data;
   }
   
