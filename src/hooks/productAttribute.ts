@@ -5,7 +5,7 @@ export const useUpdateProductAttribute = () => {
   const { fetchApi } = usefetchData();
 
   return useMutation({
-    mutationFn: (payload) =>
+    mutationFn: (payload:any) =>
       fetchApi("product/product-attribute/update", {
         method: "PUT",
         body: JSON.stringify(payload),

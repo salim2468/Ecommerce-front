@@ -1,17 +1,12 @@
 import React from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
-import { fetchCategories } from "../../api/categories";
 import Category from "../../interfaces/category";
 import { CATEGORY_ICON } from "../../constants/constants";
 import Loader from "../../common/Loader/Loader";
+import { useCategories } from "../../hooks/categories";
 
 const CategorySection:React.FC<{}> = () => {
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey: ["category"],
-    queryFn: fetchCategories,
-  });
-
+  const { data, isLoading, isError, error } = useCategories();
   if (isLoading) return <Loader />;
 
   if (isError) return <p className="h-screen"> Error: {error.message}</p>;
