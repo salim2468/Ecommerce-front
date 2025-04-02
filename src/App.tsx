@@ -15,7 +15,6 @@ import AdminProductPage from "./pages/admin/product/AdminProductPage";
 import AdminAddProductPage from "./pages/admin/product/AdminAddProductPage";
 import AdminProductDetailPage from "./pages/admin/product/AdminProductDetailPage";
 import OrdersPage from "./pages/OrdersPage";
-import ProfilePage from "./pages/ProfilePage";
 import PrivateRoute from "./common/PrivateRoute/PrivateRoute";
 import { ToastContainer } from "react-toastify";
 import SettingPage from "./pages/SettingPage";
@@ -38,18 +37,15 @@ function App() {
           <Route path="/product/cart" element={<CartPage />} />
 
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/opt" element={<OtpPage />} />
           <Route path="/signup" element={<RegisterPage />} />
-          <Route path="/login" element={<LoginPage />} />
+          <Route path="/opt" element={<OtpPage />} />
 
           <Route element={<PrivateRoute />}>
-            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/my-orders" element={<OrdersPage />} />
-          </Route>
-
-          <Route path="/setting" element={<SettingPage/>}>
-            <Route path="account" element={<AccountPage />} />
-            <Route path="address" element={<AddressPage />} />
+            <Route path="/setting" element={<SettingPage />}>
+              <Route path="account" element={<AccountPage />} />
+              <Route path="address" element={<AddressPage />} />
+            </Route>
           </Route>
 
           <Route path="/admin" element={<AdminLayout />}>

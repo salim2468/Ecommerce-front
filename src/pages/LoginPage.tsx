@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { useAppDispatch } from "../hooks/redux";
+import { useAppDispatch, useAppSelector } from "../hooks/redux";
 import { addUser } from "../features/user/user";
 import CustomInput from "../common/CustomInput/CustomInput";
 import CustomButton from "../common/CustomButton/CustomButton";
@@ -35,7 +35,7 @@ const LoginPage: React.FC = () => {
     toast(<TostSection value="Sucessfull Login" />, {
       type: "success",
     });
-    navigate(redirectTo);
+    navigate(redirectTo, { replace: true });
     setIsLoading(false);
   };
   const onError = (error: any) => {
@@ -46,6 +46,13 @@ const LoginPage: React.FC = () => {
     setIsLoading(true);
     mutate(values);
   };
+
+  const user = useAppSelector((state) => state.user.user);
+  useEffect(() => {
+    if (user) {
+      navigate("/", { replace: true });
+    }
+  }, [user]);
 
   return (
     <div className="w-screen sm:w-80 h-screen min-h-min bg-white text-black m-auto flex flex-col">

@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import CustomInput from "../common/CustomInput/CustomInput";
 import CustomButton from "../common/CustomButton/CustomButton";
 import { registerUser } from "../api/auth";
 import { Formik } from "formik";
 import registerValidationSchema from "../validation/registerValidationSchema";
+import { useAppSelector } from "../hooks/redux";
 
 interface RegisterUserInterface {
   name: string;
@@ -44,6 +45,12 @@ const RegisterPage: React.FC = () => {
       console.log("catch");
     }
   };
+  const user = useAppSelector((state) => state.user.user);
+  useEffect(() => {
+    if (user) {
+      navigate("/", { replace: true });
+    }
+  }, [user]);
 
   return (
     <div className="w-screen sm:w-80 min-h-min bg-white text-black m-auto flex flex-col items-center sm:px-2 px-8 py-4">
