@@ -45,12 +45,6 @@ const RegisterPage: React.FC = () => {
       console.log("catch");
     }
   };
-  const user = useAppSelector((state) => state.user.user);
-  useEffect(() => {
-    if (user) {
-      navigate("/", { replace: true });
-    }
-  }, [user]);
 
   return (
     <div className="w-screen sm:w-80 min-h-min bg-white text-black m-auto flex flex-col items-center sm:px-2 px-8 py-4">

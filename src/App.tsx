@@ -21,25 +21,31 @@ import SettingPage from "./pages/SettingPage";
 import AccountPage from "./components/AccountPage/AccountPage";
 import AddressPage from "./components/AddressSection/AddressSection";
 import RegisterPage from "./pages/RegisterPage";
+import AuthRoute from "./common/AuthRoute/AuthRoute";
 
 function App() {
   const queryClient = new QueryClient();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div>
+      <>
         <ToastContainer position="bottom-right" />
         <Header />
         <Routes>
+          {/* public route */}
           <Route path="/" element={<Home />} />
           <Route path="/product/:categoryParams" element={<ProductPage />} />
           <Route path="/product/detail/:id" element={<DetailPage />} />
           <Route path="/product/cart" element={<CartPage />} />
 
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<RegisterPage />} />
-          <Route path="/opt" element={<OtpPage />} />
+          {/* auth route */}
+          <Route element={<AuthRoute />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/opt" element={<OtpPage />} />
+          </Route>
 
+          {/* private route */}
           <Route element={<PrivateRoute />}>
             <Route path="/my-orders" element={<OrdersPage />} />
             <Route path="/setting" element={<SettingPage />}>
@@ -48,6 +54,7 @@ function App() {
             </Route>
           </Route>
 
+          {/* admin route */}
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="product" element={<AdminProductPage />} />
@@ -56,7 +63,7 @@ function App() {
           </Route>
         </Routes>
         <Footer />
-      </div>
+      </>
     </QueryClientProvider>
   );
 }

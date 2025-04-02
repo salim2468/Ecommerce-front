@@ -47,13 +47,6 @@ const LoginPage: React.FC = () => {
     mutate(values);
   };
 
-  const user = useAppSelector((state) => state.user.user);
-  useEffect(() => {
-    if (user) {
-      navigate("/", { replace: true });
-    }
-  }, [user]);
-
   return (
     <div className="w-screen sm:w-80 h-screen min-h-min bg-white text-black m-auto flex flex-col">
       <img src={LOGIN_IMG} className="h-40" />
@@ -110,7 +103,7 @@ const LoginPage: React.FC = () => {
               <p className="text-xs my-4">
                 No Account yet,{" "}
                 <span className="font-bold cursor-pointer">
-                  <Link to="/signup">Create Account.</Link>
+                  <Link to="/register">Create Account.</Link>
                 </span>
               </p>
             </form>

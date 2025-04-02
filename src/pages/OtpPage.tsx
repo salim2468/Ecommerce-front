@@ -35,12 +35,12 @@ const OtpPage: React.FC = () => {
   const onClickVerifyOtp = () => {
     setIsLoading(true);
     const searchParams = location.search;
-    const redirectTo = searchParams ? `/signup${searchParams}` : '/signup';      
+    const redirectTo = searchParams ? `/register${searchParams}` : "/register";
     setTimeout(() => {
       setIsLoading(false);
       navigate(redirectTo);
-    }, 2000)
-  }
+    }, 2000);
+  };
 
   return (
     <section className="w-screen sm:w-80 min-h-screen bg-white text-black m-auto flex flex-col items-center">
