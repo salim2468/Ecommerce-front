@@ -44,27 +44,3 @@ export const registerUser = async (data: any) => {
 
   return response.json();
 };
-
-export const logout = async (): Promise<any> => {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
-  const token = LocalStorage.getItem("token");
-
-  const headers = {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
-  const response = await fetch(`${baseUrl}/logout`,{headers, method: "POST"});
-
-  if (!response.ok) {
-    console.log("!response ok, Status: ", response.status);
-    throw new Error("Network response was not ok");
-  }
-  
-  if (response.status === 200) {
-    const data = await response.json();
-    return data;
-  }
-  
-  return response.json();
-};

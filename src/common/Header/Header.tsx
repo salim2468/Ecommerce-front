@@ -4,16 +4,20 @@ import { MdKeyboardArrowDown, MdPerson } from "react-icons/md";
 import { useAppSelector } from "../../hooks/redux";
 import { useDispatch } from "react-redux";
 import { logoutUser } from "../../features/user/user";
+import { useLogout } from "../../hooks/auth";
 import HeaderCart from "../../components/HeaderCartIcon/HeaderCartIcon";
-import { logout } from "../../api/auth";
 
 const Header: React.FC = () => {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
   const dispatch = useDispatch();
-  const handleLogout = async () => {
-    await logout();
+  const onSuccess = () => {
     dispatch(logoutUser());
+  }
+  const { mutate } = useLogout(onSuccess);
+  const handleLogout = async () => {
+    mutate();
   };
+  
   return (
     <nav className="bg-gray-700 text-white">
       <div className="flex items-center justify-between py-6 px-5">
