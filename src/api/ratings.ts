@@ -1,20 +1,24 @@
 import { fetchData } from "./fetchData";
 
-export const fetchProductRating = async (id: number) => {
-  const response = await fetchData(`rating/${id}`);
+// export const fetchProductRating = async (id: number) => {
+//   const response = await fetchData(`rating/${id}`);
 
-  return response;
-};
+//   return response;
+// };
 
-export const addProductRating = async (payload: any) => {
-  const response = await fetchData(`rate/product`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+// export const addProductRating = async (payload: any) => {
+//   console.log('addProductRating');
+//   console.log(JSON.stringify(payload));
 
-  return response;
-};
+  
+//   const response = await fetchData(`rate/product`, {
+//     method: "PUT",
+//     headers: {
+//       "Content-Type": "application/json",
+//       Accept: "application/json",
+//     },
+//     body: JSON.stringify(payload),
+//   });
+
+//   return response;
+// };

@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchProducts } from "../api/products";
 import ProductQueryParams from "../interfaces/productQueryParams";
+import { usefetchData } from "../api/fetchData";
 
 export const useProducts = (params: ProductQueryParams, enabled = true) => {
+  const { fetchApi } = usefetchData();
+  const pageParam = params["page"] ?? 1;
 
   return useQuery({
     queryKey: [
@@ -12,7 +14,10 @@ export const useProducts = (params: ProductQueryParams, enabled = true) => {
       params.keyword,
       params.page,
     ],
-    queryFn: () => fetchProducts(params['page'], params),
+    queryFn: () =>
+      fetchApi(
+        `product?page=${pageParam}&category=${params.category}&product-category=${params.productCategory}&keyword=${params.keyword}&count=${params.count}`
+      ),
     enabled: enabled,
     // (!!params.category ||
     // !!params.productCategory ||

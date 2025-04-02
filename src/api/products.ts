@@ -1,16 +1,15 @@
-import ProductQueryParams from "../interfaces/productQueryParams";
 import { fetchData } from "./fetchData";
 
-export const fetchProducts = async (
-  pageParam = 1,
-  params: ProductQueryParams
-) => {
-  const response = await fetchData(
-    `product?page=${pageParam}&category=${params.category}&product-category=${params.productCategory}&keyword=${params.keyword}&count=${params.count}`
-  );
+// export const fetchProducts = async (
+//   pageParam = 1,
+//   params: ProductQueryParams
+// ) => {
+//   const response = await fetchData(
+//     `product?page=${pageParam}&category=${params.category}&product-category=${params.productCategory}&keyword=${params.keyword}&count=${params.count}`
+//   );
 
-  return response;
-};
+//   return response;
+// };
 
 // export const fetchProductDetail = async (id: number) => {
 //   const response = await fetchData(`product/${id}`);
