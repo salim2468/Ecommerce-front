@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchProductDetail } from "../api/products";
+import { usefetchData } from "../api/fetchData";
 
-export const useProductDetail = (id:number) => {
-  
-    return useQuery({
-      queryKey: ["product"],
-      queryFn: () => fetchProductDetail(id),
-    });
+export const useProductDetail = (id: number) => {
+  const { fetchApi } = usefetchData();
+
+  return useQuery({
+    queryKey: ["product"],
+    queryFn: () => fetchApi(`product/${id}`),
+  });
 };

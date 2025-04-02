@@ -12,11 +12,11 @@ export const fetchProducts = async (
   return response;
 };
 
-export const fetchProductDetail = async (id: number) => {
-  const response = await fetchData(`product/${id}`);
+// export const fetchProductDetail = async (id: number) => {
+//   const response = await fetchData(`product/${id}`);
 
-  return response;
-};
+//   return response;
+// };
 
 export const addProduct = async (payload: any) => {
   const response = await fetchData(`product`, {

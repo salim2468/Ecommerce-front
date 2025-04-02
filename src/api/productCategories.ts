@@ -1,7 +1,7 @@
-import { fetchData } from "./fetchData";
+// import { fetchData } from "./fetchData";
 
-export const fetchProductCategories = async () => {
-  const response = await fetchData(`product-category`);
+// export const fetchProductCategories = async () => {
+//   const response = await fetchData(`product-category`);
 
-  return response;
-  };
+//   return response;
+//   };

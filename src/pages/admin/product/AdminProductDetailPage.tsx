@@ -46,7 +46,6 @@ const AdminProductDetailPage: React.FC = () => {
     handleProductAttributeChange,
     handleRemoveProductAttribute,
   } = useProductAttributeForm(data?.data.id);
-console.log('id', data?.data.id);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -73,7 +72,7 @@ console.log('id', data?.data.id);
 
   const handleProductAttributeUpdate = () => {
     updateProductAttributeMutate(productAttribute);
-  }
+  };
 
   const mutation = useMutation({
     mutationFn: updateProduct,
@@ -214,7 +213,7 @@ console.log('id', data?.data.id);
           )}
           {activeTab === 2 && (
             <>
-              <RatingSection rating={product?.rating} productId={product?.id}/>
+              <RatingSection rating={product?.rating} productId={product?.id} />
               <CommentSection productId={Number(id)} />
             </>
           )}

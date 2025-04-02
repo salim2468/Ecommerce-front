@@ -1,12 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { usefetchData } from "../api/fetchData";
-import CartItem from "../interfaces/store/cart/cartItem";
-
-interface PlaceOrderPayload {
-  products: CartItem[];
-  totalPrice: number;
-  totalQuantity: number;
-}
+import PlaceOrderPayload from "../interfaces/placeOrderPayloadInterface";
 
 export const usePlaceOrder = (
   onSuccess?: () => void,

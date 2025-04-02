@@ -6,6 +6,7 @@ import CustomButton from "../../common/CustomButton/CustomButton";
 import { usePlaceOrder } from "../../hooks/orders";
 import { clearCart } from "../../features/cart/cart";
 import { toast } from "react-toastify";
+import PlaceOrderPayload from "../../interfaces/placeOrderPayloadInterface";
 
 const PriceDetailCompomponent: React.FC = () => {
   const totalPrice = useAppSelector((state) => state.cart.totalPrice);
@@ -28,7 +29,7 @@ const PriceDetailCompomponent: React.FC = () => {
       navigate(`/login?redirect=${encodeURIComponent(location.pathname)}`);
       return;
     }
-    const finalData = { products, totalPrice, totalQuantity };
+    const finalData: PlaceOrderPayload = { products, totalPrice, totalQuantity };
     mutate(finalData);
   };
 

@@ -4,15 +4,11 @@ import RatingModalProps from "../../interfaces/components/ratingModalProps";
 import CustomButton from "../../common/CustomButton/CustomButton";
 import { useState } from "react";
 import { useCreateComment } from "../../hooks/comments";
+import ReviewPayloadInterface from "../../interfaces/reviewPayloadInterface";
 
 const rateList = [1, 2, 3, 4, 5];
 const RatingModal: React.FC<RatingModalProps> = ({ productId, onClosed }) => {
-  const [review, setReview] = useState<{
-    product_id: number;
-    comment: string;
-    user_id: number;
-    rating: number;
-  }>({
+  const [review, setReview] = useState<ReviewPayloadInterface>({
     product_id: productId,
     comment: "",
     user_id: 1,
