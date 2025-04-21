@@ -62,6 +62,10 @@ export const usefetchData = () => {
       navigate("/login", { replace: true });
     }
 
+    if (response.status === 403) {
+      navigate("/verify");
+    }
+
     const data = await response.json();
 
     if (!response.ok) {
