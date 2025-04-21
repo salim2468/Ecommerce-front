@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import CustomInput from "../common/CustomInput/CustomInput";
 import CustomButton from "../common/CustomButton/CustomButton";
 import { registerUser } from "../api/auth";
 import { Formik } from "formik";
 import registerValidationSchema from "../validation/registerValidationSchema";
-import { useAppSelector } from "../hooks/redux";
 
 interface RegisterUserInterface {
   name: string;
@@ -36,7 +35,7 @@ const RegisterPage: React.FC = () => {
   const onClickHandle = async (data: any) => {
     setIsLoading(true);
     const searchParams = new URLSearchParams(location.search);
-    const redirectTo = searchParams.get("redirect") || "/";
+    const redirectTo = searchParams.get("redirect") || "/login";
     try {
       await registerUser(data);
       navigate(redirectTo);

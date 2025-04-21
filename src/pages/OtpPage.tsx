@@ -1,12 +1,28 @@
 import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import CustomButton from "../common/CustomButton/CustomButton";
+import { useVerifyOtp } from "../hooks/auth";
+import { toast } from "react-toastify";
+import TostSection from "../common/ToastSection/ToastSection";
 const OtpPage: React.FC = () => {
   const [otp, setOtp] = useState<string[]>(["", "", "", ""]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const inputs = useRef<any>([]);
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const navigate = useNavigate();
   const otpDigitsLength = otp.length;
+  const onSuccess = () => {
+    setIsLoading(false);
+    navigate("/", {replace: true});
+    toast(<TostSection value="Sucessfull Login" />, {
+      type: "success",
+    });
+  };
+  const onError = (error: any) => {
+    setErrorMessage(error.message)
+    setIsLoading(false);
+  };
+  const { mutate } = useVerifyOtp(onSuccess, onError);
 
   const handleOnChange = (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -33,13 +49,16 @@ const OtpPage: React.FC = () => {
   };
 
   const onClickVerifyOtp = () => {
+    const isEmpty = otp.every((item) => item.trim() === "");
+    if(isEmpty) {
+      setErrorMessage('Please Enter OTP.')
+      return;
+    }
     setIsLoading(true);
-    const searchParams = location.search;
-    const redirectTo = searchParams ? `/register${searchParams}` : "/register";
-    setTimeout(() => {
-      setIsLoading(false);
-      navigate(redirectTo);
-    }, 2000);
+    // const searchParams = location.search;
+    // const redirectTo = searchParams ? `/register${searchParams}` : "/register";
+    const otpValue = otp;
+    mutate({ otp: Number(otpValue.join("")) });
   };
 
   return (
@@ -61,6 +80,7 @@ const OtpPage: React.FC = () => {
           />
         ))}
       </div>
+      {errorMessage && <span className="text-xs text-red-400 mb-2">{errorMessage} </span>}
       <CustomButton
         title="Verify OTP"
         onClick={onClickVerifyOtp}

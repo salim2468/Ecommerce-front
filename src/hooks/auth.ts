@@ -28,3 +28,19 @@ export const useLogout = (
     onError,
   });
 };
+
+export const useVerifyOtp = (
+  onSuccess?: (data: unknown) => void,
+  onError?: (error: unknown) => void
+) => {
+  const { fetchApi } = usefetchData();
+
+  return useMutation({
+    mutationFn: (payload: {otp: number}) => fetchApi('verifyOtp', {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+    onSuccess,
+    onError,
+  });
+}

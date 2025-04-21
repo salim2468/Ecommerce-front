@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import React, { useState } from "react";
+import { Link } from "react-router";
 import { useAppDispatch, useAppSelector } from "../hooks/redux";
 import { addUser } from "../features/user/user";
 import CustomInput from "../common/CustomInput/CustomInput";
@@ -10,13 +10,15 @@ import { useLogin } from "../hooks/auth";
 import { LOGIN_IMG } from "../constants/constants";
 import { Formik } from "formik";
 import loginValidationSchema from "../validation/loginValidationSchema";
+import { useNavigate } from "react-router";
 interface InitialLoginValueInterface {
   email: string;
   password: string;
 }
 const initialLoginValue: InitialLoginValueInterface = {
-  email: "test@gmail.com",
-  password: "test1234",
+  email: "guest3@gmail.com",
+  password: "guest123",
+  // password: "test1234",
 };
 const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -29,14 +31,17 @@ const LoginPage: React.FC = () => {
     let redirectTo = null;
     if (Boolean(response.is_email_verified)) {
       redirectTo = searchParams ? `/${searchParams}` : "/";
+      toast(<TostSection value="Sucessfull Login" />, {
+        type: "success",
+      });
     } else {
-      redirectTo = searchParams ? `/opt${searchParams}` : "/";
+      redirectTo = searchParams ? `/verify${searchParams}` : "/verify";
     }
-    toast(<TostSection value="Sucessfull Login" />, {
-      type: "success",
-    });
-    navigate(redirectTo, { replace: true });
+    
+
     setIsLoading(false);
+    setTimeout(() => navigate(redirectTo), 0);
+    navigate('/verify');
   };
   const onError = (error: any) => {
     setIsLoading(false);

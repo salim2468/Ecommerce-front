@@ -42,8 +42,9 @@ function App() {
           <Route element={<AuthRoute />}>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/opt" element={<OtpPage />} />
           </Route>
+
+          <Route path="/verify" element={<OtpPage />} />
 
           {/* private route */}
           <Route element={<PrivateRoute />}>
