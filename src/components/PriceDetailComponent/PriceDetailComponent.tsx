@@ -30,7 +30,9 @@ const PriceDetailCompomponent: React.FC = () => {
       return;
     }
     const finalData: PlaceOrderPayload = { products, totalPrice, totalQuantity };
-    mutate(finalData);
+    if (totalPrice > 0 && totalQuantity > 0) {
+      mutate(finalData);
+    }
   };
 
 
