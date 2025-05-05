@@ -9,7 +9,9 @@ const LabelInput: React.FC<LabelInputProps> = ({
   name,
   type = "text",
   isDisabled = false,
+  error,
   handleOnChange,
+  handleBlur,
 }) => {
   return (
     <div className="flex flex-col">
@@ -21,6 +23,8 @@ const LabelInput: React.FC<LabelInputProps> = ({
         value={value}
         isDisabled={isDisabled}
         handleOnChange={(e) => handleOnChange(e)}
+        handleBlur={(e) => handleBlur?.(e)}
+        error={error}
       />
     </div>
   );
