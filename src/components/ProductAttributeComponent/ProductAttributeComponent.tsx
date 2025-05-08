@@ -1,14 +1,15 @@
 import React from "react";
 import ProductAttribute from "../../interfaces/productAttribute";
-import { MdOutlineShoppingCart } from "react-icons/md";
-import { FaRegHeart } from "react-icons/fa";
-import { useAppDispatch } from "../../hooks/redux";
+import { MdBookmarkBorder, MdOutlineBookmark, MdOutlineShoppingCart } from "react-icons/md";
+import { useAppDispatch, useAppSelector } from "../../hooks/redux";
 import { addToCart } from "../../features/cart/cart";
 import { useNavigate } from "react-router";
 import MessageComponent from "../MessageComponent/MessageComponent";
 import CustomButton from "../../common/CustomButton/CustomButton";
 import ProductAttributeComponentProps from "../../interfaces/components/productAttributeComponentProps";
 import useProductAttributeComponent from "../../hooks/components/useProductAttributeComponent";
+import { useStoreBookMarkProducts } from "../../hooks/bookmarkProducts";
+import User from "../../interfaces/store/user/user";
 
 const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   productAttributes = [],
@@ -30,6 +31,8 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   const navigate = useNavigate();
 
   const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.user.user);
+  const {mutate} = useStoreBookMarkProducts();
 
   const handleAddToCart = () => {
     const total = counter * product.price;
@@ -48,7 +51,11 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   };
 
   const handleAddToWishList = () => {
-    console.log("handleAddToWishList");
+    if(user) {
+      mutate({product_id: product.id, user_id: (user as User).id})
+    } else {
+      navigate('/login')
+    }
   };
 
   return (
@@ -119,8 +126,8 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
           />
         )}
         <CustomButton
-          title="Wishlist"
-          icon={<FaRegHeart />}
+          title={product.isBookmarked ? "Remove From Bookmark" : "Add To Bookmark" }
+          icon={product.isBookmarked ? <MdOutlineBookmark size={18}/> : <MdBookmarkBorder size={18}/> }
           onClick={handleAddToWishList}
           buttonType="secondary"
         />

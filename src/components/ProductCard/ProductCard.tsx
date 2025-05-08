@@ -1,12 +1,21 @@
 import React from "react";
 import { useNavigate } from "react-router";
 import ProductCardProps from "../../interfaces/components/productCardProps";
+import { MdOutlineBookmarkRemove } from "react-icons/md";
+import { useRemoveBookMarkProducts } from "../../hooks/bookmarkProducts";
 
-const ProductCard: React.FC<ProductCardProps> = ({item}) => {
+const ProductCard: React.FC<ProductCardProps> = ({ item, isBookedmarked = false }) => {
   const navigate = useNavigate();
+  const { mutate } = useRemoveBookMarkProducts();
   const handleClick = () => {
     navigate(`/product/detail/${item.id}`);
-  }
+  };
+  const removeFromBookmark = (
+    e: React.MouseEvent<HTMLDivElement, MouseEvent>
+  ) => {
+    e.stopPropagation();
+    mutate(item.id);
+  };
   return (
     <div className="cursor-pointer group hover:shadow" onClick={handleClick}>
       <div className="relative">
@@ -15,13 +24,23 @@ const ProductCard: React.FC<ProductCardProps> = ({item}) => {
             New
           </span>
         )}
+        {isBookedmarked && <div
+          className="bg-orange-300 rounded-full px-1 py-1 m-1 text-xs text-gray-900 absolute left-0 flex items-center hover:px-2 hover:bg-orange-400 transition-all duration-200"
+          onClick={(e) => removeFromBookmark(e)}
+        >
+          <MdOutlineBookmarkRemove size={17} />
+          <span className="w-0 overflow-hidden group-hover:w-auto group-hover:ms-1 transition-all duration-200">
+            Remove
+          </span>
+        </div>}
         <img src={item.img} alt="" className="w-full h-60 object-cover" />
         <div className="py-4 group-hover:bg-gray-400 group-hover:ps-4 tranistion duration-300">
           <h2 className="font-bold text-black">{item.name}</h2>
           <p className="text-sm font-semibold text-black">
             Rs. {item.price}
             <span className="ms-2 text-orange-500 text-xs">
-              {item.discount_percentage > 0 && `(${item.discount_percentage}% OFF)`}
+              {item.discount_percentage > 0 &&
+                `(${item.discount_percentage}% OFF)`}
             </span>
           </p>
         </div>

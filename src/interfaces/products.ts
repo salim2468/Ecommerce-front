@@ -13,4 +13,5 @@ export default interface Product {
   category: string;
   rating?: Rating;
   product_category_id? : number;
+  isBookmarked? : boolean;
 }

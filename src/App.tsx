@@ -22,6 +22,7 @@ import AccountPage from "./components/AccountPage/AccountPage";
 import AddressPage from "./components/AddressSection/AddressSection";
 import RegisterPage from "./pages/RegisterPage";
 import AuthRoute from "./common/AuthRoute/AuthRoute";
+import BookmarkPage from "./pages/BookmarkPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -49,6 +50,7 @@ function App() {
           {/* private route */}
           <Route element={<PrivateRoute />}>
             <Route path="/my-orders" element={<OrdersPage />} />
+            <Route path="/bookmarks" element={<BookmarkPage />} />
             <Route path="/setting" element={<SettingPage />}>
               <Route path="account" element={<AccountPage />} />
               <Route path="address" element={<AddressPage />} />
