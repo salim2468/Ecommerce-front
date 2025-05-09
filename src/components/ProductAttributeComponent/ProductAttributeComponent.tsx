@@ -10,6 +10,7 @@ import ProductAttributeComponentProps from "../../interfaces/components/productA
 import useProductAttributeComponent from "../../hooks/components/useProductAttributeComponent";
 import { useStoreBookMarkProducts } from "../../hooks/bookmarkProducts";
 import User from "../../interfaces/store/user/user";
+import { useQueryClient } from "@tanstack/react-query";
 
 const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
   productAttributes = [],
@@ -29,10 +30,14 @@ const ProductAttributeComponent: React.FC<ProductAttributeComponentProps> = ({
     isSelectedAttributePresentInCart,
   } = useProductAttributeComponent(productAttributes, product, onClick);
   const navigate = useNavigate();
-
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.user.user);
-  const {mutate} = useStoreBookMarkProducts();
+  const queryClient = useQueryClient();
+
+  const onSuccess = () => {
+    queryClient.invalidateQueries({ queryKey: ['product'] });
+  }
+  const {mutate} = useStoreBookMarkProducts(onSuccess);
 
   const handleAddToCart = () => {
     const total = counter * product.price;
