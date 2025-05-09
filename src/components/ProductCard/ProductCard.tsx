@@ -3,18 +3,28 @@ import { useNavigate } from "react-router";
 import ProductCardProps from "../../interfaces/components/productCardProps";
 import { MdOutlineBookmarkRemove } from "react-icons/md";
 import { useRemoveBookMarkProducts } from "../../hooks/bookmarkProducts";
+import { useAppSelector } from "../../hooks/redux";
+import { useQueryClient } from "@tanstack/react-query";
 
-const ProductCard: React.FC<ProductCardProps> = ({ item, isBookedmarked = false }) => {
+const ProductCard: React.FC<ProductCardProps> = ({ item, bookmarkId = null }) => {
   const navigate = useNavigate();
-  const { mutate } = useRemoveBookMarkProducts();
+  const user = useAppSelector((state) => state.user.user);
+  const queryClient = useQueryClient();
   const handleClick = () => {
     navigate(`/product/detail/${item.id}`);
   };
+
+  const onSuccess = () => {
+    queryClient.invalidateQueries({ queryKey: ['bookmark'] });
+  }
+  const { mutate } = useRemoveBookMarkProducts(onSuccess);
   const removeFromBookmark = (
     e: React.MouseEvent<HTMLDivElement, MouseEvent>
   ) => {
     e.stopPropagation();
-    mutate(item.id);
+    if(user && bookmarkId) {
+      mutate(bookmarkId);
+    }
   };
   return (
     <div className="cursor-pointer group hover:shadow" onClick={handleClick}>
@@ -24,7 +34,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ item, isBookedmarked = false 
             New
           </span>
         )}
-        {isBookedmarked && <div
+        {bookmarkId && <div
           className="bg-orange-300 rounded-full px-1 py-1 m-1 text-xs text-gray-900 absolute left-0 flex items-center hover:px-2 hover:bg-orange-400 transition-all duration-200"
           onClick={(e) => removeFromBookmark(e)}
         >

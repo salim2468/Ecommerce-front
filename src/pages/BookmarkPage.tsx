@@ -15,7 +15,7 @@ const BookmarkPage: React.FC = () => {
         {data?.data?.map((item: any) => (
           <ProductCard
             item={item.product}
-            isBookedmarked={true}
+            bookmarkId={item.id}
             key={item.id}
           />
         ))}
