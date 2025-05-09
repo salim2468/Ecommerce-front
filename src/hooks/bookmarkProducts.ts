@@ -40,7 +40,7 @@ export const useRemoveBookMarkProducts = (
   const { fetchApi } = usefetchData();
 
   return useMutation({
-    mutationFn: (id: number) =>
+    mutationFn: (id:number ) =>
       fetchApi(`bookmark/${id}`, {
         method: "DELETE",
       }),
