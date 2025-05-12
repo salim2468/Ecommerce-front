@@ -37,12 +37,10 @@ const AdminAddProductPage = () => {
   } = useProductAttributeForm();
 
   const { data, isLoading } = useProductCategories();
-  // const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: addProduct,
     onSuccess: () => {
-      // queryClient.invalidateQueries(['products']);
       console.log("Product added successfully");
     },
     onError: (error) => {
@@ -54,7 +52,22 @@ const AdminAddProductPage = () => {
     // e.preventDefault();
     let productData: any = values;
     productData["product_attributes"] = productAttribute;
-    mutation.mutate(productData);
+
+    const formData = new FormData();
+    
+    formData.append('name', values.name);
+    formData.append('description', values.description);
+    formData.append('price', String(values.price));
+    formData.append('is_new', values.is_new ? '1' : '0');
+    formData.append('discount_percentage', String(values.discount_percentage));
+    formData.append('category', values.category);
+    formData.append('product_category_id', String(values.product_category_id));
+    if (values.img instanceof File) {
+      formData.append('img', values.img);
+    }
+    formData.append('product_attributes', JSON.stringify(productData.product_attributes));
+
+    mutation.mutate(formData);
   };
 
   if (isLoading) return <Loader />;
@@ -75,6 +88,7 @@ const AdminAddProductPage = () => {
             handleChange,
             handleBlur,
             handleSubmit,
+            setFieldValue,
           }) => (
             <form
               onSubmit={handleSubmit}
@@ -150,10 +164,13 @@ const AdminAddProductPage = () => {
 
             <LabelInput
               label="Image URL"
-              type="text"
+              type="file"
               name="img"
-              value={values.img}
-              handleOnChange={handleChange}
+              handleOnChange={(e) => {
+                if (e.currentTarget.files) {
+                  setFieldValue('img', e.currentTarget.files[0]);
+                }
+              }}
               handleBlur={handleBlur}
               error={touched.img && errors.img ? errors.img : null}
             />

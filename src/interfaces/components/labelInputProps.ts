@@ -1,6 +1,6 @@
 export default interface LabelInputProps {
   label: string;
-  value: string | number;
+  value?: string | number;
   placeholder?: string;
   name?: string;
   type?: string;

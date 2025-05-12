@@ -17,17 +17,16 @@ const productValidationSchema = Yup.object({
     product_category_id: Yup.number()
     .required("Product category is required")
     .moreThan(0, "Please select a valid category"),
-    img: Yup.string()
-    .required("Img is required"),
-    product_attributes: Yup.array().of(
-      Yup.object().shape({
-        size: Yup.string().required('Size is required'),
-        color: Yup.string().required('Color is required'),
-        quantity: Yup.number()
-          .required('Quantity is required')
-          .min(1, 'Quantity must be at least 1'),
-      })
-    ).min(1, 'At least one product attribute is required'),
+    img:Yup.mixed().required("A file is required"),
+    // product_attributes: Yup.array().of(
+    //   Yup.object().shape({
+    //     size: Yup.string().required('Size is required'),
+    //     color: Yup.string().required('Color is required'),
+    //     quantity: Yup.number()
+    //       .required('Quantity is required')
+    //       .min(1, 'Quantity must be at least 1'),
+    //   })
+    // ).min(1, 'At least one product attribute is required'),
 });
 
 export default productValidationSchema;

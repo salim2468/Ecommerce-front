@@ -15,7 +15,7 @@ export const fetchData = async (
   const token = LocalStorage.getItem("token");
 
   const headers = {
-    "Content-Type": "application/json",
+    // "Content-Type": "application/json",
     Accept: "application/json",
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
