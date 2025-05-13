@@ -14,4 +14,5 @@ export default interface Product {
   rating?: Rating;
   product_category_id? : number;
   isBookmarked? : boolean;
+  img_url: string;
 }

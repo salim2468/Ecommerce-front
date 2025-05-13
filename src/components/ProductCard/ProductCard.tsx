@@ -43,7 +43,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ item, bookmarkId = null }) =>
             Remove
           </span>
         </div>}
-        <img src={item.img} alt="" className="w-full h-60 object-cover" />
+        <img src={`${item.img_url}`} alt="" className="w-full h-60 object-cover" />
         <div className="py-4 group-hover:bg-gray-400 group-hover:ps-4 tranistion duration-300">
           <h2 className="font-bold text-black">{item.name}</h2>
           <p className="text-sm font-semibold text-black">
