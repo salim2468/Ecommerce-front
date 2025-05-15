@@ -6,7 +6,6 @@ import { useParams } from "react-router";
 import { useProductDetail } from "../../../hooks/productDetail";
 import Loader from "../../../common/Loader/Loader";
 import { useProductCategories } from "../../../hooks/productCategories";
-import Product from "../../../interfaces/products";
 import Spinner from "../../../common/Spinner/Spinner";
 import CommentSection from "../../../components/CommentSection/CommentSection";
 import RatingSection from "../../../components/RatingSection/RatingSection";
@@ -17,6 +16,8 @@ import { TAB_ITEMS_PRODUCT_DETAIL } from "../../../constants/constants";
 import { useMutation } from "@tanstack/react-query";
 import { updateProduct } from "../../../api/products";
 import { useUpdateProductAttribute } from "../../../hooks/productAttribute";
+import { Formik } from "formik";
+import productValidationSchema from "../../../validation/admin/productValidationSchema";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -25,20 +26,6 @@ const AdminProductDetailPage: React.FC = () => {
   const { data: categoryData, isLoading: isCategoryLoading } =
     useProductCategories();
   const { mutate: updateProductAttributeMutate } = useUpdateProductAttribute();
-  const [product, setProduct] = useState<Product>({
-    id: 0,
-    name: "",
-    description: "",
-    price: 0,
-    is_new: false,
-    discount_percentage: 0,
-    img: "",
-    product_image: [],
-    product_attributes: [],
-    category: "",
-    product_category_id: 0,
-    rating: { average: "", rating: { "": "" } },
-  });
   const {
     productAttribute,
     setProductAttribute,
@@ -47,37 +34,9 @@ const AdminProductDetailPage: React.FC = () => {
     handleRemoveProductAttribute,
   } = useProductAttributeForm(data?.data.id);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value, type, checked } = e.target as HTMLInputElement;
-
-    const updatedValue =
-      type === "checkbox"
-        ? checked
-        : name === "price" ||
-          name === "discount_percentage" ||
-          name === "product_category"
-        ? parseFloat(value)
-        : value;
-    setProduct({
-      ...product,
-      [name]: updatedValue,
-    });
-  };
-
-  const handleSubmit = () => {
-    mutation.mutate(product);
-  };
-
-  const handleProductAttributeUpdate = () => {
-    updateProductAttributeMutate(productAttribute);
-  };
-
   const mutation = useMutation({
     mutationFn: updateProduct,
     onSuccess: () => {
-      // queryClient.invalidateQueries(['products']);
       console.log("Product added successfully");
     },
     onError: (error) => {
@@ -85,15 +44,31 @@ const AdminProductDetailPage: React.FC = () => {
     },
   });
 
+  const handleSubmit = (values: any) => {
+    const formData = new FormData();
+    formData.append('_method', 'PUT');
+    formData.append("name", values.name);
+    formData.append("description", values.description);
+    formData.append("price", String(values.price));
+    formData.append("is_new", values.is_new ? "1" : "0");
+    formData.append("discount_percentage", String(values.discount_percentage));
+    formData.append("category", values.category);
+    formData.append("product_category_id", String(values.product_category_id));
+    if (values.img instanceof File) {
+      formData.append("img", values.img);
+    }
+
+    mutation.mutate({productId: Number(id), payload: formData});
+  };
+
+  const handleProductAttributeUpdate = () => {
+    updateProductAttributeMutate(productAttribute);
+  };
+
+  
+
   useEffect(() => {
     if (data?.data) {
-      setProduct((prevProduct) => ({
-        ...prevProduct,
-        ...data.data,
-        product_image: data.data.product_image || [],
-        product_attributes: data.data.product_attributes || [],
-        rating: data.data.rating || { average: "", rating: { "": "" } },
-      }));
       setProductAttribute(data.data.product_attributes);
     }
   }, [data]);
@@ -111,95 +86,135 @@ const AdminProductDetailPage: React.FC = () => {
             onTabClick={(index) => setActiveTab(index)}
           />
           {activeTab === 0 && (
-            <form onSubmit={handleSubmit}>
-              <div className=" grid grid-cols-3 gap-4">
-                <LabelInput
-                  label="Product Name"
-                  type="text"
-                  name="name"
-                  value={product.name}
-                  handleOnChange={handleChange}
-                />
-                <LabelInput
-                  label="Description"
-                  type="text"
-                  name="description"
-                  value={product.description}
-                  handleOnChange={handleChange}
-                />
-
-                <LabelInput
-                  label="Price"
-                  type="number"
-                  name="price"
-                  value={product.price}
-                  handleOnChange={handleChange}
-                />
-
-                <LabelInput
-                  label="Discount Percent"
-                  type="number"
-                  name="discount_percentage"
-                  value={product.discount_percentage}
-                  handleOnChange={handleChange}
-                />
-
-                <LabelInput
-                  label="Category"
-                  type="text"
-                  name="category"
-                  value={product.category}
-                  handleOnChange={handleChange}
-                  placeholder="men or women"
-                />
-
-                {isCategoryLoading ? (
-                  <div className="flex flex-col justify-center">
-                    <Spinner />
-                  </div>
-                ) : (
-                  <div className="flex flex-col">
-                    <CustomLabel
-                      label="Category"
-                      htmlFor="product_category_id"
+            <Formik
+              initialValues={data?.data}
+              onSubmit={(values) => handleSubmit(values)}
+              validationSchema={productValidationSchema}
+            >
+              {({
+                values,
+                errors,
+                touched,
+                handleChange,
+                handleBlur,
+                handleSubmit,
+                setFieldValue,
+              }) => (
+                <form onSubmit={handleSubmit}>
+                  <div className=" grid grid-cols-3 gap-4">
+                    <LabelInput
+                      label="Product Name"
+                      type="text"
+                      name="name"
+                      value={values.name}
+                      handleOnChange={handleChange}
+                      handleBlur={handleBlur}
+                      error={touched.name && errors.name ? errors.name as string : null}
                     />
-                    <select
-                      id="product_category_id"
-                      name="product_category_id"
-                      value={product.product_category_id}
-                      onChange={handleChange}
-                      className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 focus:border-gray-900 resize-none p-2 placeholder:text-gray-700 mb-5"
-                    >
-                      <option value="">Select a category</option>
-                      {categoryData?.map((item: any) => (
-                        <option key={item.id} value={item.id}>
-                          {item.name}
-                        </option>
-                      ))}
-                    </select>
+                    <LabelInput
+                      label="Description"
+                      type="text"
+                      name="description"
+                      value={values.description}
+                      handleOnChange={handleChange}
+                      handleBlur={handleBlur}
+                      error={
+                        touched.description && errors.description
+                          ? errors.description as string
+                          : null
+                      }
+                    />
+
+                    <LabelInput
+                      label="Price"
+                      type="number"
+                      name="price"
+                      value={values.price}
+                      handleOnChange={handleChange}
+                      handleBlur={handleBlur}
+                      error={
+                        touched.price && errors.price ? errors.price as string : null
+                      }
+                    />
+
+                    <LabelInput
+                      label="Discount Percent"
+                      type="number"
+                      name="discount_percentage"
+                      value={values.discount_percentage}
+                      handleOnChange={handleChange}
+                      handleBlur={handleBlur}
+                      error={
+                        touched.discount_percentage &&
+                        errors.discount_percentage 
+                          ? errors.discount_percentage as string
+                          : null
+                      }
+                    />
+
+                    <LabelInput
+                      label="Category"
+                      type="text"
+                      name="category"
+                      value={values.category}
+                      handleOnChange={handleChange}
+                      placeholder="men or women"
+                    />
+
+                    {isCategoryLoading ? (
+                      <div className="flex flex-col justify-center">
+                        <Spinner />
+                      </div>
+                    ) : (
+                      <div className="flex flex-col">
+                        <CustomLabel
+                          label="Category"
+                          htmlFor="product_category_id"
+                        />
+                        <select
+                          id="product_category_id"
+                          name="product_category_id"
+                          value={values.product_category_id}
+                          onChange={handleChange}
+                          className="bg-white border border-gray-400 min-w-full min-h-100% text-black text-sm focus:outline focus:outline-0 focus:border-gray-900 resize-none p-2 placeholder:text-gray-700 mb-5"
+                        >
+                          <option value="">Select a category</option>
+                          {categoryData?.map((item: any) => (
+                            <option key={item.id} value={item.id}>
+                              {item.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                    <LabelInput
+                      label="Image URL"
+                      type="file"
+                      name="img"
+                      handleOnChange={(e) => {
+                        if (e.currentTarget.files) {
+                          setFieldValue('img', e.currentTarget.files[0]);
+                        }
+                      }}
+                      handleBlur={handleBlur}
+                      error={touched.img && errors.img ? errors.img as string : null}
+                    />
+                    <div className="flex items-center peer-checked:bg-green-400">
+                      <CustomLabel label="Is New" htmlFor="is_new" />
+                      <input
+                        type="checkbox"
+                        id="is_new"
+                        name="is_new"
+                        checked={values.is_new}
+                        onChange={handleChange}
+                        className="h-5 w-5 ms-3 peer focus:ring focus:ring-gray-500"
+                      />
+                    </div>
                   </div>
-                )}
-                <LabelInput
-                  label="Image URL"
-                  type="text"
-                  name="img"
-                  value={product.img}
-                  handleOnChange={handleChange}
-                />
-                <div className="flex items-center peer-checked:bg-green-400">
-                  <CustomLabel label="Is New" htmlFor="is_new" />
-                  <input
-                    type="checkbox"
-                    id="is_new"
-                    name="is_new"
-                    checked={product.is_new}
-                    onChange={handleChange}
-                    className="h-5 w-5 ms-3 peer focus:ring focus:ring-gray-500"
-                  />
-                </div>
-              </div>
-              <CustomButton title="Update" onClick={handleSubmit} />
-            </form>
+                  <CustomButton title="Update" type="submit" />
+                </form>
+              )}
+            </Formik>
           )}
           {activeTab === 1 && (
             <ProductAttributeForm
