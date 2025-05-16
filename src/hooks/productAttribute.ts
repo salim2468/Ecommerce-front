@@ -7,9 +7,12 @@ export const useUpdateProductAttribute = () => {
 
   return useMutation({
     mutationFn: (payload: ProductAttribute[]) =>
-      fetchApi("product/product-attribute/update", {
+      fetchApi(`product/product-attribute/update`, {
         method: "PUT",
         body: JSON.stringify(payload),
+        headers: {
+           "Content-Type": "application/json",
+        }
       }),
     onSuccess: () => {
       console.log("Product added successfully");
@@ -19,3 +22,4 @@ export const useUpdateProductAttribute = () => {
     },
   });
 };
+

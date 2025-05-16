@@ -29,9 +29,6 @@ const AdminProductDetailPage: React.FC = () => {
   const {
     productAttribute,
     setProductAttribute,
-    handleAddProductAttribute,
-    handleProductAttributeChange,
-    handleRemoveProductAttribute,
   } = useProductAttributeForm(data?.data.id);
 
   const mutation = useMutation({
@@ -61,8 +58,8 @@ const AdminProductDetailPage: React.FC = () => {
     mutation.mutate({productId: Number(id), payload: formData});
   };
 
-  const handleProductAttributeUpdate = () => {
-    updateProductAttributeMutate(productAttribute);
+  const handleProductAttributeUpdate = (value: any) => {    
+    updateProductAttributeMutate(value.product_attributes);
   };
 
   
@@ -219,10 +216,7 @@ const AdminProductDetailPage: React.FC = () => {
           {activeTab === 1 && (
             <ProductAttributeForm
               productAttribute={productAttribute}
-              handleAddProductAttribute={handleAddProductAttribute}
-              handleRemoveProductAttribute={handleRemoveProductAttribute}
-              handleProductAttributeChange={handleProductAttributeChange}
-              handleProductAttributeUpdate={handleProductAttributeUpdate}
+              handleAddProductAttribute={handleProductAttributeUpdate}
               isEditMode={true}
             />
           )}

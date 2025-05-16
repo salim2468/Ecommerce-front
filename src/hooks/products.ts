@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import ProductQueryParams from "../interfaces/productQueryParams";
 import { usefetchData } from "../api/fetchData";
 
@@ -23,5 +23,21 @@ export const useProducts = (params: ProductQueryParams, enabled = true) => {
     // !!params.productCategory ||
     // !!params.count ||
     // !!params.keyword) && enabled,
+  });
+};
+
+export const useAddProduct = (
+  onSuccess?: () => void,
+  onError?: (error: unknown) => void
+) => {
+  const { fetchApi } = usefetchData();
+  return useMutation({
+    mutationFn: (payload: any) =>
+      fetchApi(`product`, {
+        method: "POST",
+        body: payload,
+      }),
+    onSuccess,
+    onError,
   });
 };

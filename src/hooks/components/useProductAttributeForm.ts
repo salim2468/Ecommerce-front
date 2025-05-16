@@ -12,14 +12,14 @@ const useProductAttributeForm = (productId = 0) => {
   const [productAttribute, setProductAttribute] = useState<ProductAttribute[]>([
     defalutProductAttributeValue,
   ]);
-  const handleAddProductAttribute = () => {
-    setProductAttribute((prev) => [...prev, {...defalutProductAttributeValue, product_id: productId}]);
-  };
-  const handleRemoveProductAttribute = (removedItemIndex: number) => {
-    setProductAttribute((prev) =>
-      prev.filter((_, index) => index !== removedItemIndex)
-    );
-  };
+  // const handleAddProductAttribute = () => {
+  //   setProductAttribute((prev) => [...prev, {...defalutProductAttributeValue, product_id: productId}]);
+  // };
+  // const handleRemoveProductAttribute = (removedItemIndex: number) => {
+  //   setProductAttribute((prev) =>
+  //     prev.filter((_, index) => index !== removedItemIndex)
+  //   );
+  // };
 
   const handleProductAttributeChange = (
     index: number,
@@ -41,8 +41,8 @@ const useProductAttributeForm = (productId = 0) => {
   };
 
   return {
-    handleAddProductAttribute,
-    handleRemoveProductAttribute,
+    // handleAddProductAttribute,
+    // handleRemoveProductAttribute,
     handleProductAttributeChange,
     productAttribute,
     setProductAttribute,

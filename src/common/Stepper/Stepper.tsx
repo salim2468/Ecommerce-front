@@ -3,7 +3,7 @@ import StepperProps from "../../interfaces/common/stepperProps";
 const Stepper: React.FC<StepperProps> = ({ items, currentStep }) => {
   const itemLength = items.length;
   return (
-    <div className="flex items-center justify-center">
+    <div className="flex items-center justify-center mb-9 mt-7 w-full">
       {items.map((item, index) => (
         <>
           <div className="relative">
@@ -12,7 +12,7 @@ const Stepper: React.FC<StepperProps> = ({ items, currentStep }) => {
                 index <= currentStep - 1 ? "bg-gray-900" : "bg-gray-300"
               }`}
             ></div>
-            <span className="absolute text-xs">{item}</span>
+            <span className="absolute text-xs w-max">{item}</span>
           </div>
           {index !== itemLength - 1 && (
             <div
