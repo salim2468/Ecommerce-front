@@ -238,7 +238,7 @@ const AdminProductDetailPage: React.FC = () => {
           )}
           {activeTab === 3 && (
             <>
-              <RatingSection rating={product?.rating} productId={product?.id} />
+              <RatingSection rating={data?.data.rating} />
               <CommentSection productId={Number(id)} />
             </>
           )}
