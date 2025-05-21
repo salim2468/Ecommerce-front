@@ -29,7 +29,7 @@ const DetailPage: React.FC = () => {
   return (
     <section className="grid sm:grid-cols md:grid-cols-2 bg-gray-300 text-black p-5">
       {/* image section */}
-      <ImageSection productImages={product.product_image} />
+      <ImageSection productImages={product.product_images} />
       {/* description section */}
       <div className="px-5">
         <div className="border-b border-black">

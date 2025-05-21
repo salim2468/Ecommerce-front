@@ -94,7 +94,6 @@ const AdminProductDetailPage: React.FC = () => {
                   handleChange,
                   handleBlur,
                   handleSubmit,
-                  setFieldValue,
                 }) => (
                   <form onSubmit={handleSubmit}>
                     <div className=" grid grid-cols-3 gap-4 mb-5">
@@ -189,25 +188,6 @@ const AdminProductDetailPage: React.FC = () => {
                           </select>
                         </div>
                       )}
-                      {/* <div className="mb-5">
-                        <LabelInput
-                          label="Image"
-                          type="file"
-                          name="img"
-                          handleOnChange={(e) => {
-                            if (e.currentTarget.files) {
-                              setFieldValue("img", e.currentTarget.files[0]);
-                            }
-                          }}
-                          handleBlur={handleBlur}
-                          error={
-                            touched.img && errors.img
-                              ? (errors.img as string)
-                              : null
-                          }
-                        />
-                        <img src={values.img_url} className="w-52 h-52" />
-                      </div> */}
                       <div className="flex items-center peer-checked:bg-green-400">
                         <CustomLabel label="Is New" htmlFor="is_new" />
                         <input
@@ -234,7 +214,7 @@ const AdminProductDetailPage: React.FC = () => {
             />
           )}
           {activeTab === 2 && (
-            <ProductImage productId={id as string} images={data?.data?.product_image} />
+            <ProductImage productId={id as string} images={data?.data?.product_images} />
           )}
           {activeTab === 3 && (
             <>
