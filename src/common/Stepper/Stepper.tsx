@@ -1,3 +1,4 @@
+import React from "react";
 import StepperProps from "../../interfaces/common/stepperProps";
 
 const Stepper: React.FC<StepperProps> = ({ items, currentStep }) => {
@@ -5,7 +6,7 @@ const Stepper: React.FC<StepperProps> = ({ items, currentStep }) => {
   return (
     <div className="flex items-center justify-center mb-9 mt-7 w-full">
       {items.map((item, index) => (
-        <>
+        <React.Fragment key={index}>
           <div className="relative">
             <div
               className={`rounded-full h-6 w-6 ${
@@ -21,7 +22,7 @@ const Stepper: React.FC<StepperProps> = ({ items, currentStep }) => {
               }`}
             ></div>
           )}
-        </>
+        </React.Fragment>
       ))}
     </div>
   );

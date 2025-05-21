@@ -9,6 +9,9 @@ import productValidationSchema from "../../../validation/admin/productValidation
 import { useAddProduct } from "../../../hooks/products";
 import { useState } from "react";
 import Stepper from "../../../common/Stepper/Stepper";
+import ProductImage from "../../../components/ProductImage/ProductImage";
+import { useAddProductImage } from "../../../hooks/productImage";
+import { useNavigate } from "react-router";
 
 const initialProductValues = {
   name: "",
@@ -18,22 +21,23 @@ const initialProductValues = {
   discount_percentage: 0,
   category: "men",
   product_category_id: 0,
-  img: "",
 };
 
 const AdminAddProductPage = () => {
   const { data, isLoading } = useProductCategories();
   const [step, setStep] = useState(1);
-  const items = ['Step 1', 'Step 2'];
-  const [ formData, setFormData ] = useState<FormData | null>(null);
-  const onSuccess = () => {
-    setStep(2);
-  }
-  const { mutate } = useAddProduct(onSuccess);
+  const items = ["Step 1", "Step 2", "Step 3"];
+  const [formData, setFormData] = useState<FormData | null>(null);
+  const [productId, setProductId] = useState(0);
+  const navigate = useNavigate();
+
+  const { mutate } = useAddProduct((response: any) => {
+    setProductId(response?.data.id);
+    setStep(3);
+  });
 
   const handleSubmit = (values: any) => {
     const formData = new FormData();
-
     formData.append("name", values.name);
     formData.append("description", values.description);
     formData.append("price", String(values.price));
@@ -41,20 +45,30 @@ const AdminAddProductPage = () => {
     formData.append("discount_percentage", String(values.discount_percentage));
     formData.append("category", values.category);
     formData.append("product_category_id", String(values.product_category_id));
-    if (values.img instanceof File) {
-      formData.append("img", values.img);
-    }
-    setFormData(formData)
+    setFormData(formData);
     setStep(2);
   };
   const handleAddProductAttribute = (value: any) => {
-    if(formData) {
+    if (formData) {
       const productFormData = formData;
-      productFormData.append('product_attributes', JSON.stringify(value.product_attributes));
+      productFormData.append(
+        "product_attributes",
+        JSON.stringify(value.product_attributes)
+      );
       mutate(productFormData);
+      setStep(3);
     }
+  };
 
-  }
+  const { mutate: addProductImageMutate } = useAddProductImage(() => {
+    navigate("/admin/product");
+  });
+  const onImageAdd = (selectedImage: string) => {
+    const formData = new FormData();
+    formData.append("img", selectedImage);
+    formData.append("product_id", String(productId));
+    addProductImageMutate(formData);
+  };
 
   if (isLoading) return <Loader />;
 
@@ -62,8 +76,8 @@ const AdminAddProductPage = () => {
     <section>
       <div className="text-black p-4">
         <h2 className="text-xl font-semibold mb-6">Add Product</h2>
-        <div className="flex w-full bg-blue-200">
-        <Stepper items={items} currentStep={step}/>
+        <div className="flex w-full bg-gray-200 mb-4">
+          <Stepper items={items} currentStep={step} />
         </div>
         {step === 1 ? (
           <Formik
@@ -78,10 +92,9 @@ const AdminAddProductPage = () => {
               handleChange,
               handleBlur,
               handleSubmit,
-              setFieldValue,
             }) => (
               <form onSubmit={handleSubmit}>
-                <div className=" grid grid-cols-3 gap-4">
+                <div className=" grid grid-cols-3 gap-4 mb-4">
                   <LabelInput
                     label="Product Name"
                     type="text"
@@ -168,19 +181,6 @@ const AdminAddProductPage = () => {
                         : null}
                     </span>
                   </div>
-
-                  <LabelInput
-                    label="Image URL"
-                    type="file"
-                    name="img"
-                    handleOnChange={(e) => {
-                      if (e.currentTarget.files) {
-                        setFieldValue("img", e.currentTarget.files[0]);
-                      }
-                    }}
-                    handleBlur={handleBlur}
-                    error={touched.img && errors.img ? errors.img : null}
-                  />
                   <div className="flex items-center peer-checked:bg-green-400">
                     <CustomLabel label="Is New" htmlFor="is_new" />
                     <input
@@ -189,7 +189,7 @@ const AdminAddProductPage = () => {
                       name="is_new"
                       checked={values.is_new}
                       onChange={handleChange}
-                      className="h-5 w-5 ms-3 peer focus:ring  focus:ring-gray-500  "
+                      className="h-5 w-5 ms-3 peer focus:ring focus:ring-gray-500"
                     />
                   </div>
                 </div>
@@ -201,13 +201,16 @@ const AdminAddProductPage = () => {
               </form>
             )}
           </Formik>
+        ) : step === 2 ? (
+          <ProductAttributeForm
+            handleAddProductAttribute={handleAddProductAttribute}
+          />
         ) : (
-          <ProductAttributeForm handleAddProductAttribute={handleAddProductAttribute} />
+          <ProductImage onImageAdd={onImageAdd} showImageTable={false} />
         )}
       </div>
     </section>
   );
 };
-
 
 export default AdminAddProductPage;

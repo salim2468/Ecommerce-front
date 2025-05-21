@@ -27,7 +27,7 @@ export const useProducts = (params: ProductQueryParams, enabled = true) => {
 };
 
 export const useAddProduct = (
-  onSuccess?: () => void,
+  onSuccess?: (response: unknown) => void,
   onError?: (error: unknown) => void
 ) => {
   const { fetchApi } = usefetchData();

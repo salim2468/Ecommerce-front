@@ -12,7 +12,6 @@ const productValidationSchema = Yup.object({
   product_category_id: Yup.number()
     .required("Product category is required")
     .moreThan(0, "Please select a valid category"),
-  img: Yup.mixed().required("A file is required"),
 });
 
 export default productValidationSchema;

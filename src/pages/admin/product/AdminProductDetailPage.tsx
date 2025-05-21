@@ -19,6 +19,7 @@ import { useUpdateProductAttribute } from "../../../hooks/productAttribute";
 import { Formik } from "formik";
 import productValidationSchema from "../../../validation/admin/productValidationSchema";
 import ProductImage from "../../../components/ProductImage/ProductImage";
+import { useAddProductImage } from "../../../hooks/productImage";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -47,6 +48,14 @@ const AdminProductDetailPage: React.FC = () => {
 
   const handleProductAttributeUpdate = (value: any) => {
     updateProductAttributeMutate(value.product_attributes);
+  };
+
+  const { mutate: addProductImageMutate } = useAddProductImage();
+  const onImageAdd = (selectedImage: string) => {
+    const formData = new FormData();
+    formData.append("img", selectedImage);
+    formData.append("product_id", String(id));
+    addProductImageMutate(formData);
   };
 
   useEffect(() => {
@@ -201,7 +210,7 @@ const AdminProductDetailPage: React.FC = () => {
             />
           )}
           {activeTab === 2 && (
-            <ProductImage productId={id as string} images={data?.data?.product_images} />
+            <ProductImage images={data?.data?.product_images} onImageAdd={onImageAdd}/>
           )}
           {activeTab === 3 && (
             <>
