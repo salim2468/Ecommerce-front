@@ -42,20 +42,7 @@ const AdminProductDetailPage: React.FC = () => {
   });
 
   const handleSubmit = (values: any) => {
-    const formData = new FormData();
-    formData.append("_method", "PUT");
-    formData.append("name", values.name);
-    formData.append("description", values.description);
-    formData.append("price", String(values.price));
-    formData.append("is_new", values.is_new ? "1" : "0");
-    formData.append("discount_percentage", String(values.discount_percentage));
-    formData.append("category", values.category);
-    formData.append("product_category_id", String(values.product_category_id));
-    if (values.img instanceof File) {
-      formData.append("img", values.img);
-    }
-
-    mutation.mutate({ productId: Number(id), payload: formData });
+    mutation.mutate({ productId: Number(id), payload: values });
   };
 
   const handleProductAttributeUpdate = (value: any) => {
