@@ -21,9 +21,10 @@ export const updateProduct = async ({
   payload,
 }: UpdateProductParamsInterface) => {
   const response = await fetchData(`product/${productId}`, {
-    method: "POST",
+    method: "PUT",
     headers: {
-      Accept: "application/json",
+      "Content-Type": "application/json",
+      'Accept': "application/json",
     },
     body: JSON.stringify(payload),
   });
