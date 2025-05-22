@@ -41,3 +41,18 @@ export const useAddProduct = (
     onError,
   });
 };
+
+export const useDeleteProduct = (
+  onSuccess?: (response: unknown) => void,
+  onError?: (error: unknown) => void
+) => {
+  const { fetchApi } = usefetchData();
+  return useMutation({
+    mutationFn: (payload: any) =>
+      fetchApi(`product/${payload}`, {
+        method: "DELETE",
+      }),
+    onSuccess,
+    onError,
+  });
+};

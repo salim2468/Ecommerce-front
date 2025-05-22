@@ -2,18 +2,21 @@ import { MdAdd } from "react-icons/md";
 import CustomButton from "../../../common/CustomButton/CustomButton";
 import CustomTable from "../../../common/CustomTable/CustomTable";
 import Loader from "../../../common/Loader/Loader";
-import { useProducts } from "../../../hooks/products";
+import { useDeleteProduct, useProducts } from "../../../hooks/products";
 import { useNavigate } from "react-router";
 import Pagination from "../../../common/Pagination/Pagination";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 const AdminProductPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const { isLoading, data } = useProducts({page: currentPage});
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
-
   const navigate = useNavigate();
-
+  const queryClient = useQueryClient();
+  const { mutate: deleteProductMutate } = useDeleteProduct(() => {
+    queryClient.invalidateQueries({  predicate: (query) => query.queryKey[0] === "products" });
+  });
   const headers = [
     { key: "name", title: "Product Name" },
     { key: "price", title: "Price" },
@@ -38,7 +41,11 @@ const AdminProductPage = () => {
     switch(key) {
       case "show":
         navigate(`/admin/product/${id}`);
-    }
+        break;
+      case "delete":
+        deleteProductMutate(id);
+        break;
+    } 
   };
 
   const handleAddProductClick = () => {
