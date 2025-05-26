@@ -23,6 +23,7 @@ import AddressPage from "./components/AddressSection/AddressSection";
 import RegisterPage from "./pages/RegisterPage";
 import AuthRoute from "./common/AuthRoute/AuthRoute";
 import BookmarkPage from "./pages/BookmarkPage";
+import AdminUserPage from "./pages/admin/user/AdminUserPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -63,6 +64,8 @@ function App() {
             <Route path="product" element={<AdminProductPage />} />
             <Route path="product/add" element={<AdminAddProductPage />} />
             <Route path="product/:id" element={<AdminProductDetailPage />} />
+
+            <Route path="users" element={<AdminUserPage/>}/>
           </Route>
         </Routes>
         <Footer />

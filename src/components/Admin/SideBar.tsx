@@ -20,7 +20,7 @@ const SideBar: React.FC = () => {
 
         <li className="flex items-center gap-2">
           <MdPerson size={20}/>
-          <Link to="/admin/product">User</Link>
+          <Link to="/admin/users">User</Link>
         </li>
 
 
