@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import ProductQueryParams from "../interfaces/productQueryParams";
 import { usefetchData } from "../api/fetchData";
 
@@ -9,7 +9,7 @@ export const useUsers = (params: ProductQueryParams, enabled = true) => {
   return useQuery({
     queryKey: [
       "users",
-      params.keyword = '',
+      params.keyword,
       params.page,
     ],
     queryFn: () =>

@@ -14,11 +14,12 @@ import IconButton from "../../../common/IconButton/IconButton";
 
 const AdminUserPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const { isLoading, data } = useUsers({ page: currentPage });
+  const [keyword, setKeyword] = useState("");
+  const [searhKeyword, setSearchKeyword] = useState("");
+  const { isLoading, data } = useUsers({ page: currentPage, keyword: searhKeyword });
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [keyword, setKeyword] = useState("");
   const { mutate: deleteProductMutate } = useDeleteProduct(() => {
     queryClient.invalidateQueries({
       predicate: (query) => query.queryKey[0] === "products",
@@ -108,7 +109,10 @@ const AdminUserPage = () => {
         <div className="m-1 mb-5">
           <IconButton
             icon={<MdSearch size={23} color="white" />}
-            handleClick={() => {}}
+            handleClick={() => {
+              setCurrentPage(1);
+              setSearchKeyword(keyword); 
+            }}
           />
         </div>
       </div>
