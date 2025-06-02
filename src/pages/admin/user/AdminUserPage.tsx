@@ -16,7 +16,10 @@ const AdminUserPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [keyword, setKeyword] = useState("");
   const [searhKeyword, setSearchKeyword] = useState("");
-  const { isLoading, data } = useUsers({ page: currentPage, keyword: searhKeyword });
+  const { isLoading, data } = useUsers({
+    page: currentPage,
+    keyword: searhKeyword,
+  });
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -76,27 +79,34 @@ const AdminUserPage = () => {
     setCurrentPage(page);
   };
 
+  const onSelectChange = (selectedValue: string) => {
+    switch (selectedValue) {
+      case "suspend":
+        break;
+      case "delete":
+        break;
+      default:
+        break;
+    }
+  };
+
   if (isLoading) <Loader />;
   return (
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Users</h2>
-      <div className="my-4 flex justify-between">
+      <div className="my-4 flex justify-between w-52">
         {checkedItems.length > 0 ? (
-          <CustomButton
-            title="Delete"
-            icon={<MdAdd />}
-            onClick={handleAddProductClick}
+          <CustomDropdown
+            items={dropdownItems}
+            handleOnChange={(e) => {
+              const selectedValue = e.target.value;
+              console.log("Selected value:", selectedValue);
+              onSelectChange(selectedValue);
+            }}
           />
         ) : (
           <span></span>
         )}
-        <CustomDropdown
-          items={dropdownItems}
-          handleOnChange={(e) => {
-            const selectedValue = e.target.value;
-            console.log("Selected value:", selectedValue);
-          }}
-        />
       </div>
       <div className="flex items-center justify-end">
         <div className="w-48">
@@ -111,7 +121,7 @@ const AdminUserPage = () => {
             icon={<MdSearch size={23} color="white" />}
             handleClick={() => {
               setCurrentPage(1);
-              setSearchKeyword(keyword); 
+              setSearchKeyword(keyword);
             }}
           />
         </div>
