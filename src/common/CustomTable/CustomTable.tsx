@@ -4,8 +4,10 @@ interface TableProps {
   showCheckbox?: boolean;
   showSn?: boolean;
   actions?: Record<string, string>[];
+  selectedCheckboxes? : number[];
   handleActionClick?: (type: string, id: number) => void;
-  handleCheckbox?: (index: number) =>void;
+  handleRowCheckbox?: (index: number) =>void;
+  handleAllCheckbox?: (checked: boolean) => void;
 }
 const CustomTable: React.FC<TableProps> = ({
   headers,
@@ -13,14 +15,25 @@ const CustomTable: React.FC<TableProps> = ({
   showCheckbox = false,
   showSn = false,
   actions,
+  selectedCheckboxes,
   handleActionClick,
-  handleCheckbox,
+  handleRowCheckbox,
+  handleAllCheckbox,
 }) => {
+  const allChecked = data?.length > 0 && selectedCheckboxes?.length === data?.length;
+
   return (
     <table className="shadow w-full table-auto">
       <thead className="border-b bg-tableColor-header">
         <tr>
-      {showCheckbox && <th></th>}
+      {showCheckbox && <th>
+          <input 
+            type="checkbox" 
+            checked={allChecked}
+            onChange={(e) => handleAllCheckbox && handleAllCheckbox(e.target.checked)}
+            />
+        </th>
+        }
       {showSn && <th>Sn</th>}
         {headers?.map((item) => (
             <th className="py-4" key={item.key}>{item.title}</th>
@@ -35,7 +48,10 @@ const CustomTable: React.FC<TableProps> = ({
           >
             {showCheckbox && (
               <td className="py-4 border text-center">
-                <input type="checkbox" onChange={() => handleCheckbox && handleCheckbox(index)}/>
+                <input 
+                  type="checkbox"
+                  checked={selectedCheckboxes && selectedCheckboxes.includes(item.id)}
+                  onChange={() => handleRowCheckbox && handleRowCheckbox(item.id)}/>
               </td>
             )}
             {showSn && <td className="py-4 border text-center">{index + 1}</td>}
