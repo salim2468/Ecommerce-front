@@ -11,7 +11,7 @@ import { useQueryClient } from "@tanstack/react-query";
 const AdminProductPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const { isLoading, data } = useProducts({page: currentPage});
-  const [checkedItems, setCheckedItems] = useState<number[]>([]);
+  const [selectedCheckboxes, setSelectedCheckboxes] = useState<number[]>([]);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { mutate: deleteProductMutate } = useDeleteProduct(() => {
@@ -52,10 +52,14 @@ const AdminProductPage = () => {
     navigate("/admin/product/add");
   };
 
-  const handleCheckbox = (index: number) => {
-    setCheckedItems((prev) =>
-      prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]
+  const handleRowCheckbox = (value: number) => {
+    setSelectedCheckboxes((prev) =>
+      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
     );
+  };
+
+  const handleAllCheckbox = (checked: boolean) => {
+    setSelectedCheckboxes(checked ? data?.data.map((item: any) => item.id) : []);
   };
 
   const onPageChange = (page: number) => {
@@ -67,7 +71,7 @@ const AdminProductPage = () => {
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Products</h2>
       <div className="my-4 flex justify-between">
-        {checkedItems.length > 0 ?
+        {selectedCheckboxes.length > 0 ?
           <CustomButton
           title="Delete"
           icon={<MdAdd />}
@@ -87,7 +91,9 @@ const AdminProductPage = () => {
         showSn={true}
         showCheckbox={true}
         handleActionClick={handleActionClick}
-        handleCheckbox={handleCheckbox}
+        handleRowCheckbox={handleRowCheckbox}
+        selectedCheckboxes={selectedCheckboxes}
+        handleAllCheckbox={handleAllCheckbox}
       />
       <Pagination totalPage={data?.last_page} onPageChange={onPageChange} />
     </div>
