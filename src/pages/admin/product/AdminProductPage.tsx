@@ -10,12 +10,14 @@ import { useQueryClient } from "@tanstack/react-query";
 
 const AdminProductPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const { isLoading, data } = useProducts({page: currentPage});
+  const { isLoading, data } = useProducts({ page: currentPage });
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<number[]>([]);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { mutate: deleteProductMutate } = useDeleteProduct(() => {
-    queryClient.invalidateQueries({  predicate: (query) => query.queryKey[0] === "products" });
+    queryClient.invalidateQueries({
+      predicate: (query) => query.queryKey[0] === "products",
+    });
   });
   const headers = [
     { key: "name", title: "Product Name" },
@@ -38,14 +40,14 @@ const AdminProductPage = () => {
   ];
 
   const handleActionClick = (key: string, id: number) => {
-    switch(key) {
+    switch (key) {
       case "show":
         navigate(`/admin/product/${id}`);
         break;
       case "delete":
         deleteProductMutate(id);
         break;
-    } 
+    }
   };
 
   const handleAddProductClick = () => {
@@ -54,30 +56,38 @@ const AdminProductPage = () => {
 
   const handleRowCheckbox = (value: number) => {
     setSelectedCheckboxes((prev) =>
-      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+      prev.includes(value)
+        ? prev.filter((item) => item !== value)
+        : [...prev, value]
     );
   };
 
   const handleAllCheckbox = (checked: boolean) => {
-    setSelectedCheckboxes(checked ? data?.data.map((item: any) => item.id) : []);
+    setSelectedCheckboxes(
+      checked ? data?.data.map((item: any) => item.id) : []
+    );
   };
 
   const onPageChange = (page: number) => {
     setCurrentPage(page);
-  }
+  };
 
   if (isLoading) <Loader />;
   return (
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Products</h2>
       <div className="my-4 flex justify-between">
-        {selectedCheckboxes.length > 0 ?
+        <div
+          className={`transition-all duration-300 ease-linear ${
+            selectedCheckboxes.length ? "opacity-100" : "opacity-0"
+          }`}
+        >
           <CustomButton
-          title="Delete"
-          icon={<MdAdd />}
-          onClick={handleAddProductClick}
-          />: <span></span>
-        }
+            title="Delete"
+            icon={<MdAdd />}
+            onClick={handleAddProductClick}
+          />
+        </div>
         <CustomButton
           title="Add"
           icon={<MdAdd />}
