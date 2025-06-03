@@ -4,6 +4,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   items,
   isDisabled = false,
   error,
+  defalutOption = 'Select Action',
   handleOnChange,
   handleBlur,
 }) => {
@@ -17,7 +18,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
         onChange={handleOnChange}
         onBlur={handleBlur}
       >
-        <option value="">Select Action</option>
+        <option value="">{defalutOption}</option>
         {items.map((item) => (
           <option value={item.value} key={item.title}>
             {item.title}
