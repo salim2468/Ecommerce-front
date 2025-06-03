@@ -8,6 +8,7 @@ const LabelDropdown: React.FC<LabelDropdownProps> = ({
   items,
   isDisabled = false,
   error,
+  defalutOption,
   handleOnChange,
   handleBlur,
 }) => {
@@ -20,6 +21,7 @@ const LabelDropdown: React.FC<LabelDropdownProps> = ({
         handleOnChange={handleOnChange}
         handleBlur={handleBlur}
         error={error}
+        defalutOption={defalutOption}
       />
     </div>
   );

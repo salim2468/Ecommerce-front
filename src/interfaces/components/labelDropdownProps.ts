@@ -7,6 +7,7 @@ export default interface LabelDropdownProps {
   }[];
   isDisabled?: boolean;
   error?: string | null;
+  defalutOption?: string;
   handleOnChange: React.ChangeEventHandler<HTMLSelectElement>;
   handleBlur?: React.FocusEventHandler<HTMLSelectElement>;
 }
