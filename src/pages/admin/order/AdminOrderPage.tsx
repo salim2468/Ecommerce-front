@@ -5,14 +5,12 @@ import Loader from "../../../common/Loader/Loader";
 import { useDeleteProduct } from "../../../hooks/products";
 import { useNavigate } from "react-router";
 import Pagination from "../../../common/Pagination/Pagination";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useOrder } from "../../../hooks/orders";
-import CustomDropdown from "../../../common/CustomDropdown/CustomDropdown";
 import { ORDER_STATUS } from "../../../constants/constants";
-import IconButton from "../../../common/IconButton/IconButton";
-import CustomInput from "../../../common/CustomInput/CustomInput";
 import LabelDropdown from "../../../components/LabelDropdown/LabelDropdown";
+import SearchComponent from "../../../components/SearchComponent/SearchComponent";
 
 interface OrderParamsInterface {
   status: string;
@@ -25,7 +23,6 @@ const AdminOrderPage = () => {
     keyword: "",
     page: 1,
   });
-  const [keyword, setKeyword] = useState<string>("");
   const { isLoading, data } = useOrder(params);
 
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<number[]>([]);
@@ -112,7 +109,7 @@ const AdminOrderPage = () => {
           onClick={handleAddProductClick}
         />
       </div>
-      <div className="flex justify-between center">
+      <div className="flex justify-between mb-2">
         <div className="w-48">
           <LabelDropdown
             label="Status"
@@ -121,23 +118,11 @@ const AdminOrderPage = () => {
             handleOnChange={onOrderStatusChange}
           />
         </div>
-        <div className="flex items-center justify-end">
-          <div className="w-48">
-            <CustomInput
-              placeholder="Enter to Search"
-              value={keyword}
-              handleOnChange={(e) => setKeyword(e.target.value)}
-            />
-          </div>
-          <div className="m-1 mb-5">
-            <IconButton
-              icon={<MdSearch size={23} color="white" />}
-              handleClick={() => {
-                setParams((prev) => ({ ...prev, keyword, page: 1 }));
-              }}
-            />
-          </div>
-        </div>
+        <SearchComponent
+          handleClick={(value) => {
+            setParams((prev) => ({ ...prev, keyword: value, page: 1 }));
+          }}
+        />
       </div>
       <CustomTable
         headers={headers}

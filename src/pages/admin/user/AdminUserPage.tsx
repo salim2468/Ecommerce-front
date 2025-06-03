@@ -1,4 +1,3 @@
-import { MdSearch } from "react-icons/md";
 import CustomTable from "../../../common/CustomTable/CustomTable";
 import Loader from "../../../common/Loader/Loader";
 import { useDeleteProduct } from "../../../hooks/products";
@@ -8,12 +7,10 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUsers } from "../../../hooks/users";
 import CustomDropdown from "../../../common/CustomDropdown/CustomDropdown";
-import CustomInput from "../../../common/CustomInput/CustomInput";
-import IconButton from "../../../common/IconButton/IconButton";
+import SearchComponent from "../../../components/SearchComponent/SearchComponent";
 
 const AdminUserPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [keyword, setKeyword] = useState("");
   const [searhKeyword, setSearchKeyword] = useState("");
   const { isLoading, data } = useUsers({
     page: currentPage,
@@ -104,23 +101,13 @@ const AdminUserPage = () => {
             }}
           />
         </div>
-        <div className="flex items-center justify-end">
-          <div className="w-48">
-            <CustomInput
-              placeholder="Enter to Search"
-              value={keyword}
-              handleOnChange={(e) => setKeyword(e.target.value)}
-            />
-          </div>
-          <div className="m-1 mb-5">
-            <IconButton
-              icon={<MdSearch size={23} color="white" />}
-              handleClick={() => {
-                setCurrentPage(1);
-                setSearchKeyword(keyword);
-              }}
-            />
-          </div>
+        <div className="flex items-center justify-end mb-1">
+          <SearchComponent
+            handleClick={(value) => {
+              setCurrentPage(1);
+              setSearchKeyword(value);
+            }}
+          />
         </div>
       </div>
 
