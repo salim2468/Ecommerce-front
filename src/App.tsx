@@ -11,7 +11,6 @@ import Header from "./common/Header/Header";
 import Footer from "./common/Footer/Footer";
 import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
-import AdminProductPage from "./pages/admin/product/AdminProductPage";
 import AdminAddProductPage from "./pages/admin/product/AdminAddProductPage";
 import AdminProductDetailPage from "./pages/admin/product/AdminProductDetailPage";
 import OrdersPage from "./pages/OrdersPage";
@@ -24,6 +23,8 @@ import RegisterPage from "./pages/RegisterPage";
 import AuthRoute from "./common/AuthRoute/AuthRoute";
 import BookmarkPage from "./pages/BookmarkPage";
 import AdminUserPage from "./pages/admin/user/AdminUserPage";
+import AdminProductPage from "./pages/admin/product/AdminProductPage";
+import AdminOrderPage from "./pages/admin/order/AdminOrderPage";
 
 function App() {
   const queryClient = new QueryClient();
@@ -64,8 +65,9 @@ function App() {
             <Route path="product" element={<AdminProductPage />} />
             <Route path="product/add" element={<AdminAddProductPage />} />
             <Route path="product/:id" element={<AdminProductDetailPage />} />
+            <Route path="orders" element={<AdminOrderPage />} />
 
-            <Route path="users" element={<AdminUserPage/>}/>
+            <Route path="users" element={<AdminUserPage />} />
           </Route>
         </Routes>
         <Footer />

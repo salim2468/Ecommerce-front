@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { usefetchData } from "../api/fetchData";
 import PlaceOrderPayload from "../interfaces/placeOrderPayloadInterface";
+import { usefetchAdminData } from "../api/fetchAdminData";
 
 export const usePlaceOrder = (
   onSuccess?: () => void,
@@ -26,5 +27,21 @@ export const useOrderedProduct = (id: number) => {
     queryKey: ["order"],
     queryFn: () => fetchApi(`order/${id}`),
     // retry: false,
+  });
+};
+
+export const useOrder = (params: any, enabled = true) => {
+  console.log(params);
+  
+  const { fetchAdminApi } = usefetchAdminData();
+  const pageParam = params["page"] ?? 1;
+
+  return useQuery({
+    queryKey: ["order", params.keyword,params.status, params.page],
+    queryFn: () =>
+      fetchAdminApi(
+        `orders?page=${pageParam}&keyword=${params.keyword}&status=${params.status}&count=${params.count}`
+      ),
+      enabled: enabled,
   });
 };
