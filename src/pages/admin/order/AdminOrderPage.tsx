@@ -1,4 +1,4 @@
-import { MdAdd, MdSearch } from "react-icons/md";
+import { MdAdd } from "react-icons/md";
 import CustomButton from "../../../common/CustomButton/CustomButton";
 import CustomTable from "../../../common/CustomTable/CustomTable";
 import Loader from "../../../common/Loader/Loader";
@@ -38,7 +38,16 @@ const AdminOrderPage = () => {
     { key: "created_at", title: "Date" },
     { key: "user_id", title: "User Id" },
     { key: "total_price", title: "Total Price" },
-    { key: "status", title: "Status" },
+    {
+      key: "status",
+      title: "Status",
+      style: {
+        pending: "bg-orange-200",
+        cancelled: "bg-red-200",
+        shipped: "bg-blue-200",
+        delivered: "bg-green-200",
+      },
+    },
     { key: "action", title: "Action" },
   ];
   const actions = [
