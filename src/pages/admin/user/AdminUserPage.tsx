@@ -1,5 +1,4 @@
-import { MdAdd, MdSearch } from "react-icons/md";
-import CustomButton from "../../../common/CustomButton/CustomButton";
+import { MdSearch } from "react-icons/md";
 import CustomTable from "../../../common/CustomTable/CustomTable";
 import Loader from "../../../common/Loader/Loader";
 import { useDeleteProduct } from "../../../hooks/products";
@@ -63,11 +62,7 @@ const AdminUserPage = () => {
     }
   };
 
-  const handleAddProductClick = () => {
-    navigate("/admin/product/add");
-  };
-
-  const handleCheckbox = (index: number) => {
+  const handleRowCheckbox = (index: number) => {
     setCheckedItems((prev) =>
       prev.includes(index)
         ? prev.filter((item) => item !== index)
@@ -94,8 +89,12 @@ const AdminUserPage = () => {
   return (
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Users</h2>
-      <div className="my-4 flex justify-between w-52">
-        {checkedItems.length > 0 ? (
+      <div className="my-4 flex justify-between">
+        <div
+          className={`"transition-all duration-300 ease-linear ${
+            checkedItems.length ? "opacity-100" : "opacity-0"
+          }`}
+        >
           <CustomDropdown
             items={dropdownItems}
             handleOnChange={(e) => {
@@ -104,26 +103,24 @@ const AdminUserPage = () => {
               onSelectChange(selectedValue);
             }}
           />
-        ) : (
-          <span></span>
-        )}
-      </div>
-      <div className="flex items-center justify-end">
-        <div className="w-48">
-          <CustomInput
-            placeholder="Enter to Search"
-            value={keyword}
-            handleOnChange={(e) => setKeyword(e.target.value)}
-          />
         </div>
-        <div className="m-1 mb-5">
-          <IconButton
-            icon={<MdSearch size={23} color="white" />}
-            handleClick={() => {
-              setCurrentPage(1);
-              setSearchKeyword(keyword);
-            }}
-          />
+        <div className="flex items-center justify-end">
+          <div className="w-48">
+            <CustomInput
+              placeholder="Enter to Search"
+              value={keyword}
+              handleOnChange={(e) => setKeyword(e.target.value)}
+            />
+          </div>
+          <div className="m-1 mb-5">
+            <IconButton
+              icon={<MdSearch size={23} color="white" />}
+              handleClick={() => {
+                setCurrentPage(1);
+                setSearchKeyword(keyword);
+              }}
+            />
+          </div>
         </div>
       </div>
 
@@ -134,7 +131,7 @@ const AdminUserPage = () => {
         showSn={true}
         showCheckbox={true}
         handleActionClick={handleActionClick}
-        handleCheckbox={handleCheckbox}
+        handleRowCheckbox={handleRowCheckbox}
       />
       <Pagination totalPage={data?.last_page} onPageChange={onPageChange} />
     </div>
