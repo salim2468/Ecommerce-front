@@ -35,12 +35,14 @@ const AdminUserPage = () => {
     {
       key: "show",
       title: "Show",
-      color: "bg-green-200",
+      style: "bg-green-200",
+      type: "button",
     },
     {
       key: "delete",
       title: "Suspend",
-      color: "bg-red-200",
+      style: "bg-red-200",
+      type: "button",
     },
   ];
   const dropdownItems = [

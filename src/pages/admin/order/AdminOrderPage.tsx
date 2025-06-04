@@ -54,8 +54,8 @@ const AdminOrderPage = () => {
     {
       key: "show",
       title: "Show",
-      color: "bg-gray-400",
       type: "button",
+      style: "border border-gray-800 bg-transparent hover:bg-gray-200"
     },
     {
       key: "show",

@@ -46,12 +46,14 @@ const AdminProductPage = () => {
     {
       key: "show",
       title: "Show",
-      color: "bg-green-200",
+      style: "bg-green-200",
+      type: "button",
     },
     {
       key: "delete",
       title: "Delete",
-      color: "bg-red-200",
+      style: "bg-red-200",
+      type: "button",
     },
   ];
 
