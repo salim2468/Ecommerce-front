@@ -1,8 +1,18 @@
+
+
 interface HeaderItemInterface {
   key: string;
   title: string;
   style?: Record<string, string>;
-  displayText?: Record<string,string>;
+  displayText?: Record<string, string>;
+}
+interface ActionItemInterface {
+  key: string;
+  title: string;
+  color: string;
+  type: string;
+  defalutOption?: string;
+  options?: { title: string; value: string }[];
 }
 
 interface TableProps {
@@ -10,7 +20,7 @@ interface TableProps {
   data: any[];
   showCheckbox?: boolean;
   showSn?: boolean;
-  actions?: Record<string, string>[];
+  actions?: ActionItemInterface[];
   selectedCheckboxes?: number[];
   handleActionClick?: (type: string, id: number) => void;
   handleRowCheckbox?: (index: number) => void;
@@ -74,18 +84,39 @@ const CustomTable: React.FC<TableProps> = ({
               if (header.key === "action") {
                 return (
                   <td className="py-4 border text-center" key={header.key}>
-                    {actions?.map((action) => (
-                      <button
-                        key={action.key}
-                        className={`m-2 bg-gray-400 p-2 px-4 ${action.color}`}
-                        onClick={() =>
-                          handleActionClick &&
-                          handleActionClick(action.key, item.id)
-                        }
-                      >
-                        {action.title}
-                      </button>
-                    ))}
+                    {actions?.map((action) => {
+                      if (action.type === "button") {
+                        return (
+                          <button
+                            key={action.key}
+                            className={`m-2 bg-gray-400 py-1 px-4 ${action.color}`}
+                            onClick={() =>
+                              handleActionClick &&
+                              handleActionClick(action.key, item.id)
+                            }
+                          >
+                            {action.title}
+                          </button>
+                        );
+                      } else if (action.type === "dropdown" && action.options) {
+                        return (
+                          <select
+                            name=""
+                            id=""
+                            onChange={(e) =>
+                              handleActionClick &&
+                              handleActionClick(e.target.value, item.id)
+                            }
+                            className="bg-white border border-gray-400 focus:outline focus:outline-0 focus:border-gray-900 py-1 px-2"
+                          >
+                            <option value="">{action.defalutOption}</option>
+                            {action.options.map((option) => (
+                              <option value={option.value}>{option.title}</option>
+                            ))}
+                          </select>
+                        );
+                      }
+                    })}
                   </td>
                 );
               }
@@ -97,7 +128,9 @@ const CustomTable: React.FC<TableProps> = ({
                         header.style[item[header.key]]
                       }`}
                     >
-                      {header.displayText ? header.displayText[item[header.key]] :item[header.key]}
+                      {header.displayText
+                        ? header.displayText[item[header.key]]
+                        : item[header.key]}
                     </span>
                   ) : (
                     <span>{item[header.key]}</span>
