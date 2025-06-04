@@ -55,6 +55,15 @@ const AdminOrderPage = () => {
       key: "show",
       title: "Show",
       color: "bg-gray-400",
+      type: "button",
+    },
+    {
+      key: "show",
+      title: "Show",
+      color: "bg-gray-400",
+      type: "dropdown",
+      defalutOption: "Change Status",
+      options: ORDER_STATUS
     },
   ];
 
