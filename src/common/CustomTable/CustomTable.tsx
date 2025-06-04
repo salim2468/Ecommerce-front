@@ -1,7 +1,8 @@
 interface HeaderItemInterface {
   key: string;
   title: string;
-  style?: Record<string,string>; 
+  style?: Record<string, string>;
+  displayText?: Record<string,string>;
 }
 
 interface TableProps {
@@ -91,8 +92,12 @@ const CustomTable: React.FC<TableProps> = ({
               return (
                 <td className="py-4 border text-center" key={header.key}>
                   {header.style ? (
-                    <span className={`px-2 py-1 rounded-full ${header.style[item[header.key]]}`}>
-                      {item[header.key]}
+                    <span
+                      className={`px-2 py-1 rounded-full ${
+                        header.style[item[header.key]]
+                      }`}
+                    >
+                      {header.displayText ? header.displayText[item[header.key]] :item[header.key]}
                     </span>
                   ) : (
                     <span>{item[header.key]}</span>
