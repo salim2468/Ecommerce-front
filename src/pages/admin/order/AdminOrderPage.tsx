@@ -42,10 +42,10 @@ const AdminOrderPage = () => {
       key: "status",
       title: "Status",
       style: {
-        pending: "bg-orange-200",
-        cancelled: "bg-red-200",
-        shipped: "bg-blue-200",
-        delivered: "bg-green-200",
+        pending: "bg-orange-200 text-xs",
+        cancelled: "bg-red-200 text-xs",
+        shipped: "bg-blue-200 text-xs",
+        delivered: "bg-green-200 text-xs",
       },
     },
     { key: "action", title: "Action" },
@@ -54,7 +54,7 @@ const AdminOrderPage = () => {
     {
       key: "show",
       title: "Show",
-      color: "bg-green-200",
+      color: "bg-gray-400",
     },
   ];
 
@@ -92,7 +92,6 @@ const AdminOrderPage = () => {
   };
 
   const onOrderStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    console.log(e.target.value);
     setParams((prev) => ({ ...prev, status: e.target.value, page: 1 }));
   };
 

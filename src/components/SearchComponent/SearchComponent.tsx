@@ -10,7 +10,7 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({
 }) => {
   const [keyword, setKeyword] = useState<string>("");
   return (
-    <div className="flex items-end justify-end gap-1">
+    <div className="flex items-end gap-1">
       <div className="w-48">
         <CustomInput
           placeholder="Enter to Search"
