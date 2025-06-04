@@ -31,17 +31,15 @@ export const useOrderedProduct = (id: number) => {
 };
 
 export const useOrder = (params: any, enabled = true) => {
-  console.log(params);
-  
   const { fetchAdminApi } = usefetchAdminData();
   const pageParam = params["page"] ?? 1;
 
   return useQuery({
-    queryKey: ["order", params.keyword,params.status, params.page],
+    queryKey: ["order", params.keyword, params.status, params.page],
     queryFn: () =>
       fetchAdminApi(
         `orders?page=${pageParam}&keyword=${params.keyword}&status=${params.status}&count=${params.count}`
       ),
-      enabled: enabled,
+    enabled: enabled,
   });
 };

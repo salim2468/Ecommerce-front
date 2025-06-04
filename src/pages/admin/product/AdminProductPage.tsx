@@ -7,10 +7,18 @@ import { useNavigate } from "react-router";
 import Pagination from "../../../common/Pagination/Pagination";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import SearchComponent from "../../../components/SearchComponent/SearchComponent";
 
+interface ProductParamsInterface {
+  page: number;
+  keyword: string;
+}
 const AdminProductPage = () => {
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const { isLoading, data } = useProducts({ page: currentPage });
+  const [productParams, setProductParams] = useState<ProductParamsInterface>({
+    page: 1,
+    keyword: "",
+  });
+  const { isLoading, data } = useProducts(productParams);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<number[]>([]);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -22,8 +30,16 @@ const AdminProductPage = () => {
   const headers = [
     { key: "name", title: "Product Name" },
     { key: "price", title: "Price" },
-    { key: "discount_percentage", title: "Discount %" },
-    { key: "is_new", title: "IsNew" },
+    { key: "discount_percentage", title: "Discount(%)" },
+    {
+      key: "is_new",
+      title: "Is New",
+      style: {
+        1: "bg-green-300 text-gray-900 border border-green-900 text-xs",
+        0: "border border-gray-400 text-xs text-gray-900",
+      },
+      displayText: { 1: "yes", 0: "no" },
+    },
     { key: "action", title: "Action" },
   ];
   const actions = [
@@ -69,7 +85,11 @@ const AdminProductPage = () => {
   };
 
   const onPageChange = (page: number) => {
-    setCurrentPage(page);
+    setProductParams((prev) => ({ ...prev, page }));
+  };
+
+  const onSearchClicked = (value: string) => {
+    setProductParams((prev) => ({ ...prev, page: 1, keyword: value }));
   };
 
   if (isLoading) <Loader />;
@@ -93,6 +113,9 @@ const AdminProductPage = () => {
           icon={<MdAdd />}
           onClick={handleAddProductClick}
         />
+      </div>
+      <div className="my-2 flex justify-end">
+        <SearchComponent handleClick={onSearchClicked} />
       </div>
       <CustomTable
         headers={headers}
