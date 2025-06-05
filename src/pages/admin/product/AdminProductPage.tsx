@@ -38,7 +38,7 @@ const AdminProductPage = () => {
         1: "bg-green-300 text-gray-900 border border-green-900 text-xs",
         0: "border border-gray-400 text-xs text-gray-900",
       },
-      displayText: { 1: "yes", 0: "no" },
+      displayText: { 1: "new", 0: "-" },
     },
     { key: "action", title: "Action" },
   ];

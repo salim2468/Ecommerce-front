@@ -5,17 +5,41 @@ import Loader from "../../../common/Loader/Loader";
 import { useDeleteProduct } from "../../../hooks/products";
 import { useNavigate } from "react-router";
 import Pagination from "../../../common/Pagination/Pagination";
-import { useState } from "react";
+import React, { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useOrder } from "../../../hooks/orders";
 import { ORDER_STATUS } from "../../../constants/constants";
 import LabelDropdown from "../../../components/LabelDropdown/LabelDropdown";
 import SearchComponent from "../../../components/SearchComponent/SearchComponent";
+import ConfirmDialog from "../../../common/ConfirmDialog/ConfirmDialog";
+import Product from "../../../interfaces/products";
+import User from "../../../interfaces/store/user/user";
 
 interface OrderParamsInterface {
   status: string;
   keyword: string;
   page: number;
+}
+interface OrderItemInterface {
+  id: number;
+  order_id: number;
+  product_id: number;
+  product_attribute_id: number;
+  quantity: number;
+  price: number;
+  created_at: string;
+  updated_at: string;
+  product: Product;
+}
+interface SelectedOrderInterface {
+  id: number;
+  user_id: number;
+  total_price: number;
+  status: string;
+  created_at: string;
+  updated_at: string;
+  items: OrderItemInterface[];
+  user: User;
 }
 const AdminOrderPage = () => {
   const [params, setParams] = useState<OrderParamsInterface>({
@@ -23,9 +47,11 @@ const AdminOrderPage = () => {
     keyword: "",
     page: 1,
   });
+  const [isShowDetailOrderDialog, setIsShowDetailOrderDialog] =
+    useState<boolean>(false);
   const { isLoading, data } = useOrder(params);
-
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<number[]>([]);
+  const [selectedOrder, setSelectedOrder] = useState<SelectedOrderInterface>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { mutate: deleteProductMutate } = useDeleteProduct(() => {
@@ -42,10 +68,10 @@ const AdminOrderPage = () => {
       key: "status",
       title: "Status",
       style: {
-        pending: "bg-orange-200 text-xs",
-        cancelled: "bg-red-200 text-xs",
-        shipped: "bg-blue-200 text-xs",
-        delivered: "bg-green-200 text-xs",
+        pending: "bg-orange-200 text-xs text-orange-700",
+        cancelled: "bg-red-200 text-xs text-red-900",
+        shipped: "bg-blue-300 text-xs text-blue-900",
+        delivered: "bg-teal-400 text-xs text-teal-900",
       },
     },
     { key: "action", title: "Action" },
@@ -55,7 +81,7 @@ const AdminOrderPage = () => {
       key: "show",
       title: "Show",
       type: "button",
-      style: "border border-gray-800 bg-transparent hover:bg-gray-200"
+      style: "border border-gray-800 bg-transparent hover:bg-gray-200",
     },
     {
       key: "show",
@@ -63,14 +89,16 @@ const AdminOrderPage = () => {
       color: "bg-gray-400",
       type: "dropdown",
       defalutOption: "Change Status",
-      options: ORDER_STATUS
+      options: ORDER_STATUS,
     },
   ];
 
   const handleActionClick = (key: string, id: number) => {
     switch (key) {
       case "show":
-        navigate(`/admin/product/${id}`);
+        setIsShowDetailOrderDialog(true);
+        const selectedOrder = data.data.find((item: any) => item.id === id);
+        setSelectedOrder(selectedOrder);
         break;
       case "delete":
         deleteProductMutate(id);
@@ -153,6 +181,95 @@ const AdminOrderPage = () => {
         handleAllCheckbox={handleAllCheckbox}
       />
       <Pagination totalPage={data?.last_page} onPageChange={onPageChange} />
+      <ConfirmDialog
+        isOpen={isShowDetailOrderDialog}
+        onClose={() => setIsShowDetailOrderDialog(false)}
+        headerTitle="Order Detail"
+        cancelBtnTitle="Done"
+      >
+        <>
+          <table className="text-xs w-full">
+            <tbody>
+              <tr>
+                <td className="border border-gray-500">Order id:</td>
+                <td className="border border-gray-500">{selectedOrder?.id}</td>
+              </tr>
+              <tr>
+                <td className="border border-gray-500">Status</td>
+                <td className="border border-gray-500">
+                  {selectedOrder?.status}
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-500">Customer Id</td>
+                <td className="border border-gray-500">
+                  {selectedOrder?.user.id}
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-500">Customer Name</td>
+                <td className="border border-gray-500">
+                  {selectedOrder?.user.name}
+                </td>
+              </tr>
+              <tr>
+                <td className="border border-gray-500">Order at:</td>
+                <td className="border border-gray-500">
+                  {selectedOrder?.created_at}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <table className="text-xs border border-gray-700 border-collapse w-full my-2">
+            <tbody>
+              {selectedOrder?.items.map((productItem) => (
+                <React.Fragment key={productItem?.id}>
+                  <tr>
+                    <td className="px-1">{productItem?.product?.name}</td>
+                  </tr>
+                  <tr>
+                    <td className="px-1">
+                      Product id: {productItem?.product.id}
+                    </td>
+                    <td>Order item id: {productItem?.id}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-gray-500 text-center">
+                      Quantity
+                    </td>
+                    <td className="border border-gray-500 text-center">
+                      Price
+                    </td>
+                    <td className="border border-gray-500 text-center">
+                      Discount(%)
+                    </td>
+                    <td className="border border-gray-500 text-center">
+                      Category
+                    </td>
+                  </tr>
+                  <tr className="border-b-2 border-gray-900">
+                    <td className="border border-gray-500 text-center">
+                      {productItem?.quantity}
+                    </td>
+                    <td className="border border-gray-500 text-center">
+                      {productItem?.price}
+                    </td>
+                    <td className="border border-gray-500 text-center">
+                      {productItem?.product.discount_percentage}
+                    </td>
+                    <td className="border border-gray-500 text-center">
+                      {productItem?.product?.category}
+                    </td>
+                  </tr>
+                </React.Fragment>
+              ))}
+            </tbody>
+          </table>
+          <span className="text-xs font-bold flex justify-end">
+            Total {selectedOrder?.total_price}
+          </span>
+        </>
+      </ConfirmDialog>
     </div>
   );
 };
