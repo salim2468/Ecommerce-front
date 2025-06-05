@@ -13,7 +13,7 @@ export const usePlaceOrder = (
     mutationFn: (payload: PlaceOrderPayload) =>
       fetchApi("checkout", {
         headers: {
-           "Content-Type": "application/json",
+          "Content-Type": "application/json",
         },
         method: "POST",
         body: JSON.stringify(payload),
@@ -38,11 +38,35 @@ export const useOrder = (params: any, enabled = true) => {
   const pageParam = params["page"] ?? 1;
 
   return useQuery({
-    queryKey: ["order", params.keyword, params.status, params.page],
+    queryKey: ["orders", params.keyword, params.status, params.page],
     queryFn: () =>
       fetchAdminApi(
         `orders?page=${pageParam}&keyword=${params.keyword}&status=${params.status}&count=${params.count}`
       ),
     enabled: enabled,
+  });
+};
+
+interface ChangeOrderStatusPayload {
+  id: number;
+  status: "pending" | "cancelled" | "delivered" | "shipped";
+}
+export const useChangeOrderStatus = (
+  onSuccess?: () => void,
+  onError?: (error: unknown) => void
+) => {
+  const { fetchAdminApi } = usefetchAdminData();
+
+  return useMutation({
+    mutationFn: ({id, status} :ChangeOrderStatusPayload ) =>
+      fetchAdminApi(`orders/${id}/change-status`, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        method: "PUT",
+        body: JSON.stringify({status}),
+      }),
+    onSuccess,
+    onError,
   });
 };
