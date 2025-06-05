@@ -47,8 +47,7 @@ const AdminOrderPage = () => {
     keyword: "",
     page: 1,
   });
-  const [isShowDetailOrderDialog, setIsShowDetailOrderDialog] =
-    useState<boolean>(false);
+  const [isShowDetailOrderDialog, setIsShowDetailOrderDialog] = useState<boolean>(false);
   const { isLoading, data } = useOrder(params);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<number[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<SelectedOrderInterface>();
@@ -260,45 +259,9 @@ const AdminOrderPage = () => {
           </table>
           <table id="orderItemTable" className="text-xs border border-gray-700 border-collapse w-full my-2">
             <tbody>
-              {selectedOrder?.items.map((productItem) => (
+              {selectedOrder?.items.map((productItem, index) => (
                 <React.Fragment key={productItem?.id}>
-                  <tr>
-                    <td className="px-1" colSpan={4}>{productItem?.product?.name}</td>
-                  </tr>
-                  <tr>
-                    <td className="px-1" colSpan={2}>
-                      Product id: {productItem?.product.id}
-                    </td>
-                    <td colSpan={2}>Order item id: {productItem?.id}</td>
-                  </tr>
-                  <tr>
-                    <td className="border border-gray-500 text-center">
-                      Quantity
-                    </td>
-                    <td className="border border-gray-500 text-center">
-                      Price
-                    </td>
-                    <td className="border border-gray-500 text-center">
-                      Discount(%)
-                    </td>
-                    <td className="border border-gray-500 text-center">
-                      Category
-                    </td>
-                  </tr>
-                  <tr className="border-b-2 border-gray-900">
-                    <td className="border border-gray-500 text-center">
-                      {productItem?.quantity}
-                    </td>
-                    <td className="border border-gray-500 text-center">
-                      {productItem?.price}
-                    </td>
-                    <td className="border border-gray-500 text-center">
-                      {productItem?.product.discount_percentage}
-                    </td>
-                    <td className="border border-gray-500 text-center">
-                      {productItem?.product?.category}
-                    </td>
-                  </tr>
+                  <OrderItemRow item={productItem} index={index}/>
                 </React.Fragment>
               ))}
             </tbody>
@@ -309,6 +272,41 @@ const AdminOrderPage = () => {
         </div>
       </ConfirmDialog>
     </div>
+  );
+};
+
+interface OrderItemRowProps {
+  item: OrderItemInterface;
+  index: number; 
+}
+const OrderItemRow:React.FC<OrderItemRowProps> = ({ item, index }) => {
+  const { id, quantity, price, product } = item || {};
+  const { name, id: productId, discount_percentage, category } = product || {};
+
+  const applyBorderBottom = (index + 1) % 4 === 0;
+
+  return (
+    <>
+      <tr>
+        <td className="px-1" colSpan={4}>{name}</td>
+      </tr>
+      <tr>
+        <td className="px-1" colSpan={2}>Product id: {productId}</td>
+        <td colSpan={2}>Order item id: {id}</td>
+      </tr>
+      <tr>
+        <td className="border border-gray-500 text-center">Quantity</td>
+        <td className="border border-gray-500 text-center">Price</td>
+        <td className="border border-gray-500 text-center">Discount(%)</td>
+        <td className="border border-gray-500 text-center">Category</td>
+      </tr>
+      <tr className={applyBorderBottom ? 'border-b-2 border-gray-900' : ''}>
+        <td className="border border-gray-500 text-center">{quantity}</td>
+        <td className="border border-gray-500 text-center">{price}</td>
+        <td className="border border-gray-500 text-center">{discount_percentage}</td>
+        <td className="border border-gray-500 text-center">{category}</td>
+      </tr>
+    </>
   );
 };
 
