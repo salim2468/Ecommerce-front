@@ -1,25 +1,26 @@
-import React, { useState } from "react";
+import React from "react";
 import Modal from "../Modal/Modal";
 import { MdClose } from "react-icons/md";
 import CustomButton from "../CustomButton/CustomButton";
 import ConfirmDialogProps from "../../interfaces/common/confirmDialogProps";
 
 const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
+  isOpen = false,
   headerTitle = "",
   children,
+  onClose,
   actionBtnTitle,
   cancelBtnTitle,
   onActionClicked,
 }) => {
-  const [show, setShow] = useState<boolean>(true);
-  if (!show) return null;
+  if (!isOpen) return null;
   return (
     <Modal>
       <div>
         {/* header section */}
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-bold">{headerTitle}</h3>
-          <MdClose onClick={() => setShow(!show)} />
+          <MdClose onClick={onClose} className="hover:cursor-pointer" />
         </div>
         {/* body section */}
         <div className="my-8">{children}</div>
@@ -32,10 +33,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             />
           )}
           {cancelBtnTitle && (
-            <CustomButton
-              title={cancelBtnTitle}
-              onClick={() => setShow(!show)}
-            />
+            <CustomButton title={cancelBtnTitle} onClick={onClose} />
           )}
         </div>
       </div>
