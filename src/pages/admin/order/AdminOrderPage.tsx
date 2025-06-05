@@ -2,12 +2,11 @@ import { MdAdd } from "react-icons/md";
 import CustomButton from "../../../common/CustomButton/CustomButton";
 import CustomTable from "../../../common/CustomTable/CustomTable";
 import Loader from "../../../common/Loader/Loader";
-import { useDeleteProduct } from "../../../hooks/products";
 import { useNavigate } from "react-router";
 import Pagination from "../../../common/Pagination/Pagination";
 import React, { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useOrder } from "../../../hooks/orders";
+import { useChangeOrderStatus, useOrder } from "../../../hooks/orders";
 import { ORDER_STATUS } from "../../../constants/constants";
 import LabelDropdown from "../../../components/LabelDropdown/LabelDropdown";
 import SearchComponent from "../../../components/SearchComponent/SearchComponent";
@@ -47,16 +46,15 @@ const AdminOrderPage = () => {
     keyword: "",
     page: 1,
   });
-  const [isShowDetailOrderDialog, setIsShowDetailOrderDialog] = useState<boolean>(false);
+  const [isShowDetailOrderDialog, setIsShowDetailOrderDialog] =
+    useState<boolean>(false);
   const { isLoading, data } = useOrder(params);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<number[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<SelectedOrderInterface>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { mutate: deleteProductMutate } = useDeleteProduct(() => {
-    queryClient.invalidateQueries({
-      predicate: (query) => query.queryKey[0] === "products",
-    });
+  const { mutate: changeOrderStatusMutate } = useChangeOrderStatus(() => {
+    queryClient.invalidateQueries({ queryKey: ["orders"] });
   });
   const headers = [
     { key: "id", title: "Order Id" },
@@ -93,14 +91,20 @@ const AdminOrderPage = () => {
   ];
 
   const handleActionClick = (key: string, id: number) => {
+    console.log(key);
+    console.log(id);
+
     switch (key) {
       case "show":
         setIsShowDetailOrderDialog(true);
         const selectedOrder = data.data.find((item: any) => item.id === id);
         setSelectedOrder(selectedOrder);
         break;
-      case "delete":
-        deleteProductMutate(id);
+      case "pending":
+      case "shipped":
+      case "delivered":
+      case "cancelled":
+        changeOrderStatusMutate({ id, status: key });
         break;
     }
   };
@@ -257,11 +261,14 @@ const AdminOrderPage = () => {
               </tr>
             </tbody>
           </table>
-          <table id="orderItemTable" className="text-xs border border-gray-700 border-collapse w-full my-2">
+          <table
+            id="orderItemTable"
+            className="text-xs border border-gray-700 border-collapse w-full my-2"
+          >
             <tbody>
               {selectedOrder?.items.map((productItem, index) => (
                 <React.Fragment key={productItem?.id}>
-                  <OrderItemRow item={productItem} index={index}/>
+                  <OrderItemRow item={productItem} index={index} />
                 </React.Fragment>
               ))}
             </tbody>
@@ -277,9 +284,9 @@ const AdminOrderPage = () => {
 
 interface OrderItemRowProps {
   item: OrderItemInterface;
-  index: number; 
+  index: number;
 }
-const OrderItemRow:React.FC<OrderItemRowProps> = ({ item, index }) => {
+const OrderItemRow: React.FC<OrderItemRowProps> = ({ item, index }) => {
   const { id, quantity, price, product } = item || {};
   const { name, id: productId, discount_percentage, category } = product || {};
 
@@ -288,10 +295,14 @@ const OrderItemRow:React.FC<OrderItemRowProps> = ({ item, index }) => {
   return (
     <>
       <tr>
-        <td className="px-1" colSpan={4}>{name}</td>
+        <td className="px-1" colSpan={4}>
+          {name}
+        </td>
       </tr>
       <tr>
-        <td className="px-1" colSpan={2}>Product id: {productId}</td>
+        <td className="px-1" colSpan={2}>
+          Product id: {productId}
+        </td>
         <td colSpan={2}>Order item id: {id}</td>
       </tr>
       <tr>
@@ -300,10 +311,12 @@ const OrderItemRow:React.FC<OrderItemRowProps> = ({ item, index }) => {
         <td className="border border-gray-500 text-center">Discount(%)</td>
         <td className="border border-gray-500 text-center">Category</td>
       </tr>
-      <tr className={applyBorderBottom ? 'border-b-2 border-gray-900' : ''}>
+      <tr className={applyBorderBottom ? "border-b-2 border-gray-900" : ""}>
         <td className="border border-gray-500 text-center">{quantity}</td>
         <td className="border border-gray-500 text-center">{price}</td>
-        <td className="border border-gray-500 text-center">{discount_percentage}</td>
+        <td className="border border-gray-500 text-center">
+          {discount_percentage}
+        </td>
         <td className="border border-gray-500 text-center">{category}</td>
       </tr>
     </>
