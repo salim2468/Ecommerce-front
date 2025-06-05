@@ -5,7 +5,7 @@ import Loader from "../../../common/Loader/Loader";
 import { useDeleteProduct } from "../../../hooks/products";
 import { useNavigate } from "react-router";
 import Pagination from "../../../common/Pagination/Pagination";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useOrder } from "../../../hooks/orders";
 import { ORDER_STATUS } from "../../../constants/constants";
@@ -132,6 +132,50 @@ const AdminOrderPage = () => {
     setParams((prev) => ({ ...prev, status: e.target.value, page: 1 }));
   };
 
+  const printRef = useRef<HTMLDivElement>(null);
+
+  const handlePrint = () => {
+    if (printRef.current) {
+      const printContents = printRef.current.innerHTML;
+      const win = window.open("", "", "height=700,width=900");
+      if (win) {
+        win.document.write(`
+        <html>
+          <head>
+            <title>Order Detail Bill</title>
+            <style>
+              body { font-size: 12px; font-family: sans-serif; padding: 20px; }
+              table { width: 100%; border-collapse: collapse; }
+             #orderItemTable td {
+                border: 1px solid #333;
+                padding: 4px;
+              }
+              h2 { text-align: center; }
+              #totalText {
+              display: flex;
+              justify-content: end;
+              font-size: 16px;
+              font-weight: bold;
+              margin-top: 4px;
+              }
+              #orderItemTable tr:nth-child(4n) {
+                border-bottom: 2px solid black;
+              }
+            </style>
+          </head>
+          <body>
+            ${printContents}
+          </body>
+        </html>
+      `);
+        win.document.close();
+        win.focus();
+        win.print();
+        win.close();
+      }
+    }
+  };
+
   if (isLoading) <Loader />;
   return (
     <div className="text-black p-4">
@@ -186,52 +230,46 @@ const AdminOrderPage = () => {
         onClose={() => setIsShowDetailOrderDialog(false)}
         headerTitle="Order Detail"
         cancelBtnTitle="Done"
+        actionBtnTitle="Print"
+        onActionClicked={handlePrint}
       >
-        <>
+        <div ref={printRef}>
           <table className="text-xs w-full">
             <tbody>
               <tr>
-                <td className="border border-gray-500">Order id:</td>
-                <td className="border border-gray-500">{selectedOrder?.id}</td>
+                <td>Order id:</td>
+                <td>{selectedOrder?.id}</td>
               </tr>
               <tr>
-                <td className="border border-gray-500">Status</td>
-                <td className="border border-gray-500">
-                  {selectedOrder?.status}
-                </td>
+                <td>Status</td>
+                <td>{selectedOrder?.status}</td>
               </tr>
               <tr>
-                <td className="border border-gray-500">Customer Id</td>
-                <td className="border border-gray-500">
-                  {selectedOrder?.user.id}
-                </td>
+                <td>Customer Id</td>
+                <td>{selectedOrder?.user.id}</td>
               </tr>
               <tr>
-                <td className="border border-gray-500">Customer Name</td>
-                <td className="border border-gray-500">
-                  {selectedOrder?.user.name}
-                </td>
+                <td>Customer Name</td>
+                <td>{selectedOrder?.user.name}</td>
               </tr>
               <tr>
-                <td className="border border-gray-500">Order at:</td>
-                <td className="border border-gray-500">
-                  {selectedOrder?.created_at}
-                </td>
+                <td>Order at:</td>
+                <td>{selectedOrder?.created_at}</td>
               </tr>
             </tbody>
           </table>
-          <table className="text-xs border border-gray-700 border-collapse w-full my-2">
+          <table id="orderItemTable" className="text-xs border border-gray-700 border-collapse w-full my-2">
             <tbody>
               {selectedOrder?.items.map((productItem) => (
                 <React.Fragment key={productItem?.id}>
                   <tr>
-                    <td className="px-1">{productItem?.product?.name}</td>
+                    <td className="px-1" colSpan={4}>{productItem?.product?.name}</td>
                   </tr>
                   <tr>
-                    <td className="px-1">
+                    <td className="px-1" colSpan={2}>
                       Product id: {productItem?.product.id}
                     </td>
-                    <td>Order item id: {productItem?.id}</td>
+                    <td colSpan={2}>Order item id: {productItem?.id}</td>
                   </tr>
                   <tr>
                     <td className="border border-gray-500 text-center">
@@ -265,10 +303,10 @@ const AdminOrderPage = () => {
               ))}
             </tbody>
           </table>
-          <span className="text-xs font-bold flex justify-end">
+          <span className="text-xs font-bold flex justify-end" id="totalText">
             Total {selectedOrder?.total_price}
           </span>
-        </>
+        </div>
       </ConfirmDialog>
     </div>
   );
