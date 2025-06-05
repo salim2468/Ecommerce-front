@@ -78,10 +78,13 @@ const CustomTable: React.FC<TableProps> = ({
               </td>
             )}
             {showSn && <td className="py-4 border text-center">{index + 1}</td>}
-            {headers.map((header) => {
+            {headers.map((header, index) => {
               if (header.key === "action") {
                 return (
-                  <td className="py-4 border text-center" key={header.key}>
+                  <td
+                    className="py-4 border text-center"
+                    key={`${header.title}-${index}`}
+                  >
                     {actions?.map((action) => {
                       if (action.type === "button") {
                         return (
@@ -99,6 +102,7 @@ const CustomTable: React.FC<TableProps> = ({
                       } else if (action.type === "dropdown" && action.options) {
                         return (
                           <select
+                            key={`${action.key}-${index}`}
                             onChange={(e) =>
                               handleActionClick &&
                               handleActionClick(e.target.value, item.id)
