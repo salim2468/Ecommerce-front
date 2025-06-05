@@ -12,6 +12,9 @@ export const usePlaceOrder = (
   return useMutation({
     mutationFn: (payload: PlaceOrderPayload) =>
       fetchApi("checkout", {
+        headers: {
+           "Content-Type": "application/json",
+        },
         method: "POST",
         body: JSON.stringify(payload),
       }),
