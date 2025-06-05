@@ -48,8 +48,8 @@ export const useOrder = (params: any, enabled = true) => {
 };
 
 interface ChangeOrderStatusPayload {
-  id: number;
-  status: "pending" | "cancelled" | "delivered" | "shipped";
+  id: number[];
+  status: string;
 }
 export const useChangeOrderStatus = (
   onSuccess?: () => void,
@@ -58,13 +58,13 @@ export const useChangeOrderStatus = (
   const { fetchAdminApi } = usefetchAdminData();
 
   return useMutation({
-    mutationFn: ({id, status} :ChangeOrderStatusPayload ) =>
-      fetchAdminApi(`orders/${id}/change-status`, {
+    mutationFn: (payload :ChangeOrderStatusPayload ) =>
+      fetchAdminApi(`orders/change-status`, {
         headers: {
           "Content-Type": "application/json",
         },
         method: "PUT",
-        body: JSON.stringify({status}),
+        body: JSON.stringify(payload),
       }),
     onSuccess,
     onError,

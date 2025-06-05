@@ -13,6 +13,7 @@ import SearchComponent from "../../../components/SearchComponent/SearchComponent
 import ConfirmDialog from "../../../common/ConfirmDialog/ConfirmDialog";
 import Product from "../../../interfaces/products";
 import User from "../../../interfaces/store/user/user";
+import CustomDropdown from "../../../common/CustomDropdown/CustomDropdown";
 
 interface OrderParamsInterface {
   status: string;
@@ -104,9 +105,13 @@ const AdminOrderPage = () => {
       case "shipped":
       case "delivered":
       case "cancelled":
-        changeOrderStatusMutate({ id, status: key });
+        changeOrderStatusMutate({ id: [id], status: key });
         break;
     }
+  };
+  const handleGroupActionClick = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selectedStatus = e.target.value;
+    changeOrderStatusMutate({ id: selectedCheckboxes, status: selectedStatus });
   };
 
   const handleAddProductClick = () => {
@@ -189,10 +194,9 @@ const AdminOrderPage = () => {
             selectedCheckboxes.length ? "opacity-100" : "opacity-0"
           }`}
         >
-          <CustomButton
-            title="Delete"
-            icon={<MdAdd />}
-            onClick={handleAddProductClick}
+          <CustomDropdown
+            items={ORDER_STATUS}
+            handleOnChange={handleGroupActionClick}
           />
         </div>
         <CustomButton
