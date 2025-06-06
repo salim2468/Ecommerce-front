@@ -60,7 +60,7 @@ const AdminOrderPage = () => {
   const headers = [
     { key: "id", title: "Order Id" },
     { key: "created_at", title: "Date" },
-    { key: "user_id", title: "User Id" },
+    { key: "user.name", title: "Customer" },
     { key: "total_price", title: "Total Price" },
     {
       key: "status",
@@ -200,7 +200,7 @@ const AdminOrderPage = () => {
           />
         </div>
         <CustomButton
-          title="Add"
+          title="Add Product"
           icon={<MdAdd />}
           onClick={handleAddProductClick}
         />
