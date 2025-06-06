@@ -38,6 +38,9 @@ const CustomTable: React.FC<TableProps> = ({
   const allChecked =
     data?.length > 0 && selectedCheckboxes?.length === data?.length;
 
+    const getNestedValue = (obj: any, path: string): any => {
+      return path.split('.').reduce((acc, part) => acc?.[part], obj);
+    };
   return (
     <table className="shadow w-full table-auto">
       <thead className="border-b bg-tableColor-header">
@@ -135,7 +138,7 @@ const CustomTable: React.FC<TableProps> = ({
                         : item[header.key]}
                     </span>
                   ) : (
-                    <span>{item[header.key]}</span>
+                    <span>{getNestedValue(item, header.key)}</span>
                   )}
                 </td>
               );
