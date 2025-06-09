@@ -1,8 +1,12 @@
+import { formatDate } from "../../utils/helper";
+
 interface HeaderItemInterface {
   key: string;
   title: string;
   style?: Record<string, string>;
   displayText?: Record<string, string>;
+  type?: string;
+  format? : string;
 }
 interface ActionItemInterface {
   key: string;
@@ -38,9 +42,9 @@ const CustomTable: React.FC<TableProps> = ({
   const allChecked =
     data?.length > 0 && selectedCheckboxes?.length === data?.length;
 
-    const getNestedValue = (obj: any, path: string): any => {
-      return path.split('.').reduce((acc, part) => acc?.[part], obj);
-    };
+  const getNestedValue = (obj: any, path: string): any => {
+    return path.split(".").reduce((acc, part) => acc?.[part], obj);
+  };
   return (
     <table className="shadow w-full table-auto">
       <thead className="border-b bg-tableColor-header">
@@ -125,20 +129,20 @@ const CustomTable: React.FC<TableProps> = ({
                   </td>
                 );
               }
+              let value = getNestedValue(item, header.key);
+              if (header?.type === "datetime") {
+                value = formatDate(value, header.format);
+              }
               return (
                 <td className="py-4 border text-center" key={header.key}>
                   {header.style ? (
                     <span
-                      className={`px-2 py-1 rounded-full ${
-                        header.style[item[header.key]]
-                      }`}
+                      className={`px-2 py-1 rounded-full ${header.style[value]}`}
                     >
-                      {header.displayText
-                        ? header.displayText[item[header.key]]
-                        : item[header.key]}
+                      {header.displayText ? header.displayText[value] : value}
                     </span>
                   ) : (
-                    <span>{getNestedValue(item, header.key)}</span>
+                    <span>{value}</span>
                   )}
                 </td>
               );
@@ -149,5 +153,6 @@ const CustomTable: React.FC<TableProps> = ({
     </table>
   );
 };
+
 
 export default CustomTable;
