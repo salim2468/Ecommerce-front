@@ -11,7 +11,7 @@ const CircularLoaderComponent: React.FC<CircularLoaderComponentProps> = ({
   containerStyle = "",
 }) => {
   return (
-    <div className={`flex justify-center ${containerStyle}`}>
+    <div className={`flex justify-center items-center ${containerStyle}`}>
       <Spinner height={height} width={width} />
     </div>
   );

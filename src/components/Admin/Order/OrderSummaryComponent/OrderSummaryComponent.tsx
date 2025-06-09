@@ -52,10 +52,10 @@ const OrderSummaryComponent: React.FC = () => {
     },
   ];
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col h-40">
       <span className="my-2">Today, {moment().format("MMM Do YY")}</span>
       {isLoading ? (
-        <CircularLoaderComponent height="h-8" width="h-8" />
+        <CircularLoaderComponent height="h-8" width="h-8" containerStyle="h-full"/>
       ) : (
         <div className="flex gap-x-4 overflow-x-scroll pb-2">
           {colorStyles.map((colorStyle) => (
