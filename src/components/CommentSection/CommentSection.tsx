@@ -1,6 +1,8 @@
 import { useComments } from "../../hooks/comments";
 import Comment from "../../interfaces/comment";
 import CommentSectionProps from "../../interfaces/components/commentSectionProps";
+import moment from "moment";
+
 
 const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
   const { data } = useComments(productId);
@@ -13,7 +15,7 @@ const CommentSection: React.FC<CommentSectionProps> = ({ productId }) => {
           <div className="w-full">
             <div className="flex justify-between">
               <p className="text-xs font-semibold">{item?.user?.name}</p>
-              <p className="text-xs font-medium">({item.created_at})</p>
+              <p className="text-xs font-medium">{moment(item.created_at).format('MMMM Do YYYY, H:mm')}</p>
             </div>
             <p className="text-xs">{item.comment}</p>
           </div>

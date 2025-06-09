@@ -28,7 +28,7 @@ const AdminUserPage = () => {
     { key: "name", title: "Full Name" },
     { key: "email", title: "Email" },
     { key: "mobile", title: "Mobile" },
-    { key: "created_at", title: "Created At" },
+    { key: "created_at", title: "Created At", type: 'datetime' },
     { key: "action", title: "Action" },
   ];
   const actions = [
