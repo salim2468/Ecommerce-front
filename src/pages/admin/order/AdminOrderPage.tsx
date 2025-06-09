@@ -14,6 +14,8 @@ import ConfirmDialog from "../../../common/ConfirmDialog/ConfirmDialog";
 import Product from "../../../interfaces/products";
 import User from "../../../interfaces/store/user/user";
 import CustomDropdown from "../../../common/CustomDropdown/CustomDropdown";
+import moment from "moment";
+import OrderSummaryComponent from "../../../components/Admin/Order/OrderSummaryComponent/OrderSummaryComponent";
 
 interface OrderParamsInterface {
   status: string;
@@ -59,7 +61,7 @@ const AdminOrderPage = () => {
   });
   const headers = [
     { key: "id", title: "Order Id" },
-    { key: "created_at", title: "Date" },
+    { key: "created_at", title: "Date", type: "datetime", format: "datetime" },
     { key: "user.name", title: "Customer" },
     { key: "total_price", title: "Total Price" },
     {
@@ -184,10 +186,10 @@ const AdminOrderPage = () => {
     }
   };
 
-  if (isLoading) <Loader />;
   return (
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Orders</h2>
+      <OrderSummaryComponent />
       <div className="my-4 flex justify-between">
         <div
           className={`transition-all duration-300 ease-linear ${
@@ -261,7 +263,11 @@ const AdminOrderPage = () => {
               </tr>
               <tr>
                 <td>Order at:</td>
-                <td>{selectedOrder?.created_at}</td>
+                <td>
+                  {moment(selectedOrder?.created_at).format(
+                    "MMMM Do YYYY, H:mm:ss"
+                  )}
+                </td>
               </tr>
             </tbody>
           </table>

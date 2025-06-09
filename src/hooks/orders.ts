@@ -58,7 +58,7 @@ export const useChangeOrderStatus = (
   const { fetchAdminApi } = usefetchAdminData();
 
   return useMutation({
-    mutationFn: (payload :ChangeOrderStatusPayload ) =>
+    mutationFn: (payload: ChangeOrderStatusPayload) =>
       fetchAdminApi(`orders/change-status`, {
         headers: {
           "Content-Type": "application/json",
@@ -68,5 +68,14 @@ export const useChangeOrderStatus = (
       }),
     onSuccess,
     onError,
+  });
+};
+
+export const useGetOrderSummary = (enabled = true) => {
+  const { fetchAdminApi } = usefetchAdminData();
+  return useQuery({
+    queryKey: ["orders-summary"],
+    queryFn: () => fetchAdminApi(`orders/summary`),
+    enabled: enabled,
   });
 };
