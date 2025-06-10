@@ -190,7 +190,7 @@ const AdminOrderPage = () => {
     <div className="text-black p-4">
       <h2 className="text-xl font-semibold mb-6">Orders</h2>
       <OrderSummaryComponent />
-      <div className="my-4 flex justify-between">
+      <div className="my-4 flex flex-col gap-y-1 justify-between sm:flex-row">
         <div
           className={`transition-all duration-300 ease-linear ${
             selectedCheckboxes.length ? "opacity-100" : "opacity-0"
@@ -207,8 +207,8 @@ const AdminOrderPage = () => {
           onClick={handleAddProductClick}
         />
       </div>
-      <div className="flex justify-between mb-2">
-        <div className="w-48">
+      <div className="flex flex-col sm:gap-x-2 sm:flex-row gap-y-2 justify-between mb-2 ">
+        <div className="w-full md:w-48">
           <LabelDropdown
             label="Status"
             defalutOption="All"

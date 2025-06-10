@@ -57,7 +57,7 @@ const OrderSummaryComponent: React.FC = () => {
       {isLoading ? (
         <CircularLoaderComponent height="h-8" width="h-8" containerStyle="h-full"/>
       ) : (
-        <div className="flex gap-x-4 overflow-x-scroll pb-2">
+        <div className="flex gap-x-4 overflow-x-auto pb-2">
           {colorStyles.map((colorStyle) => (
             <IconCountCard
               key={colorStyle.label}
