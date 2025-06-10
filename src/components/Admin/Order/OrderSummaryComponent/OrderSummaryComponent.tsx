@@ -1,5 +1,5 @@
 import React from "react";
-import { MdShoppingBag } from "react-icons/md";
+import { MdCancel, MdCheckCircle, MdLocalShipping, MdSchedule, MdShoppingBag } from "react-icons/md";
 import IconCountCard from "../../../IconCountCard/IconCountCard";
 import moment from "moment";
 import { useGetOrderSummary } from "../../../../hooks/orders";
@@ -17,7 +17,7 @@ const OrderSummaryComponent: React.FC = () => {
     {
       label: "PENDING",
       value: data?.pending ?? 0,
-      icon: <MdShoppingBag />,
+      icon: <MdSchedule />,
       style: {
         primary: "border-orange-700",
         secondary: "bg-orange-200",
@@ -26,7 +26,7 @@ const OrderSummaryComponent: React.FC = () => {
     {
       label: "SHIPPED",
       value: data?.shipped ?? 0,
-      icon: <MdShoppingBag />,
+      icon: <MdLocalShipping />,
       style: {
         primary: "border-blue-700",
         secondary: "bg-blue-200",
@@ -35,7 +35,7 @@ const OrderSummaryComponent: React.FC = () => {
     {
       label: "DELIVERED",
       value: data?.delivered ?? 0,
-      icon: <MdShoppingBag />,
+      icon: <MdCheckCircle />,
       style: {
         primary: "border-green-700",
         secondary: "bg-green-200",
@@ -44,7 +44,7 @@ const OrderSummaryComponent: React.FC = () => {
     {
       label: "CANCELLED",
       value: data?.cancelled ?? 0,
-      icon: <MdShoppingBag />,
+      icon: <MdCancel />,
       style: {
         primary: "border-pink-700",
         secondary: "bg-pink-200",
