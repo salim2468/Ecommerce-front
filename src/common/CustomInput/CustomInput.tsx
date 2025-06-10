@@ -7,13 +7,12 @@ const CustomInput: React.FC<InputProps> = ({
   type = "text",
   isDisabled = false,
   error,
+  style = "mb-4",
   handleOnChange,
   handleBlur,
 }) => {
   return (
-    <div
-    className="w-full h-min resize-none flex flex-col"
-    >
+    <div className={`w-full h-min resize-none flex flex-col ${style}`}>
       <input
         type={type}
         className="bg-white border border-gray-400 w-full h-min text-black text-sm focus:outline focus:outline-0 focus:border-gray-900 resize-none p-2 placeholder:text-gray-700 disabled:opacity-40"

@@ -4,7 +4,6 @@ import IconButton from "../../common/IconButton/IconButton";
 import { useState } from "react";
 import SearchComponentProps from "../../interfaces/components/searchComponentProps";
 
-
 export const SearchComponent: React.FC<SearchComponentProps> = ({
   handleClick,
 }) => {
@@ -15,6 +14,7 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({
         <CustomInput
           placeholder="Enter to Search"
           value={keyword}
+          style={"mb-0"}
           handleOnChange={(e) => setKeyword(e.target.value)}
         />
       </div>

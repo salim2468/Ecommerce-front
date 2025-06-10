@@ -10,6 +10,7 @@ const LabelInput: React.FC<LabelInputProps> = ({
   type = "text",
   isDisabled = false,
   error,
+  style,
   handleOnChange,
   handleBlur,
 }) => {
@@ -25,6 +26,7 @@ const LabelInput: React.FC<LabelInputProps> = ({
         handleOnChange={(e) => handleOnChange(e)}
         handleBlur={(e) => handleBlur?.(e)}
         error={error}
+        style={style}
       />
     </div>
   );
