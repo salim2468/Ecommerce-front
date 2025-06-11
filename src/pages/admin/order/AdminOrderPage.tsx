@@ -1,13 +1,11 @@
 import { MdAdd } from "react-icons/md";
 import CustomButton from "../../../common/CustomButton/CustomButton";
 import CustomTable from "../../../common/CustomTable/CustomTable";
-import Loader from "../../../common/Loader/Loader";
 import { useNavigate } from "react-router";
 import Pagination from "../../../common/Pagination/Pagination";
 import React, { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useChangeOrderStatus, useOrder } from "../../../hooks/orders";
-import { ORDER_STATUS } from "../../../constants/constants";
 import LabelDropdown from "../../../components/LabelDropdown/LabelDropdown";
 import SearchComponent from "../../../components/SearchComponent/SearchComponent";
 import ConfirmDialog from "../../../common/ConfirmDialog/ConfirmDialog";
@@ -16,6 +14,7 @@ import User from "../../../interfaces/store/user/user";
 import CustomDropdown from "../../../common/CustomDropdown/CustomDropdown";
 import moment from "moment";
 import OrderSummaryComponent from "../../../components/Admin/Order/OrderSummaryComponent/OrderSummaryComponent";
+import { ORDER_STATUS } from "../../../constants/orderConstants";
 
 interface OrderParamsInterface {
   status: string;
