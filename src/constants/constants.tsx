@@ -38,23 +38,3 @@ export const TAB_ITEMS_PRODUCT_DETAIL = [
 
 export const LOGIN_IMG =
   "https://plus.unsplash.com/premium_photo-1672883552013-506440b2f11c?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8ZGVhbHMlMjBzaG9waW5nfGVufDB8fDB8fHww";
-
-
-export const ORDER_STATUS = [
-  {
-    value: 'pending',
-    title: 'PENDING'
-  },
-  {
-    value: 'shipped',
-    title: 'SHIPPED'
-  },
-  {
-    value: 'delivered',
-    title: 'DELIVERED'
-  },
-  {
-    value: 'cancelled',
-    title: 'CANCELED'
-  }
-];
