@@ -22,6 +22,7 @@ const CustomRadioButton: React.FC<CustomRadioButtonProps> = ({
         <label
           htmlFor={item.label}
           className="flex items-center gap-x-2 cursor-pointer"
+          key={item.label}
         >
           <input
             id={item.label}
