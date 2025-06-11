@@ -20,6 +20,8 @@ import { Formik } from "formik";
 import productValidationSchema from "../../../validation/admin/productValidationSchema";
 import ProductImage from "../../../components/ProductImage/ProductImage";
 import { useAddProductImage } from "../../../hooks/productImage";
+import CustomRadioButton from "../../../common/CustomRadioButton/CustomRadioButton";
+import { PRODUCT_VISIBILITY } from "../../../constants/productConstants";
 
 const AdminProductDetailPage: React.FC = () => {
   const { id } = useParams();
@@ -79,7 +81,10 @@ const AdminProductDetailPage: React.FC = () => {
           {activeTab === 0 && (
             <>
               <Formik
-                initialValues={data?.data}
+                initialValues={{
+                  ...data?.data,
+                  is_display: data?.data?.is_display === 1 ? "true" : "false",
+                }}
                 onSubmit={(values) => handleSubmit(values)}
                 validationSchema={productValidationSchema}
               >
@@ -195,6 +200,12 @@ const AdminProductDetailPage: React.FC = () => {
                           className="h-5 w-5 ms-3 peer focus:ring focus:ring-gray-500"
                         />
                       </div>
+                      <CustomRadioButton
+                        items={PRODUCT_VISIBILITY}
+                        name="is_display"
+                        value={values.is_display}
+                        handleOnChange={handleChange}
+                      />
                     </div>
                     <CustomButton title="Update" type="submit" />
                   </form>
@@ -210,7 +221,10 @@ const AdminProductDetailPage: React.FC = () => {
             />
           )}
           {activeTab === 2 && (
-            <ProductImage images={data?.data?.product_images} onImageAdd={onImageAdd}/>
+            <ProductImage
+              images={data?.data?.product_images}
+              onImageAdd={onImageAdd}
+            />
           )}
           {activeTab === 3 && (
             <>
@@ -223,7 +237,5 @@ const AdminProductDetailPage: React.FC = () => {
     </>
   );
 };
-
-
 
 export default AdminProductDetailPage;

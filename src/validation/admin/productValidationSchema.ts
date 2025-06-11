@@ -12,6 +12,7 @@ const productValidationSchema = Yup.object({
   product_category_id: Yup.number()
     .required("Product category is required")
     .moreThan(0, "Please select a valid category"),
+  is_display: Yup.string().required("Set Visibility of product"),
 });
 
 export default productValidationSchema;

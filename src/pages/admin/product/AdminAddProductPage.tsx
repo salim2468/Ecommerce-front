@@ -12,6 +12,8 @@ import Stepper from "../../../common/Stepper/Stepper";
 import ProductImage from "../../../components/ProductImage/ProductImage";
 import { useAddProductImage } from "../../../hooks/productImage";
 import { useNavigate } from "react-router";
+import CustomRadioButton from "../../../common/CustomRadioButton/CustomRadioButton";
+import { PRODUCT_VISIBILITY } from "../../../constants/productConstants";
 
 const initialProductValues = {
   name: "",
@@ -21,6 +23,7 @@ const initialProductValues = {
   discount_percentage: 0,
   category: "men",
   product_category_id: 0,
+  is_display: "",
 };
 
 const AdminAddProductPage = () => {
@@ -45,6 +48,7 @@ const AdminAddProductPage = () => {
     formData.append("discount_percentage", String(values.discount_percentage));
     formData.append("category", values.category);
     formData.append("product_category_id", String(values.product_category_id));
+    formData.append("is_display", String(values.is_display));
     setFormData(formData);
     setStep(2);
   };
@@ -192,6 +196,14 @@ const AdminAddProductPage = () => {
                       className="h-5 w-5 ms-3 peer focus:ring focus:ring-gray-500"
                     />
                   </div>
+                  <CustomRadioButton
+                    items={PRODUCT_VISIBILITY}
+                    name="is_display"
+                    value={values.is_display}
+                    touched={touched.is_display}
+                    error={errors.is_display}
+                    handleOnChange={handleChange}
+                  />
                 </div>
                 <CustomButton
                   title="Add Product"
